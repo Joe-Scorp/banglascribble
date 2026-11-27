@@ -1,0 +1,28 @@
+{
+  "name": "banglascribble",
+  "version": "1.0.0",
+  "description": "Bengali Skribbl.io-style multiplayer drawing and guessing game",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "keywords": [
+    "skribbl",
+    "bengali",
+    "multiplayer",
+    "canvas",
+    "drawing",
+    "guessing-game"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}
