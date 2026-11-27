@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BanglaScribble | বাংলা স্ক্রিবল - আঁকো, বোঝাও, জিতে যাও!</title>
+  <meta name="description" content="বাংলায় প্রথম রিয়েল-টাইম মাল্টিপ্লেয়ার ড্রয়িং এবং শব্দ অনুমানের খেলা। Skribbl.io এর চমৎকার বাংলা সংস্করণ!">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+  
+  <!-- Google Fonts: Hind Siliguri for beautiful Bengali typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="toast hidden"></div>
+
+  <!-- ================= LOBBY VIEW ================= -->
+  <main id="lobby-view" class="lobby-container">
+    <div class="lobby-card">
+      <!-- Logo & Tagline -->
+      <header class="lobby-header">
+        <div class="logo-badge">🎨</div>
+        <h1 class="logo-title">Bangla<span class="text-accent">Scribble</span></h1>
+        <p class="logo-tagline">আঁকো, বোঝাও, জিতে যাও!</p>
+      </header>
+
+      <!-- Player Profile Card -->
+      <section class="profile-section">
+        <div class="avatar-picker-wrap">
+          <div id="avatar-preview" class="avatar-preview-box"></div>
+          <button id="btn-random-avatar" class="btn-avatar-shuffle" title="অন্য অবতার বেছে নিন">
+            🎲 নতুন অবতার
+          </button>
+        </div>
+
+        <div class="nickname-wrap">
+          <label for="nickname-input" class="input-label">আপনার নাম বা নিকনেম</label>
+          <input type="text" id="nickname-input" class="text-input" maxlength="18" placeholder="আপনার নাম লিখুন..." autocomplete="off">
+        </div>
+      </section>
+
+      <!-- Main Action Buttons -->
+      <section class="actions-section">
+        <button id="btn-play-public" class="btn btn-primary btn-lg">
+          <span class="btn-icon">⚡</span>
+          <span>পাবলিক ম্যাচ খেলুন</span>
+        </button>
+
+        <div class="actions-divider">
+          <span>অথবা বন্ধুদের সাথে</span>
+        </div>
+
+        <div class="private-actions-grid">
+          <button id="btn-create-private" class="btn btn-secondary">
+            <span class="btn-icon">🔒</span>
+            <span>প্রাইভেট রুম খুলুন</span>
+          </button>
+
+          <div class="join-code-group">
+            <input type="text" id="join-code-input" class="text-input text-code" placeholder="রুম কোড (যেমন: ABC123)" maxlength="10">
+            <button id="btn-join-code" class="btn btn-accent">
+              <span>যোগ দিন</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instructions & Features -->
+      <footer class="lobby-info">
+        <div class="info-pill">🇧🇩 সম্পূর্ণ বাংলা শব্দভাণ্ডার (৭০০+ শব্দ)</div>
+        <div class="info-pill">✨ কোনো রেজিস্ট্রেশন ছাড়া সরাসরি খেলা</div>
+        <div class="info-pill">📱 মোবাইল ও কম্পিউটার উপযোগী</div>
+      </footer>
+    </div>
+
+    <!-- How to Play Section -->
+    <section class="how-to-play-card">
+      <h3 class="htp-title">💡 খেলার সহজ নিয়ম</h3>
+      <div class="htp-steps">
+        <div class="htp-step">
+          <div class="step-num">১</div>
+          <p>ড্রয়ার ৩টি বাংলা শব্দের মধ্য থেকে একটি বেছে নিয়ে ক্যানভাসে আঁকবেন।</p>
+        </div>
+        <div class="htp-step">
+          <div class="step-num">২</div>
+          <p>অন্য খেলোয়াড়রা চ্যাটে শব্দটি অনুমান করে লিখে পাঠাবেন।</p>
+        </div>
+        <div class="htp-step">
+          <div class="step-num">৩</div>
+          <p>যত দ্রুত সঠিক উত্তর দেবেন, তত বেশি পয়েন্ট পাবেন!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ================= GAME VIEW ================= -->
+  <main id="game-view" class="game-container hidden">
+    <!-- Top Header Bar -->
+    <header class="game-header">
+      <div class="header-left">
+        <div class="game-brand">
+          <span class="brand-dot"></span>
+          <span class="brand-text">BanglaScribble</span>
+        </div>
+        <div id="header-round" class="header-pill header-round">রাউন্ড ১ / ৩</div>
+      </div>
+
+      <!-- Word Display / Guessing Hint -->
+      <div class="header-center">
+        <div id="header-timer" class="timer-badge">৮০s</div>
+        <div class="hint-container">
+          <div id="header-word-hint" class="word-hint-text">_ _ _ _</div>
+          <div id="header-word-category" class="word-category-text"></div>
+        </div>
+      </div>
+
+      <!-- Room & Utility Buttons -->
+      <div class="header-right">
+        <div class="room-pill">
+          <span>রুম: </span>
+          <strong id="header-room-code">------</strong>
+          <button id="btn-copy-link" class="btn-icon-tiny" title="লিংক কপি করুন">📋</button>
+        </div>
+        <button id="btn-mute" class="btn-util" title="শব্দ বন্ধ/চালু">🔊</button>
+        <button id="btn-leave" class="btn-util btn-leave" title="খেলা ত্যাগ করুন">🚪</button>
+      </div>
+    </header>
+
+    <!-- Main Game Board Grid -->
+    <div class="game-grid">
+      <!-- Left: Players & Scoreboard -->
+      <aside class="game-sidebar-left">
+        <div class="sidebar-header">
+          <h3>খেলোয়াড়বৃন্দ</h3>
+        </div>
+        <div id="player-list" class="player-list-scroll">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Host Controls (Visible only to Host in Lobby state) -->
+        <div id="host-control-bar" class="host-control-bar hidden">
+          <button id="btn-start-game" class="btn btn-primary btn-block">🚀 খেলা শুরু করুন</button>
+          <button id="btn-open-settings" class="btn btn-secondary btn-sm btn-block hidden">⚙️ রুম সেটিংস</button>
+        </div>
+      </aside>
+
+      <!-- Center: Drawing Board Area -->
+      <section class="game-center">
+        <div class="canvas-wrapper">
+          <canvas id="drawing-canvas"></canvas>
+
+          <!-- Overlay 1: Word Choice (Drawer only) -->
+          <div id="overlay-word-choice" class="canvas-overlay hidden">
+            <div class="overlay-card">
+              <h2 class="oc-title">আপনার শব্দ বেছে নিন!</h2>
+              <div id="word-choice-timer" class="oc-timer">১৫ সে.</div>
+              <div id="word-choices-list" class="word-choices-grid">
+                <!-- Word choice buttons generated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Overlay 2: Turn Result -->
+          <div id="overlay-turn-result" class="canvas-overlay hidden">
+            <div class="overlay-card">
+              <h3 class="oc-subtitle">রাউন্ড সমাপ্ত!</h3>
+              <div class="oc-answer-reveal">
+                <span>সঠিক শব্দ ছিল:</span>
+                <h1 id="turn-result-word" class="revealed-word">রংধনু</h1>
+                <p id="turn-result-category" class="revealed-cat">ক্যাটাগরি: প্রকৃতি</p>
+              </div>
+              <div id="turn-result-scores" class="turn-scores-list">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Overlay 3: Game Over Podium -->
+          <div id="overlay-game-over" class="canvas-overlay hidden">
+            <div class="overlay-card game-over-card">
+              <h2 class="oc-title">🏆 খেলা সমাপ্ত! চূড়ান্ত ফলাফল 🏆</h2>
+              <div id="podium-container" class="podium-wrap">
+                <!-- 1st, 2nd, 3rd podium steps generated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawer Toolbar (Only visible to current drawer) -->
+        <div id="drawer-toolbar" class="drawer-toolbar hidden">
+          <!-- Tools (Brush, Eraser, Fill) -->
+          <div class="tool-group">
+            <button class="tool-btn active" data-tool="brush" title="তুলি (Brush)">✏️</button>
+            <button class="tool-btn" data-tool="eraser" title="মুছনি (Eraser)">🧹</button>
+            <button class="tool-btn" data-tool="fill" title="রং ভরাট (Bucket Fill)">🪣</button>
+          </div>
+
+          <!-- Brush Sizes -->
+          <div class="size-group">
+            <button class="brush-size-btn" data-size="2"><span class="dot dot-xs"></span></button>
+            <button class="brush-size-btn active" data-size="6"><span class="dot dot-sm"></span></button>
+            <button class="brush-size-btn" data-size="12"><span class="dot dot-md"></span></button>
+            <button class="brush-size-btn" data-size="22"><span class="dot dot-lg"></span></button>
+            <button class="brush-size-btn" data-size="36"><span class="dot dot-xl"></span></button>
+          </div>
+
+          <!-- Color Swatches -->
+          <div id="color-palette" class="palette-group">
+            <!-- Swatches generated by JS -->
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-group">
+            <button id="btn-undo" class="tool-btn" title="আগের অবস্থা (Undo)">↩️</button>
+            <button id="btn-clear" class="tool-btn btn-danger-action" title="সব মুছুন (Clear)">🗑️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Real-Time Chat & Guessing -->
+      <aside class="game-sidebar-right">
+        <div class="chat-header">
+          <h3>চ্যাট ও অনুমান</h3>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="chat-messages" class="chat-messages-scroll"></div>
+
+        <!-- Bengali Quick Character Helper Tray -->
+        <div id="bangla-helper-tray" class="bangla-helper-tray hidden">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Chat Input Form -->
+        <div class="chat-input-area">
+          <button id="btn-toggle-bangla-helper" class="btn-toggle-bangla" title="বাংলা বর্ণ ও কার সহায়ক">অ</button>
+          <input type="text" id="chat-input" class="chat-text-input" placeholder="আপনার অনুমান এখানে লিখুন..." autocomplete="off">
+          <button id="btn-send-chat" class="btn-send-chat">পাঠান</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= SETTINGS MODAL ================= -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚙️ রুম সেটিংস</h3>
+        <button id="btn-close-settings" class="btn-close-modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="setting-rounds">মোট রাউন্ড সংখ্যা:</label>
+          <select id="setting-rounds" class="select-input">
+            <option value="2">২ রাউন্ড</option>
+            <option value="3" selected>৩ রাউন্ড (স্ট্যান্ডার্ড)</option>
+            <option value="4">৪ রাউন্ড</option>
+            <option value="5">৫ রাউন্ড</option>
+            <option value="8">৮ রাউন্ড</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="setting-draw-time">অঙ্কনের সময়সীমা (সেকেন্ড):</label>
+          <select id="setting-draw-time" class="select-input">
+            <option value="50">৫০ সেকেন্ড (দ্রুত)</option>
+            <option value="80" selected>৮০ সেকেন্ড (স্ট্যান্ডার্ড)</option>
+            <option value="100">১০০ সেকেন্ড (বেশি সময়)</option>
+            <option value="120">১২০ সেকেন্ড</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="setting-custom-words">কাস্টম বাংলা শব্দ (কমা দিয়ে লিখুন):</label>
+          <textarea id="setting-custom-words" class="textarea-input" rows="3" placeholder="যেমন: বিরিয়ানি, সুন্দরবন, পদ্মা সেতু..."></textarea>
+          <small class="form-help">এই শব্দগুলো খেলার স্বাভাবিক শব্দের সাথে যুক্ত হবে।</small>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-save-settings" class="btn btn-primary">সংরক্ষণ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/avatars.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

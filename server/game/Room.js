@@ -1,0 +1,663 @@
+// server/game/Room.js
+const BengaliUtils = require('./BengaliUtils');
+const wordData = require('../data/words.json');
+
+const ROOM_STATES = {
+  LOBBY: 'LOBBY',
+  SELECTING_WORD: 'SELECTING_WORD',
+  DRAWING: 'DRAWING',
+  TURN_END: 'TURN_END',
+  GAME_OVER: 'GAME_OVER'
+};
+
+class Room {
+  constructor(id, isPrivate = false, io) {
+    this.id = id;
+    this.isPrivate = isPrivate;
+    this.io = io;
+    this.players = new Map(); // socketId -> Player
+    this.state = ROOM_STATES.LOBBY;
+
+    // Room Settings
+    this.settings = {
+      maxPlayers: 8,
+      rounds: 3,
+      drawTime: 80, // seconds
+      customWordsOnly: false,
+      customWords: []
+    };
+
+    // Game lifecycle state
+    this.currentRound = 1;
+    this.drawerOrder = []; // array of player ids
+    this.drawerIndex = -1;
+    this.currentDrawerId = null;
+    this.currentWord = null;
+    this.currentCategory = null;
+    this.wordChoices = [];
+    this.revealedIndices = new Set();
+    this.drawHistory = []; // synchronized strokes & actions
+
+    // Turn tracking
+    this.timeLeft = 0;
+    this.turnTimer = null;
+    this.hintTimers = [];
+    this.correctGuesserCount = 0;
+    this.turnStartTime = 0;
+
+    this.createdAt = Date.now();
+  }
+
+  // --- Broadcast Helpers ---
+  broadcast(event, data) {
+    this.io.to(this.id).emit(event, data);
+  }
+
+  emitTo(socketId, event, data) {
+    this.io.to(socketId).emit(event, data);
+  }
+
+  // --- Player Management ---
+  addPlayer(player) {
+    if (this.players.size === 0) {
+      player.isHost = true;
+    }
+    this.players.set(player.id, player);
+    this.broadcastPlayerList();
+
+    // If game in progress, send current game state to joining player
+    if (this.state !== ROOM_STATES.LOBBY) {
+      this.sendCurrentGameState(player.id);
+    }
+
+    return true;
+  }
+
+  removePlayer(socketId) {
+    const player = this.players.get(socketId);
+    if (!player) return;
+
+    const wasHost = player.isHost;
+    const wasDrawer = (this.currentDrawerId === socketId);
+
+    this.players.delete(socketId);
+    this.drawerOrder = this.drawerOrder.filter(id => id !== socketId);
+
+    // If host left, pass host to first available player
+    if (wasHost && this.players.size > 0) {
+      const nextHost = this.players.values().next().value;
+      nextHost.isHost = true;
+      this.broadcast('system_message', {
+        type: 'host_change',
+        text: `${nextHost.nickname} এখন নতুন হোস্ট হিসেবে দায়িত্ব পেয়েছেন।`
+      });
+    }
+
+    this.broadcastPlayerList();
+
+    // If not enough players left
+    if (this.players.size < 2 && this.state !== ROOM_STATES.LOBBY) {
+      this.endGamePrematurely('খেলোয়াড় সংখ্যা ২ জনের কম হওয়ায় খেলা শেষ হয়েছে।');
+      return;
+    }
+
+    // If the active drawer left
+    if (wasDrawer && (this.state === ROOM_STATES.DRAWING || this.state === ROOM_STATES.SELECTING_WORD)) {
+      this.clearAllTimers();
+      this.broadcast('system_message', {
+        type: 'drawer_left',
+        text: `${player.nickname} সংযোগ বিচ্ছিন্ন হওয়ায় রাউন্ড শেষ হচ্ছে...`
+      });
+      this.endTurn(true);
+    } else if (this.state === ROOM_STATES.DRAWING) {
+      // Check if all remaining players have guessed
+      this.checkAllGuessed();
+    }
+  }
+
+  getPlayer(socketId) {
+    return this.players.get(socketId);
+  }
+
+  getPlayerCount() {
+    return this.players.size;
+  }
+
+  broadcastPlayerList() {
+    const list = Array.from(this.players.values()).map(p => p.toPublicJSON());
+    this.broadcast('room_players', list);
+  }
+
+  sendCurrentGameState(socketId) {
+    const player = this.players.get(socketId);
+    if (!player) return;
+
+    this.emitTo(socketId, 'game_sync', {
+      state: this.state,
+      currentRound: this.currentRound,
+      totalRounds: this.settings.rounds,
+      drawerId: this.currentDrawerId,
+      drawerName: this.players.get(this.currentDrawerId)?.nickname || '',
+      timeLeft: this.timeLeft,
+      wordHint: this.getWordHintForPlayer(socketId),
+      category: this.currentCategory,
+      drawHistory: this.drawHistory
+    });
+  }
+
+  // --- Game Lifecycle ---
+
+  startGame(requestingPlayerId) {
+    const player = this.players.get(requestingPlayerId);
+    if (!player || (!player.isHost && this.isPrivate)) {
+      return { success: false, error: 'শুধুমাত্র হোস্ট খেলা শুরু করতে পারেন।' };
+    }
+
+    if (this.players.size < 2) {
+      return { success: false, error: 'খেলা শুরু করতে অন্তত ২ জন খেলোয়াড় প্রয়োজন।' };
+    }
+
+    // Reset scores
+    for (const p of this.players.values()) {
+      p.resetForGame();
+    }
+
+    this.currentRound = 1;
+    this.drawerOrder = Array.from(this.players.keys());
+    // Shuffle drawer order
+    this.drawerOrder.sort(() => Math.random() - 0.5);
+    this.drawerIndex = -1;
+
+    this.broadcast('game_started', {
+      totalRounds: this.settings.rounds,
+      players: Array.from(this.players.values()).map(p => p.toPublicJSON())
+    });
+
+    this.nextTurn();
+    return { success: true };
+  }
+
+  nextTurn() {
+    this.clearAllTimers();
+    this.drawerIndex++;
+
+    // Check if round is over
+    if (this.drawerIndex >= this.drawerOrder.length) {
+      this.drawerIndex = 0;
+      this.currentRound++;
+
+      if (this.currentRound > this.settings.rounds) {
+        this.endGame();
+        return;
+      }
+    }
+
+    this.currentDrawerId = this.drawerOrder[this.drawerIndex];
+    const drawer = this.players.get(this.currentDrawerId);
+
+    // If player no longer exists, skip
+    if (!drawer) {
+      this.nextTurn();
+      return;
+    }
+
+    // Reset player turn states
+    for (const p of this.players.values()) {
+      p.resetForTurn();
+      if (p.id === this.currentDrawerId) {
+        p.isDrawing = true;
+      }
+    }
+    this.broadcastPlayerList();
+
+    // Clear canvas history for new turn
+    this.drawHistory = [];
+    this.correctGuesserCount = 0;
+    this.revealedIndices.clear();
+
+    // Prepare 3 word choices
+    this.wordChoices = this.pickThreeWords();
+    this.state = ROOM_STATES.SELECTING_WORD;
+    this.timeLeft = 15;
+
+    // Send word selection prompt to drawer
+    this.emitTo(this.currentDrawerId, 'choose_word', {
+      words: this.wordChoices,
+      timeLimit: 15
+    });
+
+    // Notify others
+    this.broadcast('round_starting', {
+      round: this.currentRound,
+      totalRounds: this.settings.rounds,
+      drawerId: this.currentDrawerId,
+      drawerName: drawer.nickname,
+      timeLimit: 15
+    });
+
+    // Word selection countdown
+    this.turnTimer = setInterval(() => {
+      this.timeLeft--;
+      this.broadcast('timer_tick', { timeLeft: this.timeLeft, state: this.state });
+
+      if (this.timeLeft <= 0) {
+        clearInterval(this.turnTimer);
+        // Timeout: pick random word
+        const randomWord = this.wordChoices[Math.floor(Math.random() * this.wordChoices.length)];
+        this.startDrawingTurn(randomWord.word, randomWord.category);
+      }
+    }, 1000);
+  }
+
+  selectWord(socketId, wordText) {
+    if (this.state !== ROOM_STATES.SELECTING_WORD || socketId !== this.currentDrawerId) {
+      return false;
+    }
+
+    const chosen = this.wordChoices.find(w => w.word === wordText);
+    const category = chosen ? chosen.category : 'সাধারণ';
+
+    this.clearAllTimers();
+    this.startDrawingTurn(wordText, category);
+    return true;
+  }
+
+  pickThreeWords() {
+    const pool = [];
+    if (this.settings.customWordsOnly && this.settings.customWords.length >= 3) {
+      for (const w of this.settings.customWords) {
+        pool.push({ word: w, category: 'কাস্টম শব্দ' });
+      }
+    } else {
+      pool.push(...wordData.words);
+      if (this.settings.customWords.length > 0) {
+        for (const w of this.settings.customWords) {
+          pool.push({ word: w, category: 'কাস্টম শব্দ' });
+        }
+      }
+    }
+
+    // Pick 3 random distinct words
+    const selected = [];
+    const usedIndices = new Set();
+    const attempts = 0;
+    while (selected.length < 3 && selected.length < pool.length && attempts < 100) {
+      const idx = Math.floor(Math.random() * pool.length);
+      if (!usedIndices.has(idx)) {
+        usedIndices.add(idx);
+        selected.push(pool[idx]);
+      }
+    }
+    return selected;
+  }
+
+  startDrawingTurn(word, category) {
+    this.state = ROOM_STATES.DRAWING;
+    this.currentWord = word;
+    this.currentCategory = category;
+    this.timeLeft = this.settings.drawTime;
+    this.turnStartTime = Date.now();
+    this.revealedIndices.clear();
+
+    const drawer = this.players.get(this.currentDrawerId);
+    const wordStructure = BengaliUtils.getWordStructure(word);
+
+    // Tell drawer their word
+    this.emitTo(this.currentDrawerId, 'start_drawing', {
+      word: word,
+      category: category,
+      timeLimit: this.settings.drawTime,
+      isDrawer: true
+    });
+
+    // Tell other players turn started with masked hint
+    const initialMask = BengaliUtils.createHintMask(word, []);
+    this.players.forEach((p, id) => {
+      if (id !== this.currentDrawerId) {
+        this.emitTo(id, 'start_guessing', {
+          category: category,
+          hintMask: initialMask,
+          letterCount: wordStructure.hintDisplay,
+          timeLimit: this.settings.drawTime,
+          drawerName: drawer?.nickname || 'অঙ্কনকারী'
+        });
+      }
+    });
+
+    // Setup hint reveals
+    this.scheduleHints();
+
+    // Turn timer countdown
+    this.turnTimer = setInterval(() => {
+      this.timeLeft--;
+      this.broadcast('timer_tick', { timeLeft: this.timeLeft, state: this.state });
+
+      if (this.timeLeft <= 0) {
+        this.clearAllTimers();
+        this.endTurn(false);
+      }
+    }, 1000);
+  }
+
+  scheduleHints() {
+    const graphemes = BengaliUtils.getGraphemes(this.currentWord);
+    // Find valid indices (not spaces)
+    const validIndices = [];
+    graphemes.forEach((g, idx) => {
+      if (g.trim() && g !== '-' && g !== '/') {
+        validIndices.push(idx);
+      }
+    });
+
+    // Reveal 1st hint at ~60% time left
+    const firstHintTime = Math.floor(this.settings.drawTime * 0.4); // after 40% elapsed
+    // Reveal 2nd hint at ~30% time left (if word length > 3)
+    const secondHintTime = Math.floor(this.settings.drawTime * 0.7); // after 70% elapsed
+
+    const t1 = setTimeout(() => {
+      if (this.state === ROOM_STATES.DRAWING && validIndices.length > 2) {
+        const randIdx = validIndices[Math.floor(Math.random() * validIndices.length)];
+        this.revealedIndices.add(randIdx);
+        this.broadcastHintUpdate();
+      }
+    }, firstHintTime * 1000);
+
+    const t2 = setTimeout(() => {
+      if (this.state === ROOM_STATES.DRAWING && validIndices.length > 4) {
+        const remaining = validIndices.filter(i => !this.revealedIndices.has(i));
+        if (remaining.length > 0) {
+          const randIdx = remaining[Math.floor(Math.random() * remaining.length)];
+          this.revealedIndices.add(randIdx);
+          this.broadcastHintUpdate();
+        }
+      }
+    }, secondHintTime * 1000);
+
+    this.hintTimers.push(t1, t2);
+  }
+
+  broadcastHintUpdate() {
+    const mask = BengaliUtils.createHintMask(this.currentWord, Array.from(this.revealedIndices));
+    this.players.forEach((p, id) => {
+      if (id !== this.currentDrawerId) {
+        this.emitTo(id, 'hint_update', { hintMask: mask });
+      }
+    });
+  }
+
+  getWordHintForPlayer(socketId) {
+    if (socketId === this.currentDrawerId) {
+      return this.currentWord;
+    }
+    return BengaliUtils.createHintMask(this.currentWord, Array.from(this.revealedIndices));
+  }
+
+  // --- Guessing & Chat ---
+
+  handleChatMessage(socketId, messageText) {
+    const player = this.players.get(socketId);
+    if (!player || !messageText) return;
+
+    const trimmed = messageText.trim();
+    if (!trimmed) return;
+
+    // If player is drawer, they cannot guess or reveal the word in chat
+    if (socketId === this.currentDrawerId) {
+      // Check if message contains secret word
+      if (this.currentWord && BengaliUtils.isMatch(trimmed, this.currentWord)) {
+        this.emitTo(socketId, 'system_message', {
+          type: 'warning',
+          text: 'আপনি আঁকছেন! চ্যাটে সঠিক শব্দটি লেখা যাবে না।'
+        });
+        return;
+      }
+      this.broadcast('chat_message', {
+        senderId: socketId,
+        sender: player.nickname,
+        text: trimmed,
+        isDrawer: true
+      });
+      return;
+    }
+
+    // If in drawing state and player hasn't guessed yet
+    if (this.state === ROOM_STATES.DRAWING && !player.hasGuessed) {
+      // Check correct guess
+      if (BengaliUtils.isMatch(trimmed, this.currentWord)) {
+        this.handleCorrectGuess(player);
+        return;
+      }
+
+      // Check close guess
+      if (BengaliUtils.isCloseGuess(trimmed, this.currentWord)) {
+        this.emitTo(socketId, 'system_message', {
+          type: 'close_guess',
+          text: `'${trimmed}' খুব কাছাকাছি! আর একটু চেষ্টা করুন!`
+        });
+      }
+    }
+
+    // Normal chat message
+    // If player already guessed, their messages only show to other guessed players or marked as green
+    this.broadcast('chat_message', {
+      senderId: socketId,
+      sender: player.nickname,
+      text: trimmed,
+      hasGuessed: player.hasGuessed
+    });
+  }
+
+  handleCorrectGuess(player) {
+    player.hasGuessed = true;
+    player.guessTime = Date.now();
+    this.correctGuesserCount++;
+
+    // Calculate guesser points based on time left
+    // Max 500, min 100
+    const ratio = Math.max(0.1, this.timeLeft / this.settings.drawTime);
+    const pointsGained = Math.round(100 + ratio * 400);
+    player.turnScore = pointsGained;
+    player.score += pointsGained;
+
+    // Calculate drawer bonus points: drawer gets points for each player who guesses correctly
+    const drawer = this.players.get(this.currentDrawerId);
+    const eligibleGuessers = Math.max(1, this.players.size - 1);
+    if (drawer) {
+      const drawerGain = Math.round(250 / eligibleGuessers);
+      drawer.turnScore += drawerGain;
+      drawer.score += drawerGain;
+    }
+
+    // Notify player who guessed
+    this.emitTo(player.id, 'guess_success', {
+      points: pointsGained,
+      word: this.currentWord
+    });
+
+    // Notify room without revealing word
+    this.broadcast('system_message', {
+      type: 'correct_guess',
+      text: `🎉 ${player.nickname} সঠিক উত্তর দিয়েছেন! (+${pointsGained})`
+    });
+
+    this.broadcastPlayerList();
+
+    // Check if all non-drawer players guessed
+    this.checkAllGuessed();
+  }
+
+  checkAllGuessed() {
+    let allGuessed = true;
+    for (const [id, p] of this.players) {
+      if (id !== this.currentDrawerId && !p.hasGuessed) {
+        allGuessed = false;
+        break;
+      }
+    }
+
+    if (allGuessed && this.players.size > 1) {
+      // Fast forward timer to 2 seconds for a smooth finish
+      if (this.timeLeft > 2) {
+        this.timeLeft = 2;
+        this.broadcast('timer_tick', { timeLeft: this.timeLeft, state: this.state });
+      }
+    }
+  }
+
+  endTurn(wasAborted = false) {
+    this.clearAllTimers();
+    this.state = ROOM_STATES.TURN_END;
+
+    const roundScores = Array.from(this.players.values()).map(p => ({
+      id: p.id,
+      nickname: p.nickname,
+      turnScore: p.turnScore,
+      totalScore: p.score,
+      hasGuessed: p.hasGuessed,
+      isDrawer: p.id === this.currentDrawerId
+    }));
+
+    this.broadcast('turn_ended', {
+      word: this.currentWord,
+      category: this.currentCategory,
+      wasAborted: wasAborted,
+      scores: roundScores
+    });
+
+    // 5-second intermission before next turn
+    this.turnTimer = setTimeout(() => {
+      this.nextTurn();
+    }, 5000);
+  }
+
+  endGame() {
+    this.clearAllTimers();
+    this.state = ROOM_STATES.GAME_OVER;
+
+    // Calculate podium
+    const rankedPlayers = Array.from(this.players.values())
+      .sort((a, b) => b.score - a.score)
+      .map((p, idx) => ({
+        rank: idx + 1,
+        id: p.id,
+        nickname: p.nickname,
+        avatar: p.avatar,
+        score: p.score
+      }));
+
+    this.broadcast('game_over', {
+      leaderboard: rankedPlayers
+    });
+
+    // After 12 seconds, return room to LOBBY
+    this.turnTimer = setTimeout(() => {
+      this.state = ROOM_STATES.LOBBY;
+      for (const p of this.players.values()) {
+        p.resetForGame();
+      }
+      this.broadcastPlayerList();
+      this.broadcast('return_to_lobby', {});
+    }, 12000);
+  }
+
+  endGamePrematurely(reason) {
+    this.clearAllTimers();
+    this.state = ROOM_STATES.LOBBY;
+    for (const p of this.players.values()) {
+      p.resetForGame();
+    }
+    this.broadcastPlayerList();
+    this.broadcast('game_reset', { reason });
+  }
+
+  // --- Drawing Actions Sync ---
+
+  handleDrawStroke(socketId, strokeData) {
+    if (this.state !== ROOM_STATES.DRAWING || socketId !== this.currentDrawerId) {
+      return;
+    }
+    this.drawHistory.push(strokeData);
+    // Broadcast stroke to everyone else
+    this.players.forEach((p, id) => {
+      if (id !== socketId) {
+        this.emitTo(id, 'draw_stroke', strokeData);
+      }
+    });
+  }
+
+  handleCanvasClear(socketId) {
+    if (this.state !== ROOM_STATES.DRAWING || socketId !== this.currentDrawerId) {
+      return;
+    }
+    this.drawHistory.push({ type: 'clear' });
+    this.players.forEach((p, id) => {
+      if (id !== socketId) {
+        this.emitTo(id, 'canvas_clear', {});
+      }
+    });
+  }
+
+  handleCanvasFill(socketId, fillData) {
+    if (this.state !== ROOM_STATES.DRAWING || socketId !== this.currentDrawerId) {
+      return;
+    }
+    this.drawHistory.push({ type: 'fill', ...fillData });
+    this.players.forEach((p, id) => {
+      if (id !== socketId) {
+        this.emitTo(id, 'canvas_fill', fillData);
+      }
+    });
+  }
+
+  handleCanvasUndo(socketId) {
+    if (this.state !== ROOM_STATES.DRAWING || socketId !== this.currentDrawerId) {
+      return;
+    }
+    if (this.drawHistory.length > 0) {
+      this.drawHistory.pop();
+      // Send refreshed history
+      this.broadcast('canvas_sync', { drawHistory: this.drawHistory });
+    }
+  }
+
+  updateSettings(socketId, newSettings) {
+    const player = this.players.get(socketId);
+    if (!player || !player.isHost) {
+      return { success: false, error: 'শুধুমাত্র হোস্ট রুমের সেটিংস পরিবর্তন করতে পারেন।' };
+    }
+    if (this.state !== ROOM_STATES.LOBBY) {
+      return { success: false, error: 'খেলা চলাকালীন সেটিংস পরিবর্তন করা যাবে না।' };
+    }
+
+    if (newSettings.rounds) {
+      this.settings.rounds = Math.max(2, Math.min(10, parseInt(newSettings.rounds, 10) || 3));
+    }
+    if (newSettings.drawTime) {
+      this.settings.drawTime = Math.max(40, Math.min(140, parseInt(newSettings.drawTime, 10) || 80));
+    }
+    if (typeof newSettings.customWordsOnly === 'boolean') {
+      this.settings.customWordsOnly = newSettings.customWordsOnly;
+    }
+    if (Array.isArray(newSettings.customWords)) {
+      this.settings.customWords = newSettings.customWords
+        .map(w => String(w).trim())
+        .filter(w => w.length > 0)
+        .slice(0, 100);
+    }
+
+    this.broadcast('settings_updated', this.settings);
+    return { success: true, settings: this.settings };
+  }
+
+  clearAllTimers() {
+    if (this.turnTimer) {
+      clearInterval(this.turnTimer);
+      clearTimeout(this.turnTimer);
+      this.turnTimer = null;
+    }
+    this.hintTimers.forEach(t => clearTimeout(t));
+    this.hintTimers = [];
+  }
+}
+
+module.exports = { Room, ROOM_STATES };
