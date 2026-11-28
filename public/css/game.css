@@ -584,9 +584,23 @@
   box-shadow: 0 0 10px var(--primary-glow);
 }
 
+.tool-btn svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+/* Clear-all button: solid red with a white trash can so it is clearly "delete everything" */
+.btn-danger-action {
+  background: #dc2626;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
 .btn-danger-action:hover {
-  background: rgba(239, 68, 68, 0.2);
-  border-color: var(--danger);
+  background: #ef4444;
+  border-color: #fca5a5;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.55);
 }
 
 /* Brush size dots */
