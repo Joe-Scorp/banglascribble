@@ -616,7 +616,17 @@ class Room {
       return;
     }
     if (this.drawHistory.length > 0) {
-      this.drawHistory.pop();
+      // One finger/mouse drag is saved as many small pieces that share a strokeId.
+      // Undo must remove the whole drag, not just the last tiny piece.
+      const last = this.drawHistory.pop();
+      if (last && last.strokeId) {
+        while (
+          this.drawHistory.length > 0 &&
+          this.drawHistory[this.drawHistory.length - 1].strokeId === last.strokeId
+        ) {
+          this.drawHistory.pop();
+        }
+      }
       // Send refreshed history
       this.broadcast('canvas_sync', { drawHistory: this.drawHistory });
     }
