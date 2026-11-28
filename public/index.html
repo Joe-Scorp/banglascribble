@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <link rel="stylesheet" href="css/game.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/game.css?v=3">
   <style>
     .online-badge {
       position: fixed;
@@ -235,7 +235,14 @@
           <!-- Tools (Brush, Eraser, Fill) -->
           <div class="tool-group">
             <button class="tool-btn active" data-tool="brush" title="তুলি (Brush)">✏️</button>
-            <button class="tool-btn" data-tool="eraser" title="মুছনি (Eraser)">🧹</button>
+            <button class="tool-btn" data-tool="eraser" title="ইরেজার (Eraser)">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <g transform="rotate(-45 12 12)">
+                  <rect x="2.5" y="7.5" width="19" height="9" rx="2.2" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+                  <rect x="2.5" y="7.5" width="7" height="9" rx="2.2" fill="#93c5fd" stroke="#64748b" stroke-width="1.2"/>
+                </g>
+              </svg>
+            </button>
             <button class="tool-btn" data-tool="fill" title="রং ভরাট (Bucket Fill)">🪣</button>
           </div>
 
@@ -255,8 +262,20 @@
 
           <!-- Action Buttons -->
           <div class="action-group">
-            <button id="btn-undo" class="tool-btn" title="আগের অবস্থা (Undo)">↩️</button>
-            <button id="btn-clear" class="tool-btn btn-danger-action" title="সব মুছুন (Clear)">🗑️</button>
+            <button id="btn-undo" class="tool-btn" title="আগের অবস্থা (Undo)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 14L4 9l5-5"/>
+                <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+              </svg>
+            </button>
+            <button id="btn-clear" class="tool-btn btn-danger-action" title="পুরো ছবি মুছে ফেলুন (Clear all)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18"/>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                <path d="M10 11v6M14 11v6"/>
+              </svg>
+            </button>
           </div>
         </div>
       </section>
