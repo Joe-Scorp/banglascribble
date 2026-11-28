@@ -36,12 +36,27 @@ app.get('/api/info', (req, res) => {
     name: 'BanglaScribble',
     totalWords: wordData.total,
     categories: wordData.categories,
-    activeRooms: roomManager.rooms.size
+    activeRooms: roomManager.rooms.size,
+    playersOnline: roomManager.socketToRoom.size
   });
 });
 
+// Live count of players currently inside any room (public or private)
+let lastOnlineCount = -1;
+function broadcastOnlineCount() {
+  const count = roomManager.socketToRoom.size;
+  if (count !== lastOnlineCount) {
+    lastOnlineCount = count;
+    io.emit('online_count', count);
+  }
+}
+setInterval(broadcastOnlineCount, 3000);
+
 // Socket event routing
 io.on('connection', (socket) => {
+  // Tell the newly connected visitor how many players are playing right now
+  socket.emit('online_count', roomManager.socketToRoom.size);
+
   // Rate limiting helper
   let lastChatTime = 0;
   let chatMsgCount = 0;
