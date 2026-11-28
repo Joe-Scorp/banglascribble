@@ -557,6 +557,8 @@ class Room {
       }
       this.broadcastPlayerList();
       this.broadcast('return_to_lobby', {});
+      // Start a fresh game automatically if players are still in the room
+      this.scheduleAutoRestart();
     }, 12000);
   }
 
@@ -649,7 +651,32 @@ class Room {
     return { success: true, settings: this.settings };
   }
 
+  // Public rooms only: automatically start a new game 5 seconds after the podium,
+  // if 2+ players remain. Private rooms are restarted manually by the host.
+  scheduleAutoRestart() {
+    if (this.isPrivate) return;
+    if (this.autoRestartTimer || this.players.size < 2) return;
+
+    this.broadcast('system_message', {
+      type: 'info',
+      text: 'নতুন খেলা ৫ সেকেন্ডের মধ্যে নিজে থেকেই শুরু হবে...'
+    });
+
+    this.autoRestartTimer = setTimeout(() => {
+      this.autoRestartTimer = null;
+      if (this.state === ROOM_STATES.LOBBY && this.players.size >= 2) {
+        const host = Array.from(this.players.values()).find(p => p.isHost)
+          || this.players.values().next().value;
+        if (host) this.startGame(host.id);
+      }
+    }, 5000);
+  }
+
   clearAllTimers() {
+    if (this.autoRestartTimer) {
+      clearTimeout(this.autoRestartTimer);
+      this.autoRestartTimer = null;
+    }
     if (this.turnTimer) {
       clearInterval(this.turnTimer);
       clearTimeout(this.turnTimer);
