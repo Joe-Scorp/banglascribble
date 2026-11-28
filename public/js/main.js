@@ -453,6 +453,12 @@ document.addEventListener('DOMContentLoaded', () => {
     myPlayerId = socket.id;
   });
 
+  // Live number of players currently playing (shown on the home page)
+  socket.on('online_count', (count) => {
+    const el = document.getElementById('online-count');
+    if (el) el.textContent = Number(count).toLocaleString('bn-BD');
+  });
+
   socket.on('room_players', (players) => {
     updatePlayerList(players);
     // Update host control visibility if host changed
