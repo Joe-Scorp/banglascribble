@@ -14,6 +14,38 @@
   
   <link rel="stylesheet" href="css/style.css?v=2">
   <link rel="stylesheet" href="css/game.css?v=2">
+  <style>
+    .online-badge {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    .online-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: onlinePulse 1.8s infinite;
+    }
+    @keyframes onlinePulse {
+      0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      70%  { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+  </style>
 </head>
 <body>
 
@@ -22,6 +54,10 @@
 
   <!-- ================= LOBBY VIEW ================= -->
   <main id="lobby-view" class="lobby-container">
+    <div class="online-badge" title="এই মুহূর্তে যত জন খেলছে">
+      <span class="online-dot"></span>
+      <span><span id="online-count">০</span> জন খেলছে</span>
+    </div>
     <div class="lobby-card">
       <!-- Logo & Tagline -->
       <header class="lobby-header">
