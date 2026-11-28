@@ -49,7 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawerToolbar = document.getElementById('drawer-toolbar');
   const colorPalette = document.getElementById('color-palette');
   const brushSizes = document.querySelectorAll('.brush-size-btn');
-  const toolBtns = document.querySelectorAll('.tool-btn');
+  // Only the real tools (brush, eraser, fill). Undo and Clear are actions, not tools.
+  const toolBtns = document.querySelectorAll('.tool-btn[data-tool]');
   const btnUndo = document.getElementById('btn-undo');
   const btnClear = document.getElementById('btn-clear');
 

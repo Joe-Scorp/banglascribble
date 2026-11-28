@@ -22,6 +22,8 @@ class DrawingCanvas {
     this.isPointerDown = false;
     this.lastX = 0;
     this.lastY = 0;
+    this.strokeCounter = 0;
+    this.currentStrokeId = null; // groups every piece of one drag so Undo removes the whole line
 
     // External event callbacks
     this.onStroke = null;
@@ -47,6 +49,13 @@ class DrawingCanvas {
     // Prevent default touch gestures (pinch-zoom/scroll) on canvas
     this.canvas.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
     this.canvas.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+  }
+
+  // The eraser is thicker than the brush so it is easy to wipe out parts of a drawing
+  getStrokeSize() {
+    return this.currentTool === 'eraser'
+      ? Math.max(this.brushSize * 3, 18)
+      : this.brushSize;
   }
 
   getPointerPos(e) {
@@ -76,6 +85,8 @@ class DrawingCanvas {
     this.isPointerDown = true;
     this.lastX = x;
     this.lastY = y;
+    this.strokeCounter++;
+    this.currentStrokeId = Date.now().toString(36) + '-' + this.strokeCounter;
 
     // Draw single dot for click/tap
     const strokeData = {
@@ -83,8 +94,9 @@ class DrawingCanvas {
       fromY: y,
       toX: x + 0.1,
       toY: y + 0.1,
+      strokeId: this.currentStrokeId,
       color: this.currentTool === 'eraser' ? '#ffffff' : this.currentColor,
-      size: this.brushSize,
+      size: this.getStrokeSize(),
       isEraser: this.currentTool === 'eraser'
     };
 
@@ -103,8 +115,9 @@ class DrawingCanvas {
       fromY: this.lastY,
       toX: x,
       toY: y,
+      strokeId: this.currentStrokeId,
       color: this.currentTool === 'eraser' ? '#ffffff' : this.currentColor,
-      size: this.brushSize,
+      size: this.getStrokeSize(),
       isEraser: this.currentTool === 'eraser'
     };
 
