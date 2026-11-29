@@ -1,5 +1,5 @@
 {
-  "total": 704,
+  "total": 1703,
   "words": [
     {
       "id": 1,
@@ -124,12 +124,6 @@
     {
       "id": 21,
       "word": "কাঁচি",
-      "category": "দৈনন্দিন জীবন",
-      "difficulty": "easy"
-    },
-    {
-      "id": 22,
-      "word": "ছুড়ি",
       "category": "দৈনন্দিন জীবন",
       "difficulty": "easy"
     },
@@ -4224,6 +4218,6006 @@
       "word": "বলধা গার্ডেন",
       "category": "বিখ্যাত ব্যক্তি ও স্থান",
       "difficulty": "hard"
+    },
+    {
+      "id": 705,
+      "word": "চেয়ার",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 706,
+      "word": "টেবিল",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 707,
+      "word": "খাট",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 708,
+      "word": "আলমারি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 709,
+      "word": "তাক",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 710,
+      "word": "সোফা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 711,
+      "word": "মাদুর",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 712,
+      "word": "কম্বল",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 713,
+      "word": "লেপ",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 714,
+      "word": "টিউব লাইট",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 715,
+      "word": "বাল্ব",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 716,
+      "word": "সুইচ",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 717,
+      "word": "প্লাগ",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 718,
+      "word": "রিমোট",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 719,
+      "word": "এসি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 720,
+      "word": "হিটার",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 721,
+      "word": "গ্যাসের চুলা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 722,
+      "word": "কড়াই",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 723,
+      "word": "হাঁড়ি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 724,
+      "word": "চামচ",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 725,
+      "word": "কাঁটাচামচ",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 726,
+      "word": "ছুরি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 727,
+      "word": "হাতা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 728,
+      "word": "খুন্তি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 729,
+      "word": "বেলনা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 730,
+      "word": "ছাঁকনি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 731,
+      "word": "কেটলি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 732,
+      "word": "ফ্লাস্ক",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 733,
+      "word": "জগ",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 734,
+      "word": "টিফিন বক্স",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 735,
+      "word": "থালা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 736,
+      "word": "বাটি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 737,
+      "word": "কাপ",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 738,
+      "word": "পিরিচ",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 739,
+      "word": "ট্রে",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 740,
+      "word": "বোতল",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 741,
+      "word": "ঢাকনা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 742,
+      "word": "ঝুড়ি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 743,
+      "word": "বস্তা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 744,
+      "word": "থলে",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 745,
+      "word": "বদনা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 746,
+      "word": "গামলা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 747,
+      "word": "কল",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 748,
+      "word": "শাওয়ার",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 749,
+      "word": "বেসিন",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 750,
+      "word": "টুথপেস্ট",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 751,
+      "word": "শ্যাম্পু",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 752,
+      "word": "সুগন্ধি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 753,
+      "word": "রুমাল",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 754,
+      "word": "টিস্যু",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 755,
+      "word": "দেয়ালঘড়ি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 756,
+      "word": "ছবির ফ্রেম",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 757,
+      "word": "ফুলদানি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 758,
+      "word": "টেবিল ল্যাম্প",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 759,
+      "word": "টর্চলাইট",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 760,
+      "word": "দেশলাই",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 761,
+      "word": "লাইটার",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 762,
+      "word": "সিঁড়ি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 763,
+      "word": "ছাদ",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 764,
+      "word": "বারান্দা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 765,
+      "word": "গেট",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 766,
+      "word": "দেয়াল",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 767,
+      "word": "ইট",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 768,
+      "word": "হাতুড়ি",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 769,
+      "word": "পেরেক",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 770,
+      "word": "স্ক্রু ড্রাইভার",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 771,
+      "word": "করাত",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 772,
+      "word": "কুড়াল",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 773,
+      "word": "ফিতা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 774,
+      "word": "আঠা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 775,
+      "word": "রাবার",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 776,
+      "word": "পেন্সিল কাটার",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 777,
+      "word": "রঙ পেন্সিল",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 778,
+      "word": "জ্যামিতি বক্স",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 779,
+      "word": "ডাস্টার",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 780,
+      "word": "চক",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 781,
+      "word": "ব্ল্যাকবোর্ড",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 782,
+      "word": "স্কুল ব্যাগ",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 783,
+      "word": "মানচিত্র",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 784,
+      "word": "গ্লোব",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 785,
+      "word": "ঘণ্টা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 786,
+      "word": "কাপড়ের আলনা",
+      "category": "দৈনন্দিন জীবন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 787,
+      "word": "পাউরুটি",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 788,
+      "word": "মাখন",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 789,
+      "word": "জেলি",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 790,
+      "word": "পনির",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 791,
+      "word": "ঘি",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 792,
+      "word": "ছানা",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 793,
+      "word": "ক্ষীর",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 794,
+      "word": "ডিম ভাজি",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 795,
+      "word": "ওমলেট",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 796,
+      "word": "সেদ্ধ ডিম",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 797,
+      "word": "কাবাব",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 798,
+      "word": "শিক কাবাব",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 799,
+      "word": "মুরগির রোস্ট",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 800,
+      "word": "গরুর মাংস",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 801,
+      "word": "খাসির মাংস",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 802,
+      "word": "ইলিশ ভাজা",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 803,
+      "word": "চিংড়ি মাছ",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 804,
+      "word": "ভাপা পিঠা",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 805,
+      "word": "পুলি পিঠা",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 806,
+      "word": "চিতই পিঠা",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 807,
+      "word": "পাটিসাপটা",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 808,
+      "word": "নারকেলের নাড়ু",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 809,
+      "word": "মুড়ি",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 810,
+      "word": "চিড়া",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 811,
+      "word": "খই",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 812,
+      "word": "বাদাম",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 813,
+      "word": "চানাচুর",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 814,
+      "word": "বুট ভাজা",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 815,
+      "word": "ঝুরিভাজা",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 816,
+      "word": "আলুর চপ",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 817,
+      "word": "পেঁয়াজু",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 818,
+      "word": "বেগুনি",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 819,
+      "word": "ডালপুরি",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 820,
+      "word": "হালুয়া",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 821,
+      "word": "লাচ্ছি",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 822,
+      "word": "ঘোল",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 823,
+      "word": "লেবুর শরবত",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 824,
+      "word": "আখের রস",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 825,
+      "word": "ডাবের পানি",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 826,
+      "word": "কোল্ড ড্রিঙ্কস",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 827,
+      "word": "ফলের জুস",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 828,
+      "word": "মিল্কশেক",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 829,
+      "word": "সেমাই",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 830,
+      "word": "পোলাও",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 831,
+      "word": "ফ্রাইড রাইস",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 832,
+      "word": "চাউমিন",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 833,
+      "word": "মোমো",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 834,
+      "word": "স্যান্ডউইচ",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 835,
+      "word": "হট ডগ",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 836,
+      "word": "ফ্রেঞ্চ ফ্রাই",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 837,
+      "word": "চিপস",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 838,
+      "word": "চুইংগাম",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 839,
+      "word": "লজেন্স",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 840,
+      "word": "ডোনাট",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 841,
+      "word": "পেস্ট্রি",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 842,
+      "word": "কাপকেক",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 843,
+      "word": "প্যানকেক",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 844,
+      "word": "সালাদ",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 845,
+      "word": "ভর্তা",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 846,
+      "word": "আচার",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 847,
+      "word": "চাটনি",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 848,
+      "word": "টক দই",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 849,
+      "word": "মিষ্টি দই",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 850,
+      "word": "মোরব্বা",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 851,
+      "word": "তরকারি",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 852,
+      "word": "সবজি",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 853,
+      "word": "কোরমা",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 854,
+      "word": "রেজালা",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 855,
+      "word": "দুধ চা",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 856,
+      "word": "পুডিং",
+      "category": "খাবার ও পানীয়",
+      "difficulty": "easy"
+    },
+    {
+      "id": 857,
+      "word": "শাপলা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 858,
+      "word": "ইলিশ মাছ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 859,
+      "word": "একুশে ফেব্রুয়ারি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 860,
+      "word": "বিজয় দিবস",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 861,
+      "word": "স্বাধীনতা দিবস",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 862,
+      "word": "ঈদ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 863,
+      "word": "ঈদের চাঁদ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 864,
+      "word": "ঈদগাহ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 865,
+      "word": "মসজিদ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 866,
+      "word": "মন্দির",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 867,
+      "word": "গির্জা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 868,
+      "word": "প্যাগোডা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 869,
+      "word": "টুপি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 870,
+      "word": "পাঞ্জাবি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 871,
+      "word": "ধুতি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 872,
+      "word": "সালোয়ার কামিজ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 873,
+      "word": "ফতুয়া",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 874,
+      "word": "ওড়না",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 875,
+      "word": "টিপ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 876,
+      "word": "নূপুর",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 877,
+      "word": "কুরবানির গরু",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 878,
+      "word": "ঈদ কার্ড",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 879,
+      "word": "মেহেদি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 880,
+      "word": "কনে",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 881,
+      "word": "বর",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 882,
+      "word": "রথযাত্রা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 883,
+      "word": "দুর্গাপূজা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 884,
+      "word": "প্রদীপ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 885,
+      "word": "শঙ্খ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 886,
+      "word": "ধূপ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 887,
+      "word": "তসবিহ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 888,
+      "word": "জায়নামাজ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 889,
+      "word": "বাংলাদেশের মানচিত্র",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 890,
+      "word": "একুশে বইমেলা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 891,
+      "word": "ফুলের মালা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 892,
+      "word": "তালপাতার পাখা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 893,
+      "word": "নৌকাবাইচ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 894,
+      "word": "ময়ূরপঙ্খী নৌকা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 895,
+      "word": "বিয়ের কার্ড",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 896,
+      "word": "কাঁসার থালা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 897,
+      "word": "পাটের ব্যাগ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 898,
+      "word": "পাটের দড়ি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 899,
+      "word": "রঙিন ঘুড়ি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 900,
+      "word": "পাগড়ি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 901,
+      "word": "চরকা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 902,
+      "word": "তাঁত",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 903,
+      "word": "লাল পাড় সাদা শাড়ি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 904,
+      "word": "গ্রামের মেলা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 905,
+      "word": "বাঁশের বাঁশি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 906,
+      "word": "শীতলপাটি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 907,
+      "word": "জামদানি শাড়ি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 908,
+      "word": "রিকশা পেইন্টিং",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 909,
+      "word": "শাহবাগ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 910,
+      "word": "হাতিরঝিল",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 911,
+      "word": "রমনা পার্ক",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 912,
+      "word": "বাংলা বর্ণমালা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 913,
+      "word": "বাংলা বই",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 914,
+      "word": "প্রভাতফেরি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 915,
+      "word": "ইলিশ নৌকা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 916,
+      "word": "শাপলা পাতা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 917,
+      "word": "ভাতের হাঁড়ি",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 918,
+      "word": "পাটের আঁশ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 919,
+      "word": "চাঁদ-তারা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 920,
+      "word": "মোমবাতি মিছিল",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 921,
+      "word": "বিজয় স্তম্ভ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 922,
+      "word": "মিনার",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 923,
+      "word": "ঘণ্টাঘর",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 924,
+      "word": "বায়তুল মোকাররম",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 925,
+      "word": "ঢাকেশ্বরী মন্দির",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 926,
+      "word": "পুরোনো মসজিদ",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 927,
+      "word": "মেলার খেলনা",
+      "category": "বাংলাদেশ ও সংস্কৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 928,
+      "word": "গ্রামের বাড়ি",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 929,
+      "word": "উঠান",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 930,
+      "word": "বেড়া",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 931,
+      "word": "খুঁটি",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 932,
+      "word": "বাঁশ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 933,
+      "word": "চাটাই",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 934,
+      "word": "মাটির কলস",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 935,
+      "word": "কলসি",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 936,
+      "word": "ঘড়া",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 937,
+      "word": "ঘটি",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 938,
+      "word": "টিউবওয়েল",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 939,
+      "word": "ধান কাটা",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 940,
+      "word": "ধান মাড়াই",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 941,
+      "word": "ধানের শীষ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 942,
+      "word": "গোলা",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 943,
+      "word": "খড়",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 944,
+      "word": "তালপাতা",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 945,
+      "word": "লাউয়ের মাচা",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 946,
+      "word": "হাঁস-মুরগির খোঁয়াড়",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 947,
+      "word": "গোয়াল",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 948,
+      "word": "হালচাষ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 949,
+      "word": "বলদ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 950,
+      "word": "জেলের জাল",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 951,
+      "word": "বড়শি",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 952,
+      "word": "ছিপ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 953,
+      "word": "টোপ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 954,
+      "word": "মাছের ঝুড়ি",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 955,
+      "word": "কুঁড়েঘর",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 956,
+      "word": "ছনের ঘর",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 957,
+      "word": "বটগাছ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 958,
+      "word": "আমগাছ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 959,
+      "word": "তেঁতুলগাছ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 960,
+      "word": "কলাগাছ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 961,
+      "word": "সুপারি গাছ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 962,
+      "word": "খেজুর গাছ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 963,
+      "word": "খেজুরের রস",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 964,
+      "word": "গুড়",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 965,
+      "word": "পাটালি গুড়",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 966,
+      "word": "চাঁদনি রাত",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 967,
+      "word": "জোনাকি পোকা",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 968,
+      "word": "ঝিঁঝি পোকা",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 969,
+      "word": "কাদা",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 970,
+      "word": "ডাংগুলি",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 971,
+      "word": "লাটিম",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 972,
+      "word": "মার্বেল",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 973,
+      "word": "বউচি",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 974,
+      "word": "গাছে চড়া",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 975,
+      "word": "পুকুরে গোসল",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 976,
+      "word": "হাট বাজার",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 977,
+      "word": "বাজারের থলে",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 978,
+      "word": "নদীর ঘাট",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 979,
+      "word": "খেয়া নৌকা",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 980,
+      "word": "মাঝি",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 981,
+      "word": "নৌকার পাল",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 982,
+      "word": "বৈঠা",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 983,
+      "word": "লগি",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 984,
+      "word": "কাশফুল",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 985,
+      "word": "শাপলা ফুল",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 986,
+      "word": "পদ্মফুল",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 987,
+      "word": "কচুরিপানা",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 988,
+      "word": "পাঠশালা",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 989,
+      "word": "বটতলা",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 990,
+      "word": "চায়ের দোকান",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 991,
+      "word": "ঘাসের মাঠ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 992,
+      "word": "কাঠের সাঁকো",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 993,
+      "word": "কলাপাতা",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 994,
+      "word": "কলাপাতায় ভাত",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 995,
+      "word": "মাটির প্রদীপ",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 996,
+      "word": "পুকুরঘাট",
+      "category": "গ্রামবাংলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 997,
+      "word": "মোরগ",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 998,
+      "word": "মহিষ",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 999,
+      "word": "ভেড়া",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1000,
+      "word": "গাধা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1001,
+      "word": "ময়ূর",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1002,
+      "word": "রাজহাঁস",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1003,
+      "word": "বুলবুলি",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1004,
+      "word": "পানকৌড়ি",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1005,
+      "word": "সারস",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1006,
+      "word": "হাঁসের ছানা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1007,
+      "word": "পাখির বাসা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1008,
+      "word": "মৌমাছি",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1009,
+      "word": "প্রজাপতি",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1010,
+      "word": "ফড়িং",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1011,
+      "word": "পিঁপড়া",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1012,
+      "word": "মাছি",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1013,
+      "word": "মশা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1014,
+      "word": "তেলাপোকা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1015,
+      "word": "মাকড়সা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1016,
+      "word": "বিছা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1017,
+      "word": "কেঁচো",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1018,
+      "word": "শামুক",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1019,
+      "word": "ঝিনুক",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1020,
+      "word": "কাঁকড়া",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1021,
+      "word": "চিংড়ি",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1022,
+      "word": "কই মাছ",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1023,
+      "word": "রুই মাছ",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1024,
+      "word": "শিং মাছ",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1025,
+      "word": "মাগুর মাছ",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1026,
+      "word": "গোল্ডফিশ",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1027,
+      "word": "ডলফিন",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1028,
+      "word": "সীল",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1029,
+      "word": "পান্ডা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1030,
+      "word": "কোয়ালা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1031,
+      "word": "জেব্রা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1032,
+      "word": "গরিলা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1033,
+      "word": "শিম্পাঞ্জি",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1034,
+      "word": "নেকড়ে",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1035,
+      "word": "চিতাবাঘ",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1036,
+      "word": "দাঁড়কাক",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1037,
+      "word": "হায়েনা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1038,
+      "word": "সজারু",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1039,
+      "word": "কুকুরছানা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1040,
+      "word": "গিনিপিগ",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1041,
+      "word": "হ্যামস্টার",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1042,
+      "word": "ফ্লেমিংগো",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1043,
+      "word": "টুকান",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1044,
+      "word": "পেলিক্যান",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1045,
+      "word": "শকুন",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1046,
+      "word": "কাঠঠোকরা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1047,
+      "word": "বাবুই পাখি",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1048,
+      "word": "ঘুঘু",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1049,
+      "word": "হুদহুদ",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1050,
+      "word": "বাঘের বাচ্চা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1051,
+      "word": "হাতির বাচ্চা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1052,
+      "word": "বানরছানা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1053,
+      "word": "ছাগলছানা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1054,
+      "word": "বাছুর",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1055,
+      "word": "মুরগির ছানা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1056,
+      "word": "পাখির খাঁচা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1057,
+      "word": "সিংহের কেশর",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1058,
+      "word": "মাছের কাঁটা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1059,
+      "word": "মাকড়সার জাল",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1060,
+      "word": "মৌচাক",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1061,
+      "word": "রেশম পোকা",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1062,
+      "word": "লেডিবাগ",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1063,
+      "word": "গঙ্গাফড়িং",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1064,
+      "word": "তেলাপিয়া",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1065,
+      "word": "কাতলা মাছ",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1066,
+      "word": "পাখির পালক",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1067,
+      "word": "ময়ূরের পেখম",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1068,
+      "word": "উট পাখি",
+      "category": "প্রাণী ও পাখি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1069,
+      "word": "তাল",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1070,
+      "word": "খেজুর",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1071,
+      "word": "জাম",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1072,
+      "word": "জামরুল",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1073,
+      "word": "কালোজাম",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1074,
+      "word": "স্ট্রবেরি",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1075,
+      "word": "কিউই",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1076,
+      "word": "নাশপাতি",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1077,
+      "word": "চেরি",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1078,
+      "word": "ডুমুর",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1079,
+      "word": "কাজুবাদাম",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1080,
+      "word": "চিনাবাদাম",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1081,
+      "word": "কিশমিশ",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1082,
+      "word": "মালটা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1083,
+      "word": "আখ",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1084,
+      "word": "ভুট্টা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1085,
+      "word": "মটরশুঁটি",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1086,
+      "word": "শিম",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1087,
+      "word": "বরবটি",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1088,
+      "word": "কচু",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1089,
+      "word": "মিষ্টি আলু",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1090,
+      "word": "কাঁচা কলা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1091,
+      "word": "কাঁচা আম",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1092,
+      "word": "আমের আচার",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1093,
+      "word": "ধনেপাতা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1094,
+      "word": "পুদিনা পাতা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1095,
+      "word": "কাঁচা মরিচ",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1096,
+      "word": "শুকনো মরিচ",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1097,
+      "word": "হলুদ",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1098,
+      "word": "জিরা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1099,
+      "word": "এলাচ",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1100,
+      "word": "দারুচিনি",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1101,
+      "word": "লবঙ্গ",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1102,
+      "word": "তেজপাতা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1103,
+      "word": "সরিষা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1104,
+      "word": "মেথি",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1105,
+      "word": "পান",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1106,
+      "word": "সুপারি",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1107,
+      "word": "লাউ শাক",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1108,
+      "word": "ডাটা শাক",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1109,
+      "word": "লাল শাক",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1110,
+      "word": "পাট শাক",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1111,
+      "word": "ব্যাঙের ছাতা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1112,
+      "word": "কচুর লতি",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1113,
+      "word": "ওল",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1114,
+      "word": "কুমড়া ফুল",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1115,
+      "word": "কলার মোচা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1116,
+      "word": "ডাব",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1117,
+      "word": "কচি নারকেল",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1118,
+      "word": "নারকেলের মালা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1119,
+      "word": "কাঁঠালের কোয়া",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1120,
+      "word": "তরমুজের টুকরো",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1121,
+      "word": "রসুনের কোয়া",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1122,
+      "word": "ফলের ঝুড়ি",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1123,
+      "word": "সবজির ঝুড়ি",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1124,
+      "word": "সবজি বাজার",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1125,
+      "word": "ফলের দোকান",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1126,
+      "word": "আম গাছ",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1127,
+      "word": "আমের মুকুল",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1128,
+      "word": "কাঁচা পেঁপে",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1129,
+      "word": "কাঁচা তেঁতুল",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1130,
+      "word": "পাকা কলা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1131,
+      "word": "কলার ছড়ি",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1132,
+      "word": "পাকা পেঁপে",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1133,
+      "word": "লিচুর থোকা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1134,
+      "word": "আঙুরের থোকা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1135,
+      "word": "আপেলের টুকরো",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1136,
+      "word": "কাটা তরমুজ",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1137,
+      "word": "বাদামের খোসা",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1138,
+      "word": "সবজির ক্ষেত",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1139,
+      "word": "ফলের গাছ",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1140,
+      "word": "মরিচ গাছ",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1141,
+      "word": "লাউ গাছ",
+      "category": "ফলমূল ও শাকসবজি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1142,
+      "word": "দাদি",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1143,
+      "word": "শিশু",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1144,
+      "word": "বৃদ্ধ",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1145,
+      "word": "রাজা",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1146,
+      "word": "রানি",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1147,
+      "word": "রাজকুমারী",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1148,
+      "word": "সৈনিক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1149,
+      "word": "ডাকাত",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1150,
+      "word": "চোর",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1151,
+      "word": "ফেরিওয়ালা",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1152,
+      "word": "চা-ওয়ালা",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1153,
+      "word": "বাদামওয়ালা",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1154,
+      "word": "জমিদার",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1155,
+      "word": "ইমাম",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1156,
+      "word": "পুরোহিত",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1157,
+      "word": "কবিরাজ",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1158,
+      "word": "দারোয়ান",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1159,
+      "word": "বাসচালক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1160,
+      "word": "ট্রাকচালক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1161,
+      "word": "ট্রেনচালক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1162,
+      "word": "কুলি",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1163,
+      "word": "রাজমিস্ত্রি",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1164,
+      "word": "ইলেকট্রিশিয়ান",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1165,
+      "word": "প্লাম্বার",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1166,
+      "word": "মেকানিক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1167,
+      "word": "ডেন্টিস্ট",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1168,
+      "word": "ফার্মাসিস্ট",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1169,
+      "word": "ব্যাংকার",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1170,
+      "word": "নর্তকী",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1171,
+      "word": "গায়ক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1172,
+      "word": "বাদক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1173,
+      "word": "ঢুলি",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1174,
+      "word": "খেলোয়াড়",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1175,
+      "word": "কোচ",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1176,
+      "word": "রেফারি",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1177,
+      "word": "দর্শক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1178,
+      "word": "ব্যবসায়ী",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1179,
+      "word": "কাঠমিস্ত্রি",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1180,
+      "word": "রঙের মিস্ত্রি",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1181,
+      "word": "হকার",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1182,
+      "word": "ক্যামেরাম্যান",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1183,
+      "word": "উপস্থাপক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1184,
+      "word": "ক্লাউন",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1185,
+      "word": "ডুবুরি",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1186,
+      "word": "সাইকেল মিস্ত্রি",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1187,
+      "word": "ট্রাফিক পুলিশ",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1188,
+      "word": "বিমানবালা",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1189,
+      "word": "ড্রাইভার",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1190,
+      "word": "কন্ডাক্টর",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1191,
+      "word": "টিকিট চেকার",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1192,
+      "word": "ঘটক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1193,
+      "word": "পুতুলনাচিয়ে",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1194,
+      "word": "বাউল",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1195,
+      "word": "বর্ষাত্রী",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1196,
+      "word": "পরিচ্ছন্নতাকর্মী",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1197,
+      "word": "ঝাড়ুদার",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1198,
+      "word": "মাছওয়ালা",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1199,
+      "word": "সবজিওয়ালা",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1200,
+      "word": "ফলওয়ালা",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1201,
+      "word": "দুধওয়ালা",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1202,
+      "word": "পত্রিকাওয়ালা",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1203,
+      "word": "চা বাগানের শ্রমিক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1204,
+      "word": "ইট ভাঙা শ্রমিক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1205,
+      "word": "ভ্যানচালক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1206,
+      "word": "মোটরসাইকেল আরোহী",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1207,
+      "word": "সাইকেল আরোহী",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1208,
+      "word": "পর্যটক",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1209,
+      "word": "তাঁতি",
+      "category": "পেশা ও মানুষ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1210,
+      "word": "ঘুড়ি ওড়ানো",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1211,
+      "word": "চোর পুলিশ",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1212,
+      "word": "লুকোচুরি",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1213,
+      "word": "ছোঁয়াছুঁয়ি",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1214,
+      "word": "পাশা",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1215,
+      "word": "ক্যারাম বোর্ড",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1216,
+      "word": "তাস",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1217,
+      "word": "সাপ লুডু",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1218,
+      "word": "মনোপলি",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1219,
+      "word": "জিগস পাজল",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1220,
+      "word": "রুবিক্স কিউব",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1221,
+      "word": "দোলনা",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1222,
+      "word": "স্লাইড",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1223,
+      "word": "খেলার মাঠ",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1224,
+      "word": "টেনিস",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1225,
+      "word": "টেনিস র‍্যাকেট",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1226,
+      "word": "ব্যাডমিন্টন র‍্যাকেট",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1227,
+      "word": "শাটলকক",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1228,
+      "word": "গোলপোস্ট",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1229,
+      "word": "গোলকিপার",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1230,
+      "word": "ফুটবল মাঠ",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1231,
+      "word": "রেফারির বাঁশি",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1232,
+      "word": "লাল কার্ড",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1233,
+      "word": "হলুদ কার্ড",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1234,
+      "word": "পেনাল্টি",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1235,
+      "word": "ছক্কা",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1236,
+      "word": "বোল্ড আউট",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1237,
+      "word": "ক্যাচ",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1238,
+      "word": "ক্রিকেট মাঠ",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1239,
+      "word": "বিশ্বকাপ",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1240,
+      "word": "মেডেল",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1241,
+      "word": "স্বর্ণপদক",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1242,
+      "word": "দৌড় প্রতিযোগিতা",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1243,
+      "word": "ম্যারাথন",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1244,
+      "word": "লং জাম্প",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1245,
+      "word": "হাই জাম্প",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1246,
+      "word": "বর্শা নিক্ষেপ",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1247,
+      "word": "নৌকা বাইচ",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1248,
+      "word": "ঘোড়দৌড়",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1249,
+      "word": "সাইকেল রেস",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1250,
+      "word": "যোগব্যায়াম",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1251,
+      "word": "ব্যায়াম",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1252,
+      "word": "ডাম্বেল",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1253,
+      "word": "জিম",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1254,
+      "word": "ট্রেডমিল",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1255,
+      "word": "স্টপওয়াচ",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1256,
+      "word": "দাবার ঘুঁটি",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1257,
+      "word": "ঘুঁটি",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1258,
+      "word": "দড়ি টানাটানি",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1259,
+      "word": "বস্তা দৌড়",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1260,
+      "word": "চামচ দৌড়",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1261,
+      "word": "মিউজিক্যাল চেয়ার",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1262,
+      "word": "ব্যাটসম্যান",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1263,
+      "word": "বোলার",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1264,
+      "word": "উইকেটকিপার",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1265,
+      "word": "আম্পায়ার",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1266,
+      "word": "ফিল্ডার",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1267,
+      "word": "স্ট্রাইকার",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1268,
+      "word": "স্টেডিয়াম",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1269,
+      "word": "গ্যালারি",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1270,
+      "word": "ফুটবল জার্সি",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1271,
+      "word": "বুট জুতা",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1272,
+      "word": "ক্রিকেট হেলমেট",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1273,
+      "word": "স্কোরবোর্ড",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1274,
+      "word": "পিং পং বল",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1275,
+      "word": "সাঁতারের চশমা",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1276,
+      "word": "সুইমিং পুল",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1277,
+      "word": "ডাইভিং বোর্ড",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1278,
+      "word": "লাইফ জ্যাকেট",
+      "category": "খেলাধুলা",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1279,
+      "word": "ব্যান্ড",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1280,
+      "word": "কনসার্ট",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1281,
+      "word": "মঞ্চ",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1282,
+      "word": "সিনেমার পোস্টার",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1283,
+      "word": "বিজ্ঞাপন",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1284,
+      "word": "ধারাবাহিক নাটক",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1285,
+      "word": "সংবাদ পাঠক",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1286,
+      "word": "রিমোট কন্ট্রোল",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1287,
+      "word": "চ্যানেল",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1288,
+      "word": "গানের আসর",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1289,
+      "word": "কারাওকে",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1290,
+      "word": "ডিজে",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1291,
+      "word": "স্টেজ",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1292,
+      "word": "মাইক",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1293,
+      "word": "গল্পের বই",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1294,
+      "word": "কমিক্স",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1295,
+      "word": "ধাঁধা",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1296,
+      "word": "জাদু",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1297,
+      "word": "জাদুর টুপি",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1298,
+      "word": "তাসের জাদু",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1299,
+      "word": "বানরের খেলা",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1300,
+      "word": "ভাল্লুক নাচ",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1301,
+      "word": "নাগরদোলা",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1302,
+      "word": "রোলার কোস্টার",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1303,
+      "word": "চরকি",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1304,
+      "word": "মেলা",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1305,
+      "word": "পার্ক",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1306,
+      "word": "চিড়িয়াখানা",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1307,
+      "word": "জাদুঘর",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1308,
+      "word": "আতশবাজি",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1309,
+      "word": "ফানুস",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1310,
+      "word": "জন্মদিনের কেক",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1311,
+      "word": "জন্মদিনের টুপি",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1312,
+      "word": "পার্টি",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1313,
+      "word": "উপহার",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1314,
+      "word": "কার্ড",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1315,
+      "word": "লোকনৃত্য",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1316,
+      "word": "কার্টুন আঁকা",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1317,
+      "word": "ম্যাজিক শো",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1318,
+      "word": "ঢাকঢোল",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1319,
+      "word": "সানাই",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1320,
+      "word": "খঞ্জনি",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1321,
+      "word": "করতাল",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1322,
+      "word": "মন্দিরা",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1323,
+      "word": "সারিন্দা",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1324,
+      "word": "সেতার",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1325,
+      "word": "এসরাজ",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1326,
+      "word": "মাউথ অর্গান",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1327,
+      "word": "ড্রামস",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1328,
+      "word": "সংগীত শিল্পী",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1329,
+      "word": "কবিতা আবৃত্তি",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1330,
+      "word": "গল্প বলা",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1331,
+      "word": "পুতুলের ঘর",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1332,
+      "word": "খেলনা গাড়ি",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1333,
+      "word": "খেলনা বন্দুক",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1334,
+      "word": "খেলনা ট্রেন",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1335,
+      "word": "খেলনা বিমান",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1336,
+      "word": "টেডি বিয়ার",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1337,
+      "word": "সাবানের বুদবুদ",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1338,
+      "word": "রঙিন চশমা",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1339,
+      "word": "ছবি আঁকা",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1340,
+      "word": "রঙের বাক্স",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1341,
+      "word": "তুলি",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1342,
+      "word": "ইজেল",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1343,
+      "word": "ক্যানভাস",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1344,
+      "word": "ছবির প্রদর্শনী",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1345,
+      "word": "সেলফি তোলা",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1346,
+      "word": "ফটো অ্যালবাম",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1347,
+      "word": "পোস্টকার্ড",
+      "category": "সিনেমা ও বিনোদন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1348,
+      "word": "স্মার্টফোন",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1349,
+      "word": "ফোন",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1350,
+      "word": "টেলিফোন",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1351,
+      "word": "রিসিভার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1352,
+      "word": "হেডসেট",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1353,
+      "word": "সিসিটিভি",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1354,
+      "word": "লিফট",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1355,
+      "word": "এসকেলেটর",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1356,
+      "word": "এটিএম",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1357,
+      "word": "বিদ্যুতের খুঁটি",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1358,
+      "word": "বিদ্যুতের তার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1359,
+      "word": "জেনারেটর",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1360,
+      "word": "বায়ুকল",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1361,
+      "word": "টাইপরাইটার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1362,
+      "word": "ক্যাসেট",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1363,
+      "word": "মোবাইল টাওয়ার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1364,
+      "word": "স্যাটেলাইট ডিশ",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1365,
+      "word": "অ্যান্টেনা",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1366,
+      "word": "ডিজিটাল ঘড়ি",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1367,
+      "word": "কম্পাস",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1368,
+      "word": "চুম্বক",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1369,
+      "word": "আতশ কাচ",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1370,
+      "word": "টর্চ",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1371,
+      "word": "লেজার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1372,
+      "word": "ইমোজি",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1373,
+      "word": "কিউআর কোড",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1374,
+      "word": "এক্সটেনশন বোর্ড",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1375,
+      "word": "চার্জিং ক্যাবল",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1376,
+      "word": "ইয়ারফোন",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1377,
+      "word": "ব্লুটুথ স্পিকার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1378,
+      "word": "ভিডিও কল",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1379,
+      "word": "সেলফি স্টিক",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1380,
+      "word": "ট্রাইপড",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1381,
+      "word": "ডিভিডি",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1382,
+      "word": "এয়ার কন্ডিশনার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1383,
+      "word": "টেলিফোন বুথ",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1384,
+      "word": "ভিডিও গেম",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1385,
+      "word": "মোবাইল গেম",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1386,
+      "word": "টাচ স্ক্রিন",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1387,
+      "word": "স্ক্রিনশট",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1388,
+      "word": "ওয়েবক্যাম",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1389,
+      "word": "ডেস্কটপ",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1390,
+      "word": "রেডিও সেট",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1391,
+      "word": "টেপ রেকর্ডার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1392,
+      "word": "ওয়াকি-টকি",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1393,
+      "word": "বিমানের ককপিট",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1394,
+      "word": "রোবট হাত",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1395,
+      "word": "মহাকাশ স্টেশন",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1396,
+      "word": "এক্সরে মেশিন",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1397,
+      "word": "ব্লাড প্রেসার মেশিন",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1398,
+      "word": "ওজন মাপার যন্ত্র",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1399,
+      "word": "ডিজিটাল স্কেল",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1400,
+      "word": "সৌর বাতি",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1401,
+      "word": "বিদ্যুৎ মিটার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1402,
+      "word": "ইলেকট্রিক কেটলি",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1403,
+      "word": "ইলেকট্রিক ইস্ত্রি",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1404,
+      "word": "ব্লেন্ডার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1405,
+      "word": "রাইস কুকার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1406,
+      "word": "টোস্টার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1407,
+      "word": "মিক্সার গ্রাইন্ডার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1408,
+      "word": "ভিডিও ক্যামেরা",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1409,
+      "word": "ডিজিটাল ক্যামেরা",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1410,
+      "word": "পানির পাম্প",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1411,
+      "word": "সোলার ল্যাম্প",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1412,
+      "word": "ফিটনেস ব্যান্ড",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1413,
+      "word": "ইলেকট্রিক গাড়ি",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1414,
+      "word": "চার্জিং স্টেশন",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1415,
+      "word": "মোবাইল কভার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1416,
+      "word": "ওভেন",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1417,
+      "word": "লাউডস্পিকার",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1418,
+      "word": "ফায়ার অ্যালার্ম",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1419,
+      "word": "কম্পিউটার ডেস্ক",
+      "category": "প্রযুক্তি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1420,
+      "word": "ঢেউ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1421,
+      "word": "শঙ্খ ঝিনুক",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1422,
+      "word": "নক্ষত্র",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1423,
+      "word": "শুকতারা",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1424,
+      "word": "সূর্যগ্রহণ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1425,
+      "word": "চন্দ্রগ্রহণ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1426,
+      "word": "অমাবস্যা",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1427,
+      "word": "অর্ধচন্দ্র",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1428,
+      "word": "বৃষ্টির ফোঁটা",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1429,
+      "word": "বজ্রপাত",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1430,
+      "word": "শিলাবৃষ্টি",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1431,
+      "word": "তুষার",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1432,
+      "word": "তুষারমানব",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1433,
+      "word": "বরফের টুকরো",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1434,
+      "word": "শীত",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1435,
+      "word": "গ্রীষ্ম",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1436,
+      "word": "বর্ষা",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1437,
+      "word": "শরৎ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1438,
+      "word": "বসন্ত",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1439,
+      "word": "শিউলি ফুল",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1440,
+      "word": "গোলাপ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1441,
+      "word": "গাঁদা ফুল",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1442,
+      "word": "সূর্যমুখী",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1443,
+      "word": "জবা ফুল",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1444,
+      "word": "বেলি ফুল",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1445,
+      "word": "রজনীগন্ধা",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1446,
+      "word": "কদম ফুল",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1447,
+      "word": "কৃষ্ণচূড়া",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1448,
+      "word": "পলাশ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1449,
+      "word": "পদ্ম",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1450,
+      "word": "কাঁটা",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1451,
+      "word": "ক্যাকটাস",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1452,
+      "word": "ঝোপ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1453,
+      "word": "লতা",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1454,
+      "word": "শিকড়",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1455,
+      "word": "গাছের গুঁড়ি",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1456,
+      "word": "বীজ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1457,
+      "word": "চারাগাছ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1458,
+      "word": "কুঁড়ি",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1459,
+      "word": "খাল",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1460,
+      "word": "হ্রদ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1461,
+      "word": "ঝিল",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1462,
+      "word": "বালুচর",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1463,
+      "word": "চর",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1464,
+      "word": "পাহাড়ি পথ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1465,
+      "word": "চূড়া",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1466,
+      "word": "বরফের পাহাড়",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1467,
+      "word": "মরীচিকা",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1468,
+      "word": "দিগন্ত",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1469,
+      "word": "সন্ধ্যা",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1470,
+      "word": "ভোর",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1471,
+      "word": "রাত",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1472,
+      "word": "দুপুর",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1473,
+      "word": "কালবৈশাখী",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1474,
+      "word": "রোদ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1475,
+      "word": "ছায়া",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1476,
+      "word": "মেঘলা আকাশ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1477,
+      "word": "নীল আকাশ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1478,
+      "word": "তারাভরা রাত",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1479,
+      "word": "চাঁদের আলো",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1480,
+      "word": "সূর্যের আলো",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1481,
+      "word": "ঝরা পাতা",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1482,
+      "word": "শুকনো পাতা",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1483,
+      "word": "ফুলের বাগান",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1484,
+      "word": "বনের পথ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1485,
+      "word": "নদীর বাঁক",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1486,
+      "word": "সাগরের ঢেউ",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1487,
+      "word": "সমুদ্রের বালি",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1488,
+      "word": "সূর্যমুখীর ক্ষেত",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1489,
+      "word": "মেঘের গর্জন",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1490,
+      "word": "বন্যার পানি",
+      "category": "প্রকৃতি",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1491,
+      "word": "হাসি",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1492,
+      "word": "কান্না",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1493,
+      "word": "ঘুম",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1494,
+      "word": "হাঁচি",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1495,
+      "word": "হাই তোলা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1496,
+      "word": "ঢেঁকুর",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1497,
+      "word": "টাক মাথা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1498,
+      "word": "গোঁফ",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1499,
+      "word": "দাড়ি",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1500,
+      "word": "ভুঁড়ি",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1501,
+      "word": "মোটা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1502,
+      "word": "চিকন",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1503,
+      "word": "লম্বু",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1504,
+      "word": "বেঁটে",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1505,
+      "word": "ধাক্কা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1506,
+      "word": "পিছলে পড়া",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1507,
+      "word": "কলার খোসা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1508,
+      "word": "খরগোশ ও কচ্ছপ",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1509,
+      "word": "শেয়াল ও আঙুর",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1510,
+      "word": "টুনটুনি ও বিড়াল",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1511,
+      "word": "ঠাকুরমার ঝুলি",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1512,
+      "word": "আলাদিনের চেরাগ",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1513,
+      "word": "আলিবাবা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1514,
+      "word": "গোপাল ভাঁড়",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1515,
+      "word": "জুতো চোর",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1516,
+      "word": "পাজি ছেলে",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1517,
+      "word": "ভূতের বাড়ি",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1518,
+      "word": "ভূতের গল্প",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1519,
+      "word": "বিড়ালের গলায় ঘণ্টা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1520,
+      "word": "কুমিরের ছানা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1521,
+      "word": "শেয়ালের বিয়ে",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1522,
+      "word": "ভেংচি কাটা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1523,
+      "word": "কান ধরে ওঠবস",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1524,
+      "word": "ডিগবাজি",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1525,
+      "word": "লাফালাফি",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1526,
+      "word": "মারামারি",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1527,
+      "word": "বেণী",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1528,
+      "word": "টিকটিকি",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1529,
+      "word": "গিরগিটির রঙ",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1530,
+      "word": "চশমা পরা বিড়াল",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1531,
+      "word": "টুপি পরা কুকুর",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1532,
+      "word": "নাচিয়ে হাতি",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1533,
+      "word": "উড়ন্ত শূকর",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1534,
+      "word": "ভূতের ভয়",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1535,
+      "word": "অন্ধকার",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1536,
+      "word": "আয়নায় ভূত",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1537,
+      "word": "বিয়ে বাড়ি",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1538,
+      "word": "জন্মদিন",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1539,
+      "word": "পিকনিক",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1540,
+      "word": "রান্নাঘরে বিড়াল",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1541,
+      "word": "গলায় কাঁটা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1542,
+      "word": "ঘুমে ঢুলুঢুলু",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1543,
+      "word": "ঘুড়ির লেজ",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1544,
+      "word": "সুতো কাটা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1545,
+      "word": "বেলুন ফাটা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1546,
+      "word": "আইসক্রিম গলে যাওয়া",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1547,
+      "word": "ছাতা উড়ে যাওয়া",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1548,
+      "word": "হাতির শুঁড়",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1549,
+      "word": "জিরাফের লম্বা গলা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1550,
+      "word": "কুকুরের লেজ নাড়া",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1551,
+      "word": "বিড়ালের ম্যাঁও",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1552,
+      "word": "মোরগের ডাক",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1553,
+      "word": "হাঁসের হাঁটা",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1554,
+      "word": "পেঙ্গুইনের নাচ",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1555,
+      "word": "বানরের লাফ",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1556,
+      "word": "হাসিমুখ",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1557,
+      "word": "কান্নার মুখ",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1558,
+      "word": "রাগী মুখ",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1559,
+      "word": "অবাক মুখ",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1560,
+      "word": "ঘুমন্ত মুখ",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1561,
+      "word": "ভাঁড়ের নাচ",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1562,
+      "word": "দাদুর লাঠি",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1563,
+      "word": "দাদির পান",
+      "category": "মজার শব্দ",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1564,
+      "word": "বাস",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1565,
+      "word": "ট্রাক",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1566,
+      "word": "ট্যাক্সি",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1567,
+      "word": "সিএনজি",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1568,
+      "word": "অটোরিকশা",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1569,
+      "word": "টেম্পো",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1570,
+      "word": "মোটরসাইকেল",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1571,
+      "word": "সাইকেল",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1572,
+      "word": "স্কুটার",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1573,
+      "word": "ভ্যান",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1574,
+      "word": "ঠেলাগাড়ি",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1575,
+      "word": "লঞ্চ",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1576,
+      "word": "স্টিমার",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1577,
+      "word": "ফেরি",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1578,
+      "word": "স্পিডবোট",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1579,
+      "word": "ট্রলার",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1580,
+      "word": "সাম্পান",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1581,
+      "word": "কলার ভেলা",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1582,
+      "word": "বিমান",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1583,
+      "word": "হেলিকপ্টার",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1584,
+      "word": "গরম বাতাসের বেলুন",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1585,
+      "word": "মেট্রোরেল",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1586,
+      "word": "ট্রাম",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1587,
+      "word": "ক্রেন",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1588,
+      "word": "বুলডোজার",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1589,
+      "word": "রোড রোলার",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1590,
+      "word": "ট্র্যাক্টর",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1591,
+      "word": "ফায়ার ট্রাক",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1592,
+      "word": "পুলিশের গাড়ি",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1593,
+      "word": "স্কুলবাস",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1594,
+      "word": "দোতলা বাস",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1595,
+      "word": "লরি",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1596,
+      "word": "পিকআপ",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1597,
+      "word": "জিপ",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1598,
+      "word": "রেসিং কার",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1599,
+      "word": "গাড়ি",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1600,
+      "word": "মাইক্রোবাস",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1601,
+      "word": "লোকাল ট্রেন",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1602,
+      "word": "রেলস্টেশন",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1603,
+      "word": "বাস স্ট্যান্ড",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1604,
+      "word": "রাস্তা",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1605,
+      "word": "জেব্রা ক্রসিং",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1606,
+      "word": "সাইনবোর্ড",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1607,
+      "word": "স্পিডব্রেকার",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1608,
+      "word": "পেট্রোল পাম্প",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1609,
+      "word": "হর্ন",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1610,
+      "word": "স্টিয়ারিং",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1611,
+      "word": "চাকা",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1612,
+      "word": "টায়ার",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1613,
+      "word": "মহিষের গাড়ি",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1614,
+      "word": "রথ",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1615,
+      "word": "সাইকেলের ঘণ্টা",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1616,
+      "word": "নৌকার হাল",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1617,
+      "word": "জাহাজের নোঙর",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1618,
+      "word": "বন্দর",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1619,
+      "word": "লাইটহাউস",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1620,
+      "word": "রানওয়ে",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1621,
+      "word": "বিমানের ডানা",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1622,
+      "word": "মোটরসাইকেলের হেলমেট",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1623,
+      "word": "ট্রেনের ইঞ্জিন",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1624,
+      "word": "রেলগেট",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1625,
+      "word": "সিটবেল্ট",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1626,
+      "word": "গাড়ির হেডলাইট",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1627,
+      "word": "গাড়ির চাবি",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1628,
+      "word": "ইঞ্জিন",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1629,
+      "word": "মাস্তুল",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1630,
+      "word": "নোঙর",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1631,
+      "word": "হাল",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1632,
+      "word": "ওভারব্রিজ",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1633,
+      "word": "রিকশার প্যাডেল",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1634,
+      "word": "গাড়ির ওয়াইপার",
+      "category": "যানবাহন",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1635,
+      "word": "শার্ট",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1636,
+      "word": "প্যান্ট",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1637,
+      "word": "টি-শার্ট",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1638,
+      "word": "গেঞ্জি",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1639,
+      "word": "জামা",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1640,
+      "word": "ফ্রক",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1641,
+      "word": "স্কার্ট",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1642,
+      "word": "কোট",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1643,
+      "word": "সোয়েটার",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1644,
+      "word": "জ্যাকেট",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1645,
+      "word": "মাফলার",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1646,
+      "word": "ক্যাপ",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1647,
+      "word": "মোজা",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1648,
+      "word": "স্যান্ডেল",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1649,
+      "word": "চপ্পল",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1650,
+      "word": "বুট",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1651,
+      "word": "স্নিকার",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1652,
+      "word": "বেল্ট",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1653,
+      "word": "টাই",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1654,
+      "word": "আংটি",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1655,
+      "word": "হার",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1656,
+      "word": "চুড়ি",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1657,
+      "word": "ব্রেসলেট",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1658,
+      "word": "স্কার্ফ",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1659,
+      "word": "স্কুল ইউনিফর্ম",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1660,
+      "word": "রেইনকোট",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1661,
+      "word": "গামবুট",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1662,
+      "word": "মুখ",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1663,
+      "word": "চোখ",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1664,
+      "word": "নাক",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1665,
+      "word": "কান",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1666,
+      "word": "দাঁত",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1667,
+      "word": "জিভ",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1668,
+      "word": "ঠোঁট",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1669,
+      "word": "চুল",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1670,
+      "word": "ভুরু",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1671,
+      "word": "গাল",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1672,
+      "word": "থুতনি",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1673,
+      "word": "ঘাড়",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1674,
+      "word": "কাঁধ",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1675,
+      "word": "হাত",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1676,
+      "word": "আঙুল",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1677,
+      "word": "বুড়ো আঙুল",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1678,
+      "word": "নখ",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1679,
+      "word": "পা",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1680,
+      "word": "হাঁটু",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1681,
+      "word": "পায়ের পাতা",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1682,
+      "word": "পেট",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1683,
+      "word": "পিঠ",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1684,
+      "word": "হাড়",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1685,
+      "word": "মাথা",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1686,
+      "word": "হাতের তালু",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1687,
+      "word": "কনুই",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1688,
+      "word": "কপাল",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1689,
+      "word": "চোখের পাতা",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1690,
+      "word": "চোখের চশমা",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1691,
+      "word": "নাকের ডগা",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1692,
+      "word": "দাঁতের ব্রাশ",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1693,
+      "word": "পায়ের ছাপ",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1694,
+      "word": "হাতের ছাপ",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1695,
+      "word": "আঙুলের ছাপ",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1696,
+      "word": "লম্বা চুল",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1697,
+      "word": "ছোট চুল",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1698,
+      "word": "কোঁকড়া চুল",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1699,
+      "word": "টাক",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1700,
+      "word": "পাকা চুল",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1701,
+      "word": "গলার মালা",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1702,
+      "word": "চুলের ক্লিপ",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1703,
+      "word": "চুলের ব্যান্ড",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
+    },
+    {
+      "id": 1704,
+      "word": "সানগ্লাস",
+      "category": "পোশাক ও শরীর",
+      "difficulty": "easy"
     }
   ],
   "categories": [
@@ -4240,6 +10234,8 @@
     "প্রকৃতি",
     "মজার শব্দ",
     "কঠিন শব্দ",
-    "বিখ্যাত ব্যক্তি ও স্থান"
+    "বিখ্যাত ব্যক্তি ও স্থান",
+    "যানবাহন",
+    "পোশাক ও শরীর"
   ]
 }
