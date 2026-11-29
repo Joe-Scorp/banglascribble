@@ -14,6 +14,15 @@ document.addEventListener('DOMContentLoaded', () => {
     nickname: localStorage.getItem('banglascribble_nick') || getRandomBengaliName(),
     avatar: AvatarHelper.getRandomAvatar()
   };
+  // Anonymous id for this browser (lets the server stop a kicked player from instantly rejoining)
+  try {
+    let cid = localStorage.getItem('banglascribble_cid');
+    if (!cid) {
+      cid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem('banglascribble_cid', cid);
+    }
+    myPlayerInfo.clientId = cid;
+  } catch (e) { /* storage blocked: kick still works, only the rejoin block is skipped */ }
   let currentRoom = null;
   let isMyDrawingTurn = false;
 
@@ -397,6 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function updatePlayerList(players) {
     playerListContainer.innerHTML = '';
     const sorted = [...players].sort((a, b) => b.score - a.score);
+    const meInList = players.find(pl => pl.id === socket.id);
 
     sorted.forEach((p, idx) => {
       const card = document.createElement('div');
@@ -444,9 +454,66 @@ document.addEventListener('DOMContentLoaded', () => {
 
       card.appendChild(avatarBox);
       card.appendChild(infoBox);
+
+      // Tap a player to kick: public rooms = vote kick, private rooms = host only
+      const canAct = currentRoom && p.id !== socket.id &&
+        (currentRoom.isPrivate ? !!(meInList && meInList.isHost) : true);
+      if (canAct) {
+        card.classList.add('is-clickable');
+        card.addEventListener('click', () => openPlayerSheet(p));
+      }
+
       playerListContainer.appendChild(card);
     });
   }
+
+  // --- Player action sheet (vote kick / host kick) ---
+  const playerSheet = document.getElementById('player-sheet');
+  const playerSheetName = document.getElementById('player-sheet-name');
+  const playerSheetHint = document.getElementById('player-sheet-hint');
+  const playerSheetAction = document.getElementById('player-sheet-action');
+  const playerSheetCancel = document.getElementById('player-sheet-cancel');
+  let sheetTarget = null;
+
+  function openPlayerSheet(p) {
+    sheetTarget = p;
+    const isPrivate = currentRoom && currentRoom.isPrivate;
+    playerSheetName.textContent = p.nickname;
+    playerSheetAction.textContent = isPrivate ? '❌ রুম থেকে কিক করুন' : '🗳️ ভোট কিক করুন';
+    playerSheetHint.textContent = isPrivate
+      ? 'হোস্ট হিসেবে আপনি সরাসরি এই খেলোয়াড়কে বের করে দিতে পারেন।'
+      : 'বেশিরভাগ খেলোয়াড় ভোট দিলে এই খেলোয়াড়কে রুম থেকে বের করে দেওয়া হবে।';
+    playerSheet.classList.remove('hidden');
+  }
+
+  function closePlayerSheet() {
+    playerSheet.classList.add('hidden');
+    sheetTarget = null;
+  }
+
+  playerSheetCancel.addEventListener('click', closePlayerSheet);
+  playerSheet.addEventListener('click', (e) => {
+    if (e.target === playerSheet) closePlayerSheet();
+  });
+  playerSheetAction.addEventListener('click', () => {
+    if (!sheetTarget || !currentRoom) return;
+    const eventName = currentRoom.isPrivate ? 'kick_player' : 'vote_kick';
+    const targetId = sheetTarget.id;
+    playerSheetAction.disabled = true;
+    socket.emit(eventName, targetId, (res) => {
+      playerSheetAction.disabled = false;
+      closePlayerSheet();
+      if (res && !res.success) {
+        alert(res.error || 'কিক করা সম্ভব হয়নি।');
+      }
+    });
+  });
+
+  // You were kicked out of the room
+  socket.on('kicked', (data) => {
+    alert((data && data.text) || 'আপনাকে এই রুম থেকে বের করে দেওয়া হয়েছে।');
+    window.location.href = window.location.pathname;
+  });
 
   // --- Socket.IO Event Handlers ---
 
