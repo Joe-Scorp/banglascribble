@@ -1,8 +1,10 @@
 // server/game/Player.js
 
 class Player {
-  constructor(socketId, nickname, avatar = {}) {
+  constructor(socketId, nickname, avatar = {}, clientId = '') {
     this.id = socketId;
+    // Anonymous per-browser id, used only to stop a kicked player from instantly rejoining
+    this.clientId = typeof clientId === 'string' ? clientId.slice(0, 64) : '';
     this.nickname = this.sanitizeNickname(nickname);
     this.avatar = {
       color: avatar.color || '#3b82f6',

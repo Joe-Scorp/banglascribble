@@ -21,7 +21,7 @@ class RoomManager {
     return code;
   }
 
-  createPrivateRoom(hostSocket, nickname, avatar, settings = {}) {
+  createPrivateRoom(hostSocket, nickname, avatar, settings = {}, clientId = '') {
     this.leaveCurrentRoom(hostSocket.id);
 
     const roomId = this.generateRoomCode();
@@ -30,7 +30,7 @@ class RoomManager {
     if (settings.rounds) room.settings.rounds = settings.rounds;
     if (settings.drawTime) room.settings.drawTime = settings.drawTime;
 
-    const hostPlayer = new Player(hostSocket.id, nickname, avatar);
+    const hostPlayer = new Player(hostSocket.id, nickname, avatar, clientId);
     room.addPlayer(hostPlayer);
 
     this.rooms.set(roomId, room);
@@ -40,7 +40,7 @@ class RoomManager {
     return { success: true, room, player: hostPlayer };
   }
 
-  joinRoom(socket, roomId, nickname, avatar) {
+  joinRoom(socket, roomId, nickname, avatar, clientId = '') {
     this.leaveCurrentRoom(socket.id);
 
     const upperRoomId = (roomId || '').trim().toUpperCase();
@@ -54,7 +54,11 @@ class RoomManager {
       return { success: false, error: 'রুমটি পরিপূর্ণ হয়ে গেছে।' };
     }
 
-    const player = new Player(socket.id, nickname, avatar);
+    if (room.isBanned(clientId)) {
+      return { success: false, error: 'আপনাকে এই রুম থেকে সাময়িকভাবে বের করে দেওয়া হয়েছে।' };
+    }
+
+    const player = new Player(socket.id, nickname, avatar, clientId);
     room.addPlayer(player);
 
     this.socketToRoom.set(socket.id, upperRoomId);
@@ -63,13 +67,13 @@ class RoomManager {
     return { success: true, room, player };
   }
 
-  joinOrCreatePublicRoom(socket, nickname, avatar) {
+  joinOrCreatePublicRoom(socket, nickname, avatar, clientId = '') {
     this.leaveCurrentRoom(socket.id);
 
     // Look for an existing public room in LOBBY with space
     let targetRoom = null;
     for (const room of this.rooms.values()) {
-      if (!room.isPrivate && room.getPlayerCount() < room.settings.maxPlayers && room.state === ROOM_STATES.LOBBY) {
+      if (!room.isPrivate && !room.isBanned(clientId) && room.getPlayerCount() < room.settings.maxPlayers && room.state === ROOM_STATES.LOBBY) {
         targetRoom = room;
         break;
       }
@@ -78,7 +82,7 @@ class RoomManager {
     // If no open lobby room, find one in progress that has room for more players
     if (!targetRoom) {
       for (const room of this.rooms.values()) {
-        if (!room.isPrivate && room.getPlayerCount() < room.settings.maxPlayers && room.state !== ROOM_STATES.GAME_OVER) {
+        if (!room.isPrivate && !room.isBanned(clientId) && room.getPlayerCount() < room.settings.maxPlayers && room.state !== ROOM_STATES.GAME_OVER) {
           targetRoom = room;
           break;
         }
@@ -92,7 +96,7 @@ class RoomManager {
       this.rooms.set(roomId, targetRoom);
     }
 
-    const player = new Player(socket.id, nickname, avatar);
+    const player = new Player(socket.id, nickname, avatar, clientId);
     targetRoom.addPlayer(player);
 
     this.socketToRoom.set(socket.id, targetRoom.id);
@@ -123,6 +127,86 @@ class RoomManager {
         }
       }
     }, 5000);
+  }
+
+  // --- Kicking ---
+
+  // Public rooms: players vote. A majority of the other players must agree.
+  voteKick(socket, targetId) {
+    const room = this.getRoomBySocket(socket.id);
+    if (!room) return { success: false, error: 'রুম পাওয়া যায়নি।' };
+    if (room.isPrivate) {
+      return { success: false, error: 'প্রাইভেট রুমে শুধু হোস্ট কিক করতে পারেন।' };
+    }
+
+    const voter = room.players.get(socket.id);
+    const target = room.players.get(targetId);
+    if (!voter || !target) return { success: false, error: 'খেলোয়াড়কে পাওয়া যায়নি।' };
+    if (targetId === socket.id) return { success: false, error: 'নিজেকে কিক করা যায় না।' };
+    if (room.players.size < 3) {
+      return { success: false, error: 'ভোট কিক করতে রুমে কমপক্ষে ৩ জন খেলোয়াড় থাকতে হবে।' };
+    }
+
+    if (!room.kickVotes) room.kickVotes = new Map();
+    let voters = room.kickVotes.get(targetId);
+    if (!voters) {
+      voters = new Set();
+      room.kickVotes.set(targetId, voters);
+    }
+    if (voters.has(socket.id)) {
+      return { success: false, error: 'আপনি ইতিমধ্যে এই খেলোয়াড়কে কিক করার ভোট দিয়েছেন।' };
+    }
+    voters.add(socket.id);
+
+    const count = Array.from(voters).filter(id => id !== targetId && room.players.has(id)).length;
+    const required = Math.floor((room.players.size - 1) / 2) + 1; // majority of the other players
+
+    room.broadcast('system_message', {
+      type: 'warning',
+      text: `${voter.nickname}, "${target.nickname}"-কে কিক করার জন্য ভোট দিয়েছেন (${count}/${required})`
+    });
+
+    if (count >= required) {
+      this.kickPlayer(room, targetId);
+    }
+    return { success: true, votes: count, required };
+  }
+
+  // Private rooms: only the host can kick, instantly.
+  hostKick(socket, targetId) {
+    const room = this.getRoomBySocket(socket.id);
+    if (!room) return { success: false, error: 'রুম পাওয়া যায়নি।' };
+    if (!room.isPrivate) {
+      return { success: false, error: 'পাবলিক রুমে ভোটের মাধ্যমে কিক করতে হয়।' };
+    }
+    const requester = room.players.get(socket.id);
+    if (!requester || !requester.isHost) {
+      return { success: false, error: 'শুধুমাত্র হোস্ট কাউকে কিক করতে পারেন।' };
+    }
+    if (targetId === socket.id) return { success: false, error: 'নিজেকে কিক করা যায় না।' };
+    if (!room.players.has(targetId)) return { success: false, error: 'খেলোয়াড়কে পাওয়া যায়নি।' };
+
+    this.kickPlayer(room, targetId);
+    return { success: true };
+  }
+
+  kickPlayer(room, targetId) {
+    const target = room.players.get(targetId);
+    if (!target) return;
+
+    const name = target.nickname;
+    room.banClient(target.clientId);
+    room.emitTo(targetId, 'kicked', { text: 'আপনাকে এই রুম থেকে বের করে দেওয়া হয়েছে।' });
+
+    if (room.kickVotes) room.kickVotes.delete(targetId);
+    const targetSocket = this.io.sockets.sockets.get(targetId);
+    this.leaveCurrentRoom(targetId);
+    if (targetSocket) targetSocket.leave(room.id);
+
+    room.broadcast('system_message', {
+      type: 'warning',
+      text: `${name}-কে রুম থেকে বের করে দেওয়া হয়েছে।`
+    });
   }
 
   leaveCurrentRoom(socketId) {

@@ -83,6 +83,12 @@ class Room {
     this.players.delete(socketId);
     this.drawerOrder = this.drawerOrder.filter(id => id !== socketId);
 
+    // Forget any kick votes cast by or against the player who left
+    if (this.kickVotes) {
+      this.kickVotes.delete(socketId);
+      this.kickVotes.forEach(voters => voters.delete(socketId));
+    }
+
     // If host left, pass host to first available player
     if (wasHost && this.players.size > 0) {
       const nextHost = this.players.values().next().value;
@@ -113,6 +119,24 @@ class Room {
       // Check if all remaining players have guessed
       this.checkAllGuessed();
     }
+  }
+
+  // --- Kick bans (10 minutes, per browser id) ---
+  banClient(clientId) {
+    if (!clientId) return;
+    if (!this.bans) this.bans = new Map();
+    this.bans.set(clientId, Date.now() + 10 * 60 * 1000);
+  }
+
+  isBanned(clientId) {
+    if (!clientId || !this.bans) return false;
+    const until = this.bans.get(clientId);
+    if (!until) return false;
+    if (Date.now() > until) {
+      this.bans.delete(clientId);
+      return false;
+    }
+    return true;
   }
 
   getPlayer(socketId) {
