@@ -1,6 +1,6 @@
 // server/game/Room.js
 const BengaliUtils = require('./BengaliUtils');
-const wordData = require('../data/words.json');
+const wordDeck = require('./WordDeck');
 
 const ROOM_STATES = {
   LOBBY: 'LOBBY',
@@ -287,32 +287,44 @@ class Room {
   }
 
   pickThreeWords() {
-    const pool = [];
-    if (this.settings.customWordsOnly && this.settings.customWords.length >= 3) {
-      for (const w of this.settings.customWords) {
-        pool.push({ word: w, category: 'কাস্টম শব্দ' });
-      }
-    } else {
-      pool.push(...wordData.words);
-      if (this.settings.customWords.length > 0) {
-        for (const w of this.settings.customWords) {
-          pool.push({ word: w, category: 'কাস্টম শব্দ' });
-        }
-      }
+    const custom = this.settings.customWords || [];
+
+    // Private room using only the host's own words
+    if (this.settings.customWordsOnly && custom.length >= 3) {
+      const pool = this.shuffleCopy(custom);
+      return pool.slice(0, 3).map(w => ({ word: w, category: 'কাস্টম শব্দ' }));
     }
 
-    // Pick 3 random distinct words
+    // Normal play: words come from the shared deck, so a word that was shown
+    // does not come back (in any room) until the whole word list has been used.
     const selected = [];
-    const usedIndices = new Set();
-    const attempts = 0;
-    while (selected.length < 3 && selected.length < pool.length && attempts < 100) {
-      const idx = Math.floor(Math.random() * pool.length);
-      if (!usedIndices.has(idx)) {
-        usedIndices.add(idx);
-        selected.push(pool[idx]);
+    const used = new Set();
+    const customChance = custom.length > 0 ? custom.length / (custom.length + wordDeck.size()) : 0;
+
+    while (selected.length < 3) {
+      if (customChance > 0 && Math.random() < customChance) {
+        const candidates = custom.filter(w => !used.has(w));
+        if (candidates.length > 0) {
+          const w = candidates[Math.floor(Math.random() * candidates.length)];
+          used.add(w);
+          selected.push({ word: w, category: 'কাস্টম শব্দ' });
+          continue;
+        }
       }
+      const w = wordDeck.draw(used);
+      used.add(w.word);
+      selected.push(w);
     }
     return selected;
+  }
+
+  shuffleCopy(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
   }
 
   startDrawingTurn(word, category) {
