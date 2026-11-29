@@ -64,8 +64,8 @@ io.on('connection', (socket) => {
   // 1. Join Public Matchmaking
   socket.on('join_public', (data, callback) => {
     try {
-      const { nickname, avatar } = data || {};
-      const result = roomManager.joinOrCreatePublicRoom(socket, nickname, avatar);
+      const { nickname, avatar, clientId } = data || {};
+      const result = roomManager.joinOrCreatePublicRoom(socket, nickname, avatar, clientId);
       if (typeof callback === 'function') {
         callback({
           success: result.success,
@@ -85,8 +85,8 @@ io.on('connection', (socket) => {
   // 2. Create Private Room
   socket.on('create_private', (data, callback) => {
     try {
-      const { nickname, avatar, settings } = data || {};
-      const result = roomManager.createPrivateRoom(socket, nickname, avatar, settings);
+      const { nickname, avatar, settings, clientId } = data || {};
+      const result = roomManager.createPrivateRoom(socket, nickname, avatar, settings, clientId);
       if (typeof callback === 'function') {
         callback({
           success: result.success,
@@ -106,8 +106,8 @@ io.on('connection', (socket) => {
   // 3. Join Room with Code
   socket.on('join_room', (data, callback) => {
     try {
-      const { roomId, nickname, avatar } = data || {};
-      const result = roomManager.joinRoom(socket, roomId, nickname, avatar);
+      const { roomId, nickname, avatar, clientId } = data || {};
+      const result = roomManager.joinRoom(socket, roomId, nickname, avatar, clientId);
       if (result.success) {
         if (typeof callback === 'function') {
           callback({
@@ -210,6 +210,21 @@ io.on('connection', (socket) => {
       const res = room.updateSettings(socket.id, settings);
       if (typeof callback === 'function') callback(res);
     }
+  });
+
+  // 11b. Kicking: vote kick (public rooms) and host kick (private rooms)
+  socket.on('vote_kick', (targetId, callback) => {
+    const res = typeof targetId === 'string'
+      ? roomManager.voteKick(socket, targetId)
+      : { success: false, error: 'অবৈধ অনুরোধ।' };
+    if (typeof callback === 'function') callback(res);
+  });
+
+  socket.on('kick_player', (targetId, callback) => {
+    const res = typeof targetId === 'string'
+      ? roomManager.hostKick(socket, targetId)
+      : { success: false, error: 'অবৈধ অনুরোধ।' };
+    if (typeof callback === 'function') callback(res);
   });
 
   // 12. Disconnect
