@@ -3,10 +3,12 @@
 // Every word that is shown to a drawer is taken out of the deck, so no word comes
 // back until every other word has been used. After that the deck is shuffled again,
 // and the words used most recently are placed at the very end of the new deck.
+// Single words are dealt more often than multi-word phrases (see isPhrase / PHRASE_DELAY).
 
 const wordData = require('../data/words.json');
 
 const RECENT_COUNT = 60; // words dealt last stay at the back after a reshuffle
+const PHRASE_DELAY = 0.4; // bigger number = single words come even more often than phrases
 
 class WordDeck {
   constructor(words) {
@@ -25,13 +27,23 @@ class WordDeck {
     return arr;
   }
 
+  // Single words (no space or hyphen) are easier to draw and guess, so they get priority:
+  // phrases get a "delay" and are mostly dealt later in each pass through the word list.
+  isPhrase(word) {
+    return /[\s-]/.test(word);
+  }
+
   refill() {
-    const fresh = this.shuffle(this.allWords);
     const recentSet = new Set(this.recent);
-    const early = fresh.filter(w => !recentSet.has(w.word));
-    const late = fresh.filter(w => recentSet.has(w.word));
-    // cards are dealt from the END of the array, so recently used words go first in the array
-    this.deck = [...late, ...early];
+    const keyed = this.allWords.map(w => {
+      let key = Math.random();
+      if (this.isPhrase(w.word)) key += PHRASE_DELAY;
+      if (recentSet.has(w.word)) key += 10; // words used most recently go to the very end
+      return { w, key };
+    });
+    // cards are dealt from the END of the array, so sort with the biggest key first
+    keyed.sort((x, y) => y.key - x.key);
+    this.deck = keyed.map(k => k.w);
   }
 
   size() {
