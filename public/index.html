@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
   <title>BanglaScribble | বাংলা স্ক্রিবল - আঁকো, বোঝাও, জিতে যাও!</title>
   <meta name="description" content="বাংলায় প্রথম রিয়েল-টাইম মাল্টিপ্লেয়ার ড্রয়িং এবং শব্দ অনুমানের খেলা। Skribbl.io এর চমৎকার বাংলা সংস্করণ!">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23C8412B%27/%3E%3Cpath d=%27M16 47l4-13 21-21 9 9-21 21z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
@@ -176,11 +176,12 @@
               <button id="btn-dislike" class="react-btn" type="button" aria-label="পছন্দ হয়নি"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 13V4h3v9z"/><path d="M17 13l-4 8a2 2 0 0 1-2-2v-4H5a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 6.2 4H17"/></svg></button>
             </div>
 
-            <!-- Zoom reset (only shown while zoomed in) -->
-            <button id="btn-zoom-reset" class="zoom-reset hidden" type="button" aria-label="জুম রিসেট">
-              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6"/></svg>
-              <span>রিসেট</span>
+            <!-- Zoom button (phones): zoom in 2x, or reset when already zoomed -->
+            <button id="btn-zoom-reset" class="zoom-reset" type="button" aria-label="জুম">
+              <span id="zoom-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6"/><path d="M11 8v6"/></svg></span>
+              <span id="zoom-label">জুম</span>
             </button>
+            <div id="zoom-tip" class="zoom-tip" aria-live="polite">দুই আঙুল দিয়ে জুম করুন ও ছবি সরান</div>
             </div>
           </div>
         </div>
