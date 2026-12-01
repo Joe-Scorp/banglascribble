@@ -25,6 +25,16 @@ class DrawingCanvas {
     this.strokeCounter = 0;
     this.currentStrokeId = null; // groups every piece of one drag so Undo removes the whole line
 
+    // Zoom and touch state
+    this.scale = 1;
+    this.tx = 0;
+    this.ty = 0;
+    this.pointers = new Map();
+    this.gesture = null;
+    this.pendingTimer = null;
+    this.pendingPos = null;
+    this.onZoomChange = null;
+
     // External event callbacks
     this.onStroke = null;
     this.onClear = null;
@@ -44,9 +54,9 @@ class DrawingCanvas {
     this.canvas.addEventListener('pointerdown', this.handlePointerDown.bind(this));
     this.canvas.addEventListener('pointermove', this.handlePointerMove.bind(this));
     window.addEventListener('pointerup', this.handlePointerUp.bind(this));
-    this.canvas.addEventListener('pointercancel', this.handlePointerUp.bind(this));
+    window.addEventListener('pointercancel', this.handlePointerUp.bind(this));
 
-    // Prevent default touch gestures (pinch-zoom/scroll) on canvas
+    // Prevent default touch gestures (browser pinch-zoom/scroll) on canvas: we do our own zoom
     this.canvas.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
     this.canvas.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
   }
@@ -58,6 +68,7 @@ class DrawingCanvas {
       : this.brushSize;
   }
 
+  // getBoundingClientRect already includes the zoom, so drawing stays exact while zoomed in
   getPointerPos(e) {
     const rect = this.canvas.getBoundingClientRect();
     const scaleX = this.canvas.width / rect.width;
@@ -68,11 +79,82 @@ class DrawingCanvas {
     };
   }
 
-  handlePointerDown(e) {
-    if (!this.isDrawingEnabled) return;
-    e.preventDefault();
+  // ---------- Pinch zoom (touch screens only) ----------
+  get clip() {
+    return this.canvas.parentElement;
+  }
 
-    const { x, y } = this.getPointerPos(e);
+  applyZoom() {
+    if (this.scale <= 1.001) {
+      this.scale = 1; this.tx = 0; this.ty = 0;
+      this.canvas.style.transform = '';
+    } else {
+      this.canvas.style.transform = `translate(${this.tx}px, ${this.ty}px) scale(${this.scale})`;
+    }
+    if (this.onZoomChange) this.onZoomChange(this.scale > 1);
+  }
+
+  resetZoom() {
+    this.gesture = null;
+    this.scale = 1; this.tx = 0; this.ty = 0;
+    this.applyZoom();
+  }
+
+  startGesture() {
+    const pts = Array.from(this.pointers.values());
+    const r = this.clip.getBoundingClientRect();
+    const mx = (pts[0].x + pts[1].x) / 2 - r.left;
+    const my = (pts[0].y + pts[1].y) / 2 - r.top;
+    this.gesture = {
+      dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1,
+      scale: this.scale,
+      // the spot of the picture that is under the fingers right now
+      px: (mx - this.tx) / this.scale,
+      py: (my - this.ty) / this.scale
+    };
+  }
+
+  updateGesture() {
+    const pts = Array.from(this.pointers.values());
+    if (!this.gesture || pts.length < 2) return;
+    const r = this.clip.getBoundingClientRect();
+    const mx = (pts[0].x + pts[1].x) / 2 - r.left;
+    const my = (pts[0].y + pts[1].y) / 2 - r.top;
+    const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+
+    const scale = Math.min(4, Math.max(1, this.gesture.scale * dist / this.gesture.dist));
+    const w = this.clip.clientWidth;
+    const h = this.clip.clientHeight;
+    this.scale = scale;
+    // keep the picture covering the whole box (no empty edges)
+    this.tx = Math.min(0, Math.max(w - w * scale, mx - this.gesture.px * scale));
+    this.ty = Math.min(0, Math.max(h - h * scale, my - this.gesture.py * scale));
+    this.applyZoom();
+  }
+
+  // ---------- Drawing ----------
+  endStroke() {
+    this.isPointerDown = false;
+  }
+
+  cancelPending() {
+    if (this.pendingTimer) {
+      clearTimeout(this.pendingTimer);
+      this.pendingTimer = null;
+    }
+    this.pendingPos = null;
+  }
+
+  // A finger touch waits a moment: if a second finger arrives it is a zoom, not a dot
+  flushPending() {
+    if (!this.pendingPos) return;
+    const pos = this.pendingPos;
+    this.cancelPending();
+    this.beginAt(pos.x, pos.y);
+  }
+
+  beginAt(x, y) {
+    if (!this.isDrawingEnabled) return;
 
     if (this.currentTool === 'fill') {
       this.floodFill(Math.round(x), Math.round(y), this.currentColor);
@@ -104,7 +186,47 @@ class DrawingCanvas {
     if (this.onStroke) this.onStroke(strokeData);
   }
 
+  handlePointerDown(e) {
+    const isTouch = e.pointerType === 'touch';
+
+    if (isTouch) {
+      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.pointers.size === 2) {
+        // second finger: stop drawing, start zooming
+        this.cancelPending();
+        this.endStroke();
+        this.startGesture();
+        return;
+      }
+      if (this.pointers.size > 2 || this.gesture) return;
+    }
+
+    if (!this.isDrawingEnabled) return;
+    e.preventDefault();
+
+    const { x, y } = this.getPointerPos(e);
+    if (isTouch) {
+      this.pendingPos = { x, y };
+      this.pendingTimer = setTimeout(() => this.flushPending(), 60);
+    } else {
+      this.beginAt(x, y);
+    }
+  }
+
   handlePointerMove(e) {
+    if (e.pointerType === 'touch' && this.pointers.has(e.pointerId)) {
+      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.gesture && this.pointers.size >= 2) {
+        e.preventDefault();
+        this.updateGesture();
+        return;
+      }
+    }
+    if (this.gesture) return;
+
+    // Finger started moving before the short wait ended: start the line now
+    if (this.pendingPos) this.flushPending();
+
     if (!this.isDrawingEnabled || !this.isPointerDown) return;
     e.preventDefault();
 
@@ -128,7 +250,13 @@ class DrawingCanvas {
     this.lastY = y;
   }
 
-  handlePointerUp() {
+  handlePointerUp(e) {
+    if (e && e.pointerType === 'touch') {
+      this.pointers.delete(e.pointerId);
+      if (this.gesture && this.pointers.size < 2) this.gesture = null;
+    }
+    // A quick tap: the short wait had not ended yet, so draw the dot now
+    if (this.pendingPos) this.flushPending();
     this.isPointerDown = false;
   }
 
