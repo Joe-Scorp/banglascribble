@@ -5,47 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>BanglaScribble | বাংলা স্ক্রিবল - আঁকো, বোঝাও, জিতে যাও!</title>
   <meta name="description" content="বাংলায় প্রথম রিয়েল-টাইম মাল্টিপ্লেয়ার ড্রয়িং এবং শব্দ অনুমানের খেলা। Skribbl.io এর চমৎকার বাংলা সংস্করণ!">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23C8412B%27/%3E%3Cpath d=%27M16 47l4-13 21-21 9 9-21 21z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#F6EFDC">
   
-  <!-- Google Fonts: Hind Siliguri for beautiful Bengali typography -->
+  <!-- Google Fonts: Hind Siliguri (Bengali text) + Baloo Da 2 (headings) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <link rel="stylesheet" href="css/game.css?v=4">
-  <style>
-    .online-badge {
-      position: fixed;
-      top: 12px;
-      right: 12px;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      border-radius: 999px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-    }
-    .online-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: onlinePulse 1.8s infinite;
-    }
-    @keyframes onlinePulse {
-      0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
-      70%  { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/game.css?v=5">
 </head>
 <body>
 
@@ -71,7 +40,7 @@
     <div class="lobby-card">
       <!-- Logo & Tagline -->
       <header class="lobby-header">
-        <div class="logo-badge">🎨</div>
+        <div class="logo-badge"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></div>
         <h1 class="logo-title">Bangla<span class="text-accent">Scribble</span></h1>
         <p class="logo-tagline">আঁকো, বোঝাও, জিতে যাও!</p>
       </header>
@@ -81,7 +50,7 @@
         <div class="avatar-picker-wrap">
           <div id="avatar-preview" class="avatar-preview-box"></div>
           <button id="btn-random-avatar" class="btn-avatar-shuffle" title="অন্য অবতার বেছে নিন">
-            🎲 নতুন অবতার
+            নতুন অবতার
           </button>
         </div>
 
@@ -94,7 +63,6 @@
       <!-- Main Action Buttons -->
       <section class="actions-section">
         <button id="btn-play-public" class="btn btn-primary btn-lg">
-          <span class="btn-icon">⚡</span>
           <span>পাবলিক ম্যাচ খেলুন</span>
         </button>
 
@@ -104,12 +72,11 @@
 
         <div class="private-actions-grid">
           <button id="btn-create-private" class="btn btn-secondary">
-            <span class="btn-icon">🔒</span>
             <span>প্রাইভেট রুম খুলুন</span>
           </button>
 
           <div class="join-code-group">
-            <input type="text" id="join-code-input" class="text-input text-code" placeholder="রুম কোড (যেমন: ABC123)" maxlength="10">
+            <input type="text" id="join-code-input" class="text-input text-code" placeholder="রুম কোড লিখুন" maxlength="10">
             <button id="btn-join-code" class="btn btn-accent">
               <span>যোগ দিন</span>
             </button>
@@ -119,16 +86,16 @@
 
       <!-- Instructions & Features -->
       <footer class="lobby-info">
-        <div class="info-pill">🇧🇩 সম্পূর্ণ বাংলা শব্দভাণ্ডার (৭০০+ শব্দ)</div>
-        <div class="info-pill">✨ কোনো রেজিস্ট্রেশন ছাড়া সরাসরি খেলা</div>
-        <div class="info-pill">📱 মোবাইল ও কম্পিউটার উপযোগী</div>
-        <div class="info-pill">👨‍💻 Developed by Joe</div>
+        <div class="info-pill">সম্পূর্ণ বাংলা শব্দভাণ্ডার (২০০০+ সহজ শব্দ)</div>
+        <div class="info-pill">কোনো রেজিস্ট্রেশন ছাড়া সরাসরি খেলা</div>
+        <div class="info-pill">মোবাইল ও কম্পিউটার উপযোগী</div>
+        <div class="info-pill">Developed by Joe</div>
       </footer>
     </div>
 
     <!-- How to Play Section -->
     <section class="how-to-play-card">
-      <h3 class="htp-title">💡 খেলার সহজ নিয়ম</h3>
+      <h3 class="htp-title">খেলার সহজ নিয়ম</h3>
       <div class="htp-steps">
         <div class="htp-step">
           <div class="step-num">১</div>
@@ -149,166 +116,176 @@
 
   <!-- ================= GAME VIEW ================= -->
   <main id="game-view" class="game-container hidden">
-    <!-- Top Header Bar -->
-    <header class="game-header">
-      <div class="header-left">
-        <div class="game-brand">
-          <span class="brand-dot"></span>
-          <span class="brand-text">BanglaScribble</span>
-        </div>
-        <div id="header-round" class="header-pill header-round">রাউন্ড ১ / ৩</div>
-      </div>
-
-      <!-- Word Display / Guessing Hint -->
-      <div class="header-center">
+    <!-- Top bar (stays on screen). Row 1: round + timer + menu. Row 2: the word hint with full width. -->
+    <header id="game-header" class="game-header">
+      <div class="hdr-top">
+        <div class="game-brand"><span class="brand-mark"></span><span class="brand-text">BanglaScribble</span></div>
+        <div id="header-round" class="header-round">রাউন্ড ১ / ৩</div>
         <div id="header-timer" class="timer-badge">৮০s</div>
-        <div class="hint-container">
-          <div id="header-word-hint" class="word-hint-text">_ _ _ _</div>
-          <div id="header-word-category" class="word-category-text"></div>
-        </div>
+        <button id="btn-header-menu" class="btn-util header-menu-btn" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="header-actions">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>
+        </button>
       </div>
 
-      <!-- Room & Utility Buttons -->
-      <div class="header-right">
-        <div class="room-pill">
-          <span>রুম: </span>
-          <strong id="header-room-code">------</strong>
-          <button id="btn-copy-link" class="btn-icon-tiny" title="লিংক কপি করুন">📋</button>
-        </div>
-        <button id="btn-mute" class="btn-util" title="শব্দ বন্ধ/চালু">🔊</button>
-        <button id="btn-leave" class="btn-util btn-leave" title="খেলা ত্যাগ করুন">🚪</button>
+      <div class="hdr-word">
+        <div id="header-word-hint" class="word-hint-text">_ _ _ _</div>
+        <div id="header-word-category" class="word-category-text"></div>
+      </div>
+
+      <div id="header-actions" class="header-actions">
+        <button id="btn-copy-link" class="menu-item" type="button">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <span>লিংক কপি করুন</span>
+        </button>
+        <button id="btn-mute" class="menu-item" type="button">
+          <span id="mute-icon" class="mute-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
+          <span id="mute-label">শব্দ বন্ধ করুন</span>
+        </button>
+        <button id="btn-leave" class="menu-item menu-item-danger" type="button">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span>খেলা ছাড়ুন</span>
+        </button>
+        <div class="menu-credit">Developed by Joe</div>
       </div>
     </header>
 
     <!-- Main Game Board Grid -->
     <div class="game-grid">
-      <!-- Left: Players & Scoreboard -->
+      <!-- Players -->
       <aside class="game-sidebar-left">
-        <div class="sidebar-header">
-          <h3>খেলোয়াড়বৃন্দ</h3>
-        </div>
-        <div id="player-list" class="player-list-scroll">
-          <!-- Populated by JS -->
-        </div>
+        <div class="sidebar-header"><h3>খেলোয়াড়বৃন্দ</h3></div>
+        <div id="player-list" class="player-list-scroll"></div>
 
         <!-- Host Controls (Visible only to Host in Lobby state) -->
         <div id="host-control-bar" class="host-control-bar hidden">
-          <button id="btn-start-game" class="btn btn-primary btn-block">🚀 খেলা শুরু করুন</button>
-          <button id="btn-open-settings" class="btn btn-secondary btn-sm btn-block hidden">⚙️ রুম সেটিংস</button>
+          <button id="btn-start-game" class="btn btn-primary btn-block">খেলা শুরু করুন</button>
+          <button id="btn-open-settings" class="btn btn-secondary btn-sm btn-block hidden">রুম সেটিংস</button>
         </div>
       </aside>
 
-      <!-- Center: Drawing Board Area -->
+      <!-- Drawing board -->
       <section class="game-center">
-        <div class="canvas-wrapper">
-          <canvas id="drawing-canvas"></canvas>
+        <div class="canvas-stage">
+          <div id="canvas-wrapper" class="canvas-wrapper">
+            <div class="canvas-clip">
+            <canvas id="drawing-canvas"></canvas>
 
-          <!-- Overlay 1: Word Choice (Drawer only) -->
-          <div id="overlay-word-choice" class="canvas-overlay hidden">
-            <div class="overlay-card">
-              <h2 class="oc-title">আপনার শব্দ বেছে নিন!</h2>
-              <div id="word-choice-timer" class="oc-timer">১৫ সে.</div>
-              <div id="word-choices-list" class="word-choices-grid">
-                <!-- Word choice buttons generated by JS -->
-              </div>
+            <!-- Like / dislike (guessers only, see-through) -->
+            <div id="react-bar" class="react-bar hidden">
+              <button id="btn-like" class="react-btn" type="button" aria-label="পছন্দ হয়েছে"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-8a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg></button>
+              <button id="btn-dislike" class="react-btn" type="button" aria-label="পছন্দ হয়নি"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 13V4h3v9z"/><path d="M17 13l-4 8a2 2 0 0 1-2-2v-4H5a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 6.2 4H17"/></svg></button>
             </div>
-          </div>
 
-          <!-- Overlay 2: Turn Result -->
-          <div id="overlay-turn-result" class="canvas-overlay hidden">
-            <div class="overlay-card">
-              <h3 class="oc-subtitle">রাউন্ড সমাপ্ত!</h3>
-              <div class="oc-answer-reveal">
-                <span>সঠিক শব্দ ছিল:</span>
-                <h1 id="turn-result-word" class="revealed-word">রংধনু</h1>
-                <p id="turn-result-category" class="revealed-cat">ক্যাটাগরি: প্রকৃতি</p>
-              </div>
-              <div id="turn-result-scores" class="turn-scores-list">
-                <!-- Populated by JS -->
-              </div>
-            </div>
-          </div>
-
-          <!-- Overlay 3: Game Over Podium -->
-          <div id="overlay-game-over" class="canvas-overlay hidden">
-            <div class="overlay-card game-over-card">
-              <h2 class="oc-title">🏆 খেলা সমাপ্ত! চূড়ান্ত ফলাফল 🏆</h2>
-              <div id="podium-container" class="podium-wrap">
-                <!-- 1st, 2nd, 3rd podium steps generated by JS -->
-              </div>
+            <!-- Zoom reset (only shown while zoomed in) -->
+            <button id="btn-zoom-reset" class="zoom-reset hidden" type="button" aria-label="জুম রিসেট">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6"/></svg>
+              <span>রিসেট</span>
+            </button>
             </div>
           </div>
         </div>
 
         <!-- Drawer Toolbar (Only visible to current drawer) -->
         <div id="drawer-toolbar" class="drawer-toolbar hidden">
-          <!-- Tools (Brush, Eraser, Fill) -->
           <div class="tool-group">
-            <button class="tool-btn active" data-tool="brush" title="তুলি (Brush)">✏️</button>
-            <button class="tool-btn" data-tool="eraser" title="ইরেজার (Eraser)">
+            <button class="tool-btn active" data-tool="brush" title="তুলি" aria-label="তুলি">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/></svg>
+            </button>
+            <button class="tool-btn" data-tool="eraser" title="ইরেজার" aria-label="ইরেজার">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <g transform="rotate(-45 12 12)">
-                  <rect x="2.5" y="7.5" width="19" height="9" rx="2.2" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
-                  <rect x="2.5" y="7.5" width="7" height="9" rx="2.2" fill="#93c5fd" stroke="#64748b" stroke-width="1.2"/>
+                  <rect x="2.5" y="7.5" width="19" height="9" rx="2.2" fill="#ffffff" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="2.5" y="7.5" width="7" height="9" rx="2.2" fill="#f4a9a0" stroke="currentColor" stroke-width="1.6"/>
                 </g>
               </svg>
             </button>
-            <button class="tool-btn" data-tool="fill" title="রং ভরাট (Bucket Fill)">🪣</button>
+            <button class="tool-btn" data-tool="fill" title="রং ভরাট" aria-label="রং ভরাট">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2a2 2 0 0 0 2.8 0L19 11z"/><path d="M5 2l5 5"/><path d="M21 15s2 2.2 2 3.5a2 2 0 0 1-4 0C19 17.2 21 15 21 15z"/></svg>
+            </button>
           </div>
 
-          <!-- Brush Sizes -->
           <div class="size-group">
-            <button class="brush-size-btn" data-size="2"><span class="dot dot-xs"></span></button>
-            <button class="brush-size-btn active" data-size="6"><span class="dot dot-sm"></span></button>
-            <button class="brush-size-btn" data-size="12"><span class="dot dot-md"></span></button>
-            <button class="brush-size-btn" data-size="22"><span class="dot dot-lg"></span></button>
-            <button class="brush-size-btn" data-size="36"><span class="dot dot-xl"></span></button>
+            <button class="brush-size-btn" data-size="2" aria-label="খুব সরু"><span class="dot dot-xs"></span></button>
+            <button class="brush-size-btn active" data-size="6" aria-label="সরু"><span class="dot dot-sm"></span></button>
+            <button class="brush-size-btn" data-size="12" aria-label="মাঝারি"><span class="dot dot-md"></span></button>
+            <button class="brush-size-btn" data-size="22" aria-label="মোটা"><span class="dot dot-lg"></span></button>
+            <button class="brush-size-btn" data-size="36" aria-label="খুব মোটা"><span class="dot dot-xl"></span></button>
           </div>
 
-          <!-- Color Swatches -->
-          <div id="color-palette" class="palette-group">
-            <!-- Swatches generated by JS -->
-          </div>
+          <div id="color-palette" class="palette-group"></div>
 
-          <!-- Action Buttons -->
           <div class="action-group">
-            <button id="btn-undo" class="tool-btn" title="আগের অবস্থা (Undo)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 14L4 9l5-5"/>
-                <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
-              </svg>
+            <button id="btn-undo" class="tool-btn" title="আগের অবস্থা (Undo)" aria-label="আগের অবস্থা">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
             </button>
-            <button id="btn-clear" class="tool-btn btn-danger-action" title="পুরো ছবি মুছে ফেলুন (Clear all)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 6h18"/>
-                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                <path d="M10 11v6M14 11v6"/>
-              </svg>
+            <button id="btn-redo" class="tool-btn" title="আবার করুন (Redo)" aria-label="আবার করুন">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
             </button>
+            <button id="btn-clear" class="tool-btn btn-danger-action" title="পুরো ছবি মুছে ফেলুন" aria-label="পুরো ছবি মুছুন">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Overlay 0: someone else is choosing a word -->
+        <div id="overlay-waiting" class="canvas-overlay hidden">
+          <div class="overlay-card waiting-card">
+            <div id="waiting-avatar" class="waiting-avatar"></div>
+            <h2 id="waiting-title" class="oc-title">শব্দ বাছাই চলছে…</h2>
+            <p class="waiting-sub">একটু অপেক্ষা করুন, এখনই আঁকা শুরু হবে!</p>
+            <div id="waiting-timer" class="oc-timer">১৫ সে.</div>
+          </div>
+        </div>
+
+        <!-- Overlay 1: Word Choice (Drawer only) -->
+        <div id="overlay-word-choice" class="canvas-overlay hidden">
+          <div class="overlay-card">
+            <h2 class="oc-title">আপনার শব্দ বেছে নিন!</h2>
+            <div id="word-choice-timer" class="oc-timer">১৫ সে.</div>
+            <div id="word-choices-list" class="word-choices-grid"></div>
+          </div>
+        </div>
+
+        <!-- Overlay 2: Turn Result -->
+        <div id="overlay-turn-result" class="canvas-overlay hidden">
+          <div class="overlay-card">
+            <h3 class="oc-subtitle">রাউন্ড সমাপ্ত!</h3>
+            <div class="oc-answer-reveal">
+              <span>সঠিক শব্দ ছিল:</span>
+              <h1 id="turn-result-word" class="revealed-word">রংধনু</h1>
+              <p id="turn-result-category" class="revealed-cat">ক্যাটাগরি: প্রকৃতি</p>
+              <p id="turn-result-likes" class="revealed-likes hidden"></p>
+            </div>
+            <div id="turn-result-scores" class="turn-scores-list"></div>
+          </div>
+        </div>
+
+        <!-- Overlay 3: Game Over Podium -->
+        <div id="overlay-game-over" class="canvas-overlay hidden">
+          <div class="overlay-card game-over-card">
+            <h2 class="oc-title">খেলা সমাপ্ত! চূড়ান্ত ফলাফল</h2>
+            <div id="podium-container" class="podium-wrap"></div>
           </div>
         </div>
       </section>
 
-      <!-- Right: Real-Time Chat & Guessing -->
+      <!-- Chat & Guessing -->
       <aside class="game-sidebar-right">
         <div class="chat-header">
           <h3>চ্যাট ও অনুমান</h3>
-          <div style="font-size:0.7rem;opacity:0.65;margin-top:2px;">Developed by Joe</div>
+          <div class="chat-credit">Developed by Joe</div>
         </div>
 
-        <!-- Messages Area -->
         <div id="chat-messages" class="chat-messages-scroll"></div>
 
-        <!-- Bengali Quick Character Helper Tray -->
-        <div id="bangla-helper-tray" class="bangla-helper-tray hidden">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Chat Input Form -->
         <div class="chat-input-area">
-          <button id="btn-toggle-bangla-helper" class="btn-toggle-bangla" title="বাংলা বর্ণ ও কার সহায়ক">অ</button>
-          <input type="text" id="chat-input" class="chat-text-input" placeholder="আপনার অনুমান এখানে লিখুন..." autocomplete="off">
+          <!-- Quick chat list (opens above the input) -->
+          <div id="quick-chat-panel" class="quick-chat-panel hidden" role="menu"></div>
+
+          <button id="btn-quick-chat" class="btn-quick-chat" type="button" title="কুইক চ্যাট" aria-label="কুইক চ্যাট" aria-expanded="false">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 7l-3 4h4l-3 4"/></svg>
+          </button>
+          <input type="text" id="chat-input" class="chat-text-input" placeholder="আপনার অনুমান এখানে লিখুন..." autocomplete="off" enterkeyhint="send">
           <button id="btn-send-chat" class="btn-send-chat">পাঠান</button>
         </div>
       </aside>
@@ -319,7 +296,7 @@
   <div id="settings-modal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>⚙️ রুম সেটিংস</h3>
+        <h3>রুম সেটিংস</h3>
         <button id="btn-close-settings" class="btn-close-modal">&times;</button>
       </div>
 
