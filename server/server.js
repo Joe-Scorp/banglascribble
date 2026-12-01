@@ -179,6 +179,22 @@ io.on('connection', (socket) => {
     }
   });
 
+  // 9b. Canvas Redo (brings back the last undone drawing)
+  socket.on('canvas_redo', () => {
+    const room = roomManager.getRoomBySocket(socket.id);
+    if (room) {
+      room.handleCanvasRedo(socket.id);
+    }
+  });
+
+  // 9c. Like / dislike the current drawing
+  socket.on('react_drawing', (type) => {
+    const room = roomManager.getRoomBySocket(socket.id);
+    if (room && typeof type === 'string') {
+      room.handleReaction(socket.id, type);
+    }
+  });
+
   // 10. Chat Message / Guessing
   socket.on('chat_message', (msgText) => {
     const now = Date.now();
