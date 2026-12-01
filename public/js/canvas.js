@@ -100,6 +100,16 @@ class DrawingCanvas {
     this.applyZoom();
   }
 
+  // Zoom in around the middle of the picture (button for people who do not pinch)
+  zoomIn(scale = 2) {
+    const w = this.clip.clientWidth;
+    const h = this.clip.clientHeight;
+    this.scale = scale;
+    this.tx = (w - w * scale) / 2;
+    this.ty = (h - h * scale) / 2;
+    this.applyZoom();
+  }
+
   startGesture() {
     const pts = Array.from(this.pointers.values());
     const r = this.clip.getBoundingClientRect();

@@ -493,8 +493,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // quick chat is for guessers, not for the person who is drawing
     btnQuickChat.classList.toggle('hidden', turnPhase === 'drawing' && isMyDrawingTurn);
     if (turnPhase === 'drawing' && isMyDrawingTurn) closeQuickChat();
-    // on phones the drawer's chat box is hidden while drawing, to leave room for the picture and tools
-    gameView.classList.toggle('drawer-active', turnPhase === 'drawing' && isMyDrawingTurn);
   }
 
   function sendReaction(type) {
@@ -506,9 +504,74 @@ document.addEventListener('DOMContentLoaded', () => {
   btnLike.addEventListener('click', () => sendReaction('like'));
   btnDislike.addEventListener('click', () => sendReaction('dislike'));
 
-  // --- Zoom reset button (shows only while zoomed in) ---
-  drawingCanvas.onZoomChange = (zoomed) => btnZoomReset.classList.toggle('hidden', !zoomed);
-  btnZoomReset.addEventListener('click', () => drawingCanvas.resetZoom());
+  // --- Zoom button + one-time tip (phones) ---
+  const zoomIcon = document.getElementById('zoom-icon');
+  const zoomLabel = document.getElementById('zoom-label');
+  const zoomTip = document.getElementById('zoom-tip');
+  const ZOOM_IN_ICON = zoomIcon.innerHTML;
+  const ZOOM_OUT_ICON = ZOOM_IN_ICON.replace(/<path d="M11 8v6"[^>]*>(<\/path>)?/, '');
+  const isTouchScreen = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  let zoomTipTimer = null;
+
+  drawingCanvas.onZoomChange = (zoomed) => {
+    zoomIcon.innerHTML = zoomed ? ZOOM_OUT_ICON : ZOOM_IN_ICON;
+    zoomLabel.textContent = zoomed ? 'রিসেট' : 'জুম';
+    if (zoomed) hideZoomTip();
+  };
+  btnZoomReset.addEventListener('click', () => {
+    if (drawingCanvas.scale > 1) drawingCanvas.resetZoom();
+    else drawingCanvas.zoomIn(2);
+  });
+
+  function hideZoomTip() {
+    clearTimeout(zoomTipTimer);
+    zoomTip.classList.remove('show');
+  }
+  // show the tip the first 2 times a drawing starts on a touch screen
+  function maybeShowZoomTip() {
+    if (!isTouchScreen) return;
+    let shown = 0;
+    try { shown = parseInt(localStorage.getItem('bsZoomTip') || '0', 10) || 0; } catch (e) { /* storage blocked */ }
+    if (shown >= 2) return;
+    try { localStorage.setItem('bsZoomTip', String(shown + 1)); } catch (e) { /* storage blocked */ }
+    zoomTip.classList.add('show');
+    clearTimeout(zoomTipTimer);
+    zoomTipTimer = setTimeout(hideZoomTip, 4500);
+  }
+
+  // --- Phones: keep the top bar on screen while the keyboard is open ---
+  const isPhoneWidth = () => window.innerWidth <= 860;
+  let keyboardTimer = null;
+  function fitToVisibleArea() {
+    const vv = window.visualViewport;
+    if (!vv || !isPhoneWidth()) {
+      gameView.style.height = '';
+      gameView.style.top = '';
+      return;
+    }
+    gameView.style.height = vv.height + 'px';
+    gameView.style.top = vv.offsetTop + 'px';
+    document.documentElement.style.setProperty('--vvh', vv.height + 'px');
+  }
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fitToVisibleArea);
+    window.visualViewport.addEventListener('scroll', fitToVisibleArea);
+  }
+  window.addEventListener('resize', fitToVisibleArea);
+  window.addEventListener('scroll', () => { if (window.scrollY) window.scrollTo(0, 0); });
+
+  chatInput.addEventListener('focus', () => {
+    clearTimeout(keyboardTimer);
+    if (isPhoneWidth()) {
+      gameView.classList.add('keyboard-open');
+      setTimeout(() => { chatMessages.scrollTop = chatMessages.scrollHeight; }, 50);
+    }
+  });
+  chatInput.addEventListener('blur', () => {
+    // small delay: tapping "send" blurs the box first, and the layout must not jump under the finger
+    clearTimeout(keyboardTimer);
+    keyboardTimer = setTimeout(() => gameView.classList.remove('keyboard-open'), 350);
+  });
 
   // --- "X is choosing a word" pop-up card for everybody except the drawer ---
   let lastPlayers = [];
@@ -736,6 +799,7 @@ document.addEventListener('DOMContentLoaded', () => {
     myReaction = null;
     drawingCanvas.resetZoom();
     refreshTurnUI();
+    maybeShowZoomTip();
     drawingCanvas.isDrawingEnabled = true;
     drawerToolbar.classList.remove('hidden');
 
@@ -754,6 +818,7 @@ document.addEventListener('DOMContentLoaded', () => {
     myReaction = null;
     drawingCanvas.resetZoom();
     refreshTurnUI();
+    maybeShowZoomTip();
     drawingCanvas.isDrawingEnabled = false;
     drawerToolbar.classList.add('hidden');
 
