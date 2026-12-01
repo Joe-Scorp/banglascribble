@@ -456,6 +456,17 @@ class Room {
       return;
     }
 
+    // Someone who already guessed right must not be able to type the answer again:
+    // it would show the word to everybody who is still guessing.
+    if (this.state === ROOM_STATES.DRAWING && player.hasGuessed &&
+        BengaliUtils.isMatch(trimmed, this.currentWord)) {
+      this.emitTo(socketId, 'system_message', {
+        type: 'warning',
+        text: 'আপনি ইতিমধ্যে সঠিক উত্তর দিয়েছেন! শব্দটি আবার চ্যাটে লেখা যাবে না।'
+      });
+      return;
+    }
+
     // If in drawing state and player hasn't guessed yet
     if (this.state === ROOM_STATES.DRAWING && !player.hasGuessed) {
       // Check correct guess
