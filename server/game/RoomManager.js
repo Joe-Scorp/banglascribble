@@ -70,12 +70,25 @@ class RoomManager {
   joinOrCreatePublicRoom(socket, nickname, avatar, clientId = '') {
     this.leaveCurrentRoom(socket.id);
 
-    // Look for an existing public room in LOBBY with space
     let targetRoom = null;
+
+    // Someone who left a running game by mistake goes back to that same room (and gets their score back)
     for (const room of this.rooms.values()) {
-      if (!room.isPrivate && !room.isBanned(clientId) && room.getPlayerCount() < room.settings.maxPlayers && room.state === ROOM_STATES.LOBBY) {
+      if (!room.isPrivate && room.state !== ROOM_STATES.LOBBY && room.state !== ROOM_STATES.GAME_OVER &&
+          room.hasSavedScore(clientId) && !room.isBanned(clientId) &&
+          room.getPlayerCount() < room.settings.maxPlayers) {
         targetRoom = room;
         break;
+      }
+    }
+
+    // Look for an existing public room in LOBBY with space
+    if (!targetRoom) {
+      for (const room of this.rooms.values()) {
+        if (!room.isPrivate && !room.isBanned(clientId) && room.getPlayerCount() < room.settings.maxPlayers && room.state === ROOM_STATES.LOBBY) {
+          targetRoom = room;
+          break;
+        }
       }
     }
 
@@ -219,6 +232,7 @@ class RoomManager {
       // If room is now empty, delete room
       if (room.getPlayerCount() === 0) {
         room.clearAllTimers();
+        room.clearGrace();
         if (room.autoStartTimer) clearTimeout(room.autoStartTimer);
         this.rooms.delete(roomId);
       }

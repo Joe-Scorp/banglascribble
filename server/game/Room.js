@@ -45,6 +45,14 @@ class Room {
     this.correctGuesserCount = 0;
     this.turnStartTime = 0;
 
+    // Scores of players who left in the middle of a game (kept until that game ends)
+    this.savedScores = new Map(); // clientId -> { score, expires }
+    this.graceTimer = null;       // waits a little before ending a game that has fewer than 2 players
+
+    // Undo / redo and like-dislike state for the current drawing
+    this.redoStack = [];
+    this.reactions = new Map();   // socketId -> 'like' | 'dislike'
+
     this.createdAt = Date.now();
   }
 
@@ -62,8 +70,32 @@ class Room {
     if (this.players.size === 0) {
       player.isHost = true;
     }
+
+    // Someone who left by mistake and came back gets their score back until the game ends
+    let restoredScore = null;
+    if (this.state !== ROOM_STATES.LOBBY && player.clientId) {
+      const saved = this.savedScores.get(player.clientId);
+      if (saved) {
+        this.savedScores.delete(player.clientId);
+        if (saved.expires > Date.now()) {
+          player.score = saved.score;
+          restoredScore = saved.score;
+        }
+      }
+    }
+
     this.players.set(player.id, player);
     this.broadcastPlayerList();
+
+    if (restoredScore !== null) {
+      this.broadcast('system_message', {
+        type: 'info',
+        text: `${player.nickname} ফিরে এসেছেন! আগের ${restoredScore} পয়েন্ট ফেরত পেয়েছেন।`
+      });
+    }
+    if (this.graceTimer && this.players.size >= 2) {
+      this.clearGrace();
+    }
 
     // If game in progress, send current game state to joining player
     if (this.state !== ROOM_STATES.LOBBY) {
@@ -79,6 +111,11 @@ class Room {
 
     const wasHost = player.isHost;
     const wasDrawer = (this.currentDrawerId === socketId);
+
+    // Remember the score so the player can come back to the same game
+    if (this.state !== ROOM_STATES.LOBBY && player.clientId && player.score > 0) {
+      this.savedScores.set(player.clientId, { score: player.score, expires: Date.now() + 15 * 60 * 1000 });
+    }
 
     this.players.delete(socketId);
     this.drawerOrder = this.drawerOrder.filter(id => id !== socketId);
@@ -103,8 +140,8 @@ class Room {
 
     // If not enough players left
     if (this.players.size < 2 && this.state !== ROOM_STATES.LOBBY) {
-      this.endGamePrematurely('খেলোয়াড় সংখ্যা ২ জনের কম হওয়ায় খেলা শেষ হয়েছে।');
-      return;
+      // Do not end right away: give the other player 30 seconds to come back
+      this.startGrace();
     }
 
     // If the active drawer left
@@ -119,6 +156,36 @@ class Room {
       // Check if all remaining players have guessed
       this.checkAllGuessed();
     }
+  }
+
+  // --- Waiting for a player who left by mistake ---
+  startGrace() {
+    if (this.graceTimer) return;
+    if (this.players.size > 0) {
+      this.broadcast('system_message', {
+        type: 'info',
+        text: 'খেলোয়াড় কম! ৩০ সেকেন্ডের মধ্যে কেউ না ফিরলে খেলা শেষ হবে।'
+      });
+    }
+    this.graceTimer = setTimeout(() => {
+      this.graceTimer = null;
+      if (this.players.size < 2 && this.state !== ROOM_STATES.LOBBY) {
+        this.endGamePrematurely('খেলোয়াড় সংখ্যা ২ জনের কম হওয়ায় খেলা শেষ হয়েছে।');
+      }
+    }, 30000);
+  }
+
+  clearGrace() {
+    if (this.graceTimer) {
+      clearTimeout(this.graceTimer);
+      this.graceTimer = null;
+    }
+  }
+
+  hasSavedScore(clientId) {
+    if (!clientId) return false;
+    const saved = this.savedScores.get(clientId);
+    return !!saved && saved.expires > Date.now();
   }
 
   // --- Kick bans (10 minutes, per browser id) ---
@@ -182,6 +249,8 @@ class Room {
     }
 
     // Reset scores
+    this.savedScores.clear();
+    this.clearGrace();
     for (const p of this.players.values()) {
       p.resetForGame();
     }
@@ -236,6 +305,8 @@ class Room {
 
     // Clear canvas history for new turn
     this.drawHistory = [];
+    this.redoStack = [];
+    this.reactions.clear();
     this.correctGuesserCount = 0;
     this.revealedIndices.clear();
 
@@ -524,7 +595,7 @@ class Room {
     // Notify room without revealing word
     this.broadcast('system_message', {
       type: 'correct_guess',
-      text: `🎉 ${player.nickname} সঠিক উত্তর দিয়েছেন! (+${pointsGained})`
+      text: `${player.nickname} সঠিক উত্তর দিয়েছেন! (+${pointsGained})`
     });
 
     this.broadcastPlayerList();
@@ -568,6 +639,8 @@ class Room {
       word: this.currentWord,
       category: this.currentCategory,
       wasAborted: wasAborted,
+      likes: Array.from(this.reactions.values()).filter(r => r === 'like').length,
+      dislikes: Array.from(this.reactions.values()).filter(r => r === 'dislike').length,
       scores: roundScores
     });
 
@@ -579,6 +652,8 @@ class Room {
 
   endGame() {
     this.clearAllTimers();
+    this.clearGrace();
+    this.savedScores.clear();
     this.state = ROOM_STATES.GAME_OVER;
 
     // Calculate podium
@@ -611,6 +686,8 @@ class Room {
 
   endGamePrematurely(reason) {
     this.clearAllTimers();
+    this.clearGrace();
+    this.savedScores.clear();
     this.state = ROOM_STATES.LOBBY;
     for (const p of this.players.values()) {
       p.resetForGame();
@@ -625,6 +702,7 @@ class Room {
     if (this.state !== ROOM_STATES.DRAWING || socketId !== this.currentDrawerId) {
       return;
     }
+    if (this.redoStack.length) this.redoStack = [];
     this.drawHistory.push(strokeData);
     // Broadcast stroke to everyone else
     this.players.forEach((p, id) => {
@@ -638,6 +716,7 @@ class Room {
     if (this.state !== ROOM_STATES.DRAWING || socketId !== this.currentDrawerId) {
       return;
     }
+    if (this.redoStack.length) this.redoStack = [];
     this.drawHistory.push({ type: 'clear' });
     this.players.forEach((p, id) => {
       if (id !== socketId) {
@@ -650,6 +729,7 @@ class Room {
     if (this.state !== ROOM_STATES.DRAWING || socketId !== this.currentDrawerId) {
       return;
     }
+    if (this.redoStack.length) this.redoStack = [];
     this.drawHistory.push({ type: 'fill', ...fillData });
     this.players.forEach((p, id) => {
       if (id !== socketId) {
@@ -662,21 +742,51 @@ class Room {
     if (this.state !== ROOM_STATES.DRAWING || socketId !== this.currentDrawerId) {
       return;
     }
-    if (this.drawHistory.length > 0) {
-      // One finger/mouse drag is saved as many small pieces that share a strokeId.
-      // Undo must remove the whole drag, not just the last tiny piece.
-      const last = this.drawHistory.pop();
-      if (last && last.strokeId) {
-        while (
-          this.drawHistory.length > 0 &&
-          this.drawHistory[this.drawHistory.length - 1].strokeId === last.strokeId
-        ) {
-          this.drawHistory.pop();
-        }
+    if (this.drawHistory.length === 0) return;
+
+    // One finger/mouse drag is saved as many small pieces that share a strokeId.
+    // Undo must remove the whole drag, not just the last tiny piece.
+    const last = this.drawHistory.pop();
+    const group = [last];
+    if (last && last.strokeId) {
+      while (
+        this.drawHistory.length > 0 &&
+        this.drawHistory[this.drawHistory.length - 1].strokeId === last.strokeId
+      ) {
+        group.unshift(this.drawHistory.pop());
       }
-      // Send refreshed history
-      this.broadcast('canvas_sync', { drawHistory: this.drawHistory });
     }
+    // Keep what was removed so Redo can bring it back
+    this.redoStack.push(group);
+    if (this.redoStack.length > 30) this.redoStack.shift();
+
+    this.broadcast('canvas_sync', { drawHistory: this.drawHistory });
+  }
+
+  handleCanvasRedo(socketId) {
+    if (this.state !== ROOM_STATES.DRAWING || socketId !== this.currentDrawerId) {
+      return;
+    }
+    const group = this.redoStack.pop();
+    if (!group) return;
+    this.drawHistory.push(...group);
+    this.broadcast('canvas_sync', { drawHistory: this.drawHistory });
+  }
+
+  // Like / dislike for the current drawing: one vote per player per drawing
+  handleReaction(socketId, type) {
+    if (this.state !== ROOM_STATES.DRAWING || socketId === this.currentDrawerId) return;
+    if (type !== 'like' && type !== 'dislike') return;
+    const player = this.players.get(socketId);
+    if (!player || this.reactions.has(socketId)) return;
+
+    this.reactions.set(socketId, type);
+    this.broadcast('system_message', {
+      type: type === 'like' ? 'reaction_like' : 'reaction_dislike',
+      text: type === 'like'
+        ? `${player.nickname} ছবিটা পছন্দ করেছেন`
+        : `${player.nickname} ছবিটা পছন্দ করেননি`
+    });
   }
 
   updateSettings(socketId, newSettings) {
