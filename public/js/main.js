@@ -558,7 +558,10 @@ document.addEventListener('DOMContentLoaded', () => {
     window.visualViewport.addEventListener('scroll', fitToVisibleArea);
   }
   window.addEventListener('resize', fitToVisibleArea);
-  window.addEventListener('scroll', () => { if (window.scrollY) window.scrollTo(0, 0); });
+  // only while a game is on screen: the home page must scroll normally
+  window.addEventListener('scroll', () => {
+    if (!gameView.classList.contains('hidden') && window.scrollY) window.scrollTo(0, 0);
+  });
 
   chatInput.addEventListener('focus', () => {
     clearTimeout(keyboardTimer);
