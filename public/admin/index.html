@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BanglaScribble Admin</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23C8412B%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+  <div id="login-view" class="login-wrap hidden">
+    <form id="login-form" class="login-card" autocomplete="off">
+      <h1>BanglaScribble <span>Admin</span></h1>
+      <label for="login-pass">Password</label>
+      <input id="login-pass" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="err hidden" role="alert"></p>
+      <button id="login-btn" class="btn primary" type="submit">Log in</button>
+      <a class="back-link" href="/">&larr; Back to game</a>
+    </form>
+  </div>
+
+  <div id="app-view" class="app hidden">
+    <aside class="side" id="side">
+      <div class="brand">BanglaScribble <span>Admin</span></div>
+      <nav id="nav"></nav>
+      <div class="side-foot">
+        <a href="/" class="link">View site</a>
+        <button id="btn-logout" class="btn small">Log out</button>
+      </div>
+    </aside>
+    <main class="main">
+      <div id="banner" class="banner hidden"></div>
+      <h2 id="page-title"></h2>
+      <div id="page"></div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="admin.js?v=1"></script>
+</body>
+</html>

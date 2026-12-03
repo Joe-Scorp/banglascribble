@@ -695,3 +695,24 @@
   .tool-btn { width: 33px; height: 36px; }
   .brush-size-btn { width: 26px; }
 }
+
+/* ================= WORD CHOICE: vote + new words ================= */
+.wc-item { display: flex; flex-direction: column; gap: 6px; }
+.wc-vote {
+  align-self: center; min-height: 36px; padding: 6px 14px;
+  font-family: var(--font-family); font-size: 0.85rem; font-weight: 600; color: var(--text-muted);
+  background: transparent; border: 1.5px dashed var(--border-light); border-radius: 999px; cursor: pointer;
+}
+.wc-vote:hover:not(:disabled) { color: var(--danger); border-color: var(--danger); background: rgba(214, 69, 69, 0.06); }
+.wc-vote.voted, .wc-vote:disabled { color: var(--success); border-color: var(--success); border-style: solid; cursor: default; background: var(--success-soft); }
+.btn-new-words { margin-top: 14px; width: 100%; min-height: 46px; }
+.vote-help { margin-top: 10px; font-size: 0.78rem; line-height: 1.4; color: var(--text-muted); }
+@media (max-width: 860px) {
+  /* the pop-up must stay inside a small screen: tighter spacing, card scrolls if needed */
+  .word-choices-grid { gap: 8px; }
+  .word-choice-btn { min-height: 54px; padding: 10px; }
+  .wc-word { font-size: 1.3rem; }
+  .overlay-card .oc-title { font-size: 1.3rem; }
+  .overlay-card .oc-timer { margin-bottom: 8px; }
+  .btn-new-words { margin-top: 10px; }
+}

@@ -1,6 +1,7 @@
 // server/game/RoomManager.js
 const { Room, ROOM_STATES } = require('./Room');
 const Player = require('./Player');
+const { t, normLang } = require('../i18n');
 
 class RoomManager {
   constructor(io) {
@@ -21,16 +22,34 @@ class RoomManager {
     return code;
   }
 
-  createPrivateRoom(hostSocket, nickname, avatar, settings = {}, clientId = '') {
+  // Used by the website to switch language BEFORE joining (room links)
+  getRoomInfo(code) {
+    const room = this.rooms.get(String(code || '').trim().toUpperCase());
+    if (!room) return { exists: false };
+    return { exists: true, language: room.language, isPrivate: room.isPrivate };
+  }
+
+  getStats() {
+    const s = { rooms: this.rooms.size, byLanguage: { bn: { rooms: 0, players: 0 }, en: { rooms: 0, players: 0 } }, list: [] };
+    for (const r of this.rooms.values()) {
+      s.byLanguage[r.language].rooms++;
+      s.byLanguage[r.language].players += r.players.size;
+      s.list.push({ id: r.id, language: r.language, isPrivate: r.isPrivate, players: r.players.size, state: r.state, round: r.currentRound, totalRounds: r.settings.rounds, ageMin: Math.round((Date.now() - r.createdAt) / 60000) });
+    }
+    return s;
+  }
+
+  createPrivateRoom(hostSocket, nickname, avatar, settings = {}, clientId = '', lang = 'bn') {
     this.leaveCurrentRoom(hostSocket.id);
+    lang = normLang((settings && settings.language) || lang);
 
     const roomId = this.generateRoomCode();
-    const room = new Room(roomId, true, this.io);
+    const room = new Room(roomId, true, this.io, lang);
 
     if (settings.rounds) room.settings.rounds = settings.rounds;
     if (settings.drawTime) room.settings.drawTime = settings.drawTime;
 
-    const hostPlayer = new Player(hostSocket.id, nickname, avatar, clientId);
+    const hostPlayer = new Player(hostSocket.id, nickname, avatar, clientId, lang);
     room.addPlayer(hostPlayer);
 
     this.rooms.set(roomId, room);
@@ -40,25 +59,25 @@ class RoomManager {
     return { success: true, room, player: hostPlayer };
   }
 
-  joinRoom(socket, roomId, nickname, avatar, clientId = '') {
+  joinRoom(socket, roomId, nickname, avatar, clientId = '', lang = 'bn') {
     this.leaveCurrentRoom(socket.id);
 
     const upperRoomId = (roomId || '').trim().toUpperCase();
     const room = this.rooms.get(upperRoomId);
 
     if (!room) {
-      return { success: false, error: 'রুমটি পাওয়া যায়নি। রুম কোডটি পুনরায় যাচাই করুন।' };
+      return { success: false, error: t(lang, 'roomNotFoundCode') };
     }
 
     if (room.getPlayerCount() >= room.settings.maxPlayers) {
-      return { success: false, error: 'রুমটি পরিপূর্ণ হয়ে গেছে।' };
+      return { success: false, error: t(room.language, 'roomFull') };
     }
 
     if (room.isBanned(clientId)) {
-      return { success: false, error: 'আপনাকে এই রুম থেকে সাময়িকভাবে বের করে দেওয়া হয়েছে।' };
+      return { success: false, error: t(room.language, 'banned') };
     }
 
-    const player = new Player(socket.id, nickname, avatar, clientId);
+    const player = new Player(socket.id, nickname, avatar, clientId, room.language);
     room.addPlayer(player);
 
     this.socketToRoom.set(socket.id, upperRoomId);
@@ -67,14 +86,15 @@ class RoomManager {
     return { success: true, room, player };
   }
 
-  joinOrCreatePublicRoom(socket, nickname, avatar, clientId = '') {
+  joinOrCreatePublicRoom(socket, nickname, avatar, clientId = '', lang = 'bn') {
     this.leaveCurrentRoom(socket.id);
+    lang = normLang(lang);
 
     let targetRoom = null;
 
     // Someone who left a running game by mistake goes back to that same room (and gets their score back)
     for (const room of this.rooms.values()) {
-      if (!room.isPrivate && room.state !== ROOM_STATES.LOBBY && room.state !== ROOM_STATES.GAME_OVER &&
+      if (!room.isPrivate && room.language === lang && room.state !== ROOM_STATES.LOBBY && room.state !== ROOM_STATES.GAME_OVER &&
           room.hasSavedScore(clientId) && !room.isBanned(clientId) &&
           room.getPlayerCount() < room.settings.maxPlayers) {
         targetRoom = room;
@@ -85,7 +105,7 @@ class RoomManager {
     // Look for an existing public room in LOBBY with space
     if (!targetRoom) {
       for (const room of this.rooms.values()) {
-        if (!room.isPrivate && !room.isBanned(clientId) && room.getPlayerCount() < room.settings.maxPlayers && room.state === ROOM_STATES.LOBBY) {
+        if (!room.isPrivate && room.language === lang && !room.isBanned(clientId) && room.getPlayerCount() < room.settings.maxPlayers && room.state === ROOM_STATES.LOBBY) {
           targetRoom = room;
           break;
         }
@@ -95,7 +115,7 @@ class RoomManager {
     // If no open lobby room, find one in progress that has room for more players
     if (!targetRoom) {
       for (const room of this.rooms.values()) {
-        if (!room.isPrivate && !room.isBanned(clientId) && room.getPlayerCount() < room.settings.maxPlayers && room.state !== ROOM_STATES.GAME_OVER) {
+        if (!room.isPrivate && room.language === lang && !room.isBanned(clientId) && room.getPlayerCount() < room.settings.maxPlayers && room.state !== ROOM_STATES.GAME_OVER) {
           targetRoom = room;
           break;
         }
@@ -105,11 +125,11 @@ class RoomManager {
     // If still none, create a new public room
     if (!targetRoom) {
       const roomId = 'PUB-' + this.generateRoomCode().slice(0, 4);
-      targetRoom = new Room(roomId, false, this.io);
+      targetRoom = new Room(roomId, false, this.io, lang);
       this.rooms.set(roomId, targetRoom);
     }
 
-    const player = new Player(socket.id, nickname, avatar, clientId);
+    const player = new Player(socket.id, nickname, avatar, clientId, lang);
     targetRoom.addPlayer(player);
 
     this.socketToRoom.set(socket.id, targetRoom.id);
@@ -128,7 +148,7 @@ class RoomManager {
     
     room.broadcast('system_message', {
       type: 'info',
-      text: 'খেলা শুরু হতে যাচ্ছে ৫ সেকেন্ডের মধ্যে...'
+      text: room.t('autoStart')
     });
 
     room.autoStartTimer = setTimeout(() => {
@@ -147,17 +167,17 @@ class RoomManager {
   // Public rooms: players vote. A majority of the other players must agree.
   voteKick(socket, targetId) {
     const room = this.getRoomBySocket(socket.id);
-    if (!room) return { success: false, error: 'রুম পাওয়া যায়নি।' };
+    if (!room) return { success: false, error: t(socket.data.lang, 'roomNotFound') };
     if (room.isPrivate) {
-      return { success: false, error: 'প্রাইভেট রুমে শুধু হোস্ট কিক করতে পারেন।' };
+      return { success: false, error: room.t('privateHostOnlyKick') };
     }
 
     const voter = room.players.get(socket.id);
     const target = room.players.get(targetId);
-    if (!voter || !target) return { success: false, error: 'খেলোয়াড়কে পাওয়া যায়নি।' };
-    if (targetId === socket.id) return { success: false, error: 'নিজেকে কিক করা যায় না।' };
+    if (!voter || !target) return { success: false, error: room.t('playerNotFound') };
+    if (targetId === socket.id) return { success: false, error: room.t('cannotKickSelf') };
     if (room.players.size < 3) {
-      return { success: false, error: 'ভোট কিক করতে রুমে কমপক্ষে ৩ জন খেলোয়াড় থাকতে হবে।' };
+      return { success: false, error: room.t('kickNeed3') };
     }
 
     if (!room.kickVotes) room.kickVotes = new Map();
@@ -167,7 +187,7 @@ class RoomManager {
       room.kickVotes.set(targetId, voters);
     }
     if (voters.has(socket.id)) {
-      return { success: false, error: 'আপনি ইতিমধ্যে এই খেলোয়াড়কে কিক করার ভোট দিয়েছেন।' };
+      return { success: false, error: room.t('alreadyKickVoted') };
     }
     voters.add(socket.id);
 
@@ -176,7 +196,7 @@ class RoomManager {
 
     room.broadcast('system_message', {
       type: 'warning',
-      text: `${voter.nickname}, "${target.nickname}"-কে কিক করার জন্য ভোট দিয়েছেন (${count}/${required})`
+      text: room.t('kickVoteMsg', { voter: voter.nickname, target: target.nickname, count, required })
     });
 
     if (count >= required) {
@@ -188,16 +208,16 @@ class RoomManager {
   // Private rooms: only the host can kick, instantly.
   hostKick(socket, targetId) {
     const room = this.getRoomBySocket(socket.id);
-    if (!room) return { success: false, error: 'রুম পাওয়া যায়নি।' };
+    if (!room) return { success: false, error: t(socket.data.lang, 'roomNotFound') };
     if (!room.isPrivate) {
-      return { success: false, error: 'পাবলিক রুমে ভোটের মাধ্যমে কিক করতে হয়।' };
+      return { success: false, error: room.t('publicVoteKick') };
     }
     const requester = room.players.get(socket.id);
     if (!requester || !requester.isHost) {
-      return { success: false, error: 'শুধুমাত্র হোস্ট কাউকে কিক করতে পারেন।' };
+      return { success: false, error: room.t('onlyHostKick') };
     }
-    if (targetId === socket.id) return { success: false, error: 'নিজেকে কিক করা যায় না।' };
-    if (!room.players.has(targetId)) return { success: false, error: 'খেলোয়াড়কে পাওয়া যায়নি।' };
+    if (targetId === socket.id) return { success: false, error: room.t('cannotKickSelf') };
+    if (!room.players.has(targetId)) return { success: false, error: room.t('playerNotFound') };
 
     this.kickPlayer(room, targetId);
     return { success: true };
@@ -209,7 +229,7 @@ class RoomManager {
 
     const name = target.nickname;
     room.banClient(target.clientId);
-    room.emitTo(targetId, 'kicked', { text: 'আপনাকে এই রুম থেকে বের করে দেওয়া হয়েছে।' });
+    room.emitTo(targetId, 'kicked', { text: room.t('youWereKicked') });
 
     if (room.kickVotes) room.kickVotes.delete(targetId);
     const targetSocket = this.io.sockets.sockets.get(targetId);
@@ -218,7 +238,7 @@ class RoomManager {
 
     room.broadcast('system_message', {
       type: 'warning',
-      text: `${name}-কে রুম থেকে বের করে দেওয়া হয়েছে।`
+      text: room.t('playerKicked', { name })
     });
   }
 

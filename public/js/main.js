@@ -4,14 +4,17 @@
 document.addEventListener('DOMContentLoaded', () => {
   // --- Audio, Canvas, Chat instances ---
   const sound = window.soundEffects;
+  const t = I18N.t;            // short name for translations
   let socket = null;
   let drawingCanvas = null;
   let chatManager = null;
 
   // --- Local State ---
   let myPlayerId = null;
+  // A nickname the player never typed themselves is "auto": it follows the language they pick.
+  let nickIsAuto = !localStorage.getItem('banglascribble_nick');
   let myPlayerInfo = {
-    nickname: localStorage.getItem('banglascribble_nick') || getRandomBengaliName(),
+    nickname: localStorage.getItem('banglascribble_nick') || getRandomName(),
     avatar: AvatarHelper.getRandomAvatar()
   };
   // Anonymous id for this browser (lets the server stop a kicked player from instantly rejoining)
@@ -112,24 +115,35 @@ document.addEventListener('DOMContentLoaded', () => {
   drawingCanvas = new DrawingCanvas(canvasElement);
   chatManager = new ChatManager(chatMessages, chatInput, btnSendChat);
 
-  // Initialize Socket.io
-  socket = io();
+  // Initialize Socket.io (the language is sent so server messages arrive in the right language)
+  socket = io({ auth: { lang: I18N.lang } });
 
-  // Check URL query parameters for invite link: ?room=XYZ
+  // Check URL query parameters for invite link: ?room=XYZ (&lang=en)
   const urlParams = new URLSearchParams(window.location.search);
   const inviteRoom = urlParams.get('room');
   if (inviteRoom) {
     joinCodeInput.value = inviteRoom.toUpperCase();
+    // Ask the server which language that room uses, and switch the whole site to it before the player joins.
+    fetch('/api/room/' + encodeURIComponent(inviteRoom.trim().toUpperCase()))
+      .then(r => r.json())
+      .then(info => { if (info && info.exists && info.language && info.language !== I18N.lang) I18N.setLang(info.language, false); })
+      .catch(() => {});
   }
 
   // --- Helpers ---
-  function getRandomBengaliName() {
-    const names = [
-      'মেঘদূত', 'রংধনু', 'ঝড়োহাওয়া', 'দোয়েল', 'শালিক', 'জোনাকি', 'নীলকণ্ঠ',
-      'একতারা', 'ঘুড়ি', 'পালতোলা', 'নবান্ন', 'শিমুল', 'পলাশ', 'বকুল', 'কাজলা'
-    ];
+  function getRandomName() {
+    const names = I18N.names();
     return names[Math.floor(Math.random() * names.length)];
   }
+
+  // The language of the room we are in (or about to join). Used in share links.
+  function currentLangForLinks() { return (currentRoom && currentRoom.language) || I18N.lang; }
+  function roomLink(roomId) {
+    return `${window.location.origin}${window.location.pathname}?room=${roomId}&lang=${currentLangForLinks()}`;
+  }
+
+  // Numbers shown on screen follow the language (১২ in Bengali, 12 in English)
+  const fmtSecs = (n) => t('game.secs', { n: I18N.lang === 'bn' ? n : n });
 
   function updateAvatarPreview() {
     avatarPreview.innerHTML = AvatarHelper.renderSVG(myPlayerInfo.avatar, 84);
@@ -156,15 +170,16 @@ document.addEventListener('DOMContentLoaded', () => {
       overlayWaiting.classList.add('hidden');
       overlayTurnResult.classList.add('hidden');
       overlayGameOver.classList.add('hidden');
-      // Remove query param
-      window.history.replaceState({}, document.title, window.location.pathname);
+      // Remove the room from the address but keep the language
+      window.history.replaceState({}, document.title, window.location.pathname + '?lang=' + I18N.lang);
     }
   }
 
   // --- Bind Lobby Events ---
   nickInput.value = myPlayerInfo.nickname;
   nickInput.addEventListener('input', (e) => {
-    myPlayerInfo.nickname = e.target.value.trim() || 'খেলোয়াড়';
+    nickIsAuto = false;
+    myPlayerInfo.nickname = e.target.value.trim() || t('defaultNick');
     localStorage.setItem('banglascribble_nick', myPlayerInfo.nickname);
   });
 
@@ -177,59 +192,74 @@ document.addEventListener('DOMContentLoaded', () => {
 
   btnPlayPublic.addEventListener('click', () => {
     if (!myPlayerInfo.nickname) {
-      alert('অনুগ্রহ করে একটি নাম লিখুন!');
+      alert(t('dlg.needNick'));
       return;
     }
     btnPlayPublic.disabled = true;
-    socket.emit('join_public', myPlayerInfo, (res) => {
+    // Public matchmaking only pairs players who chose the same language
+    socket.emit('join_public', { ...myPlayerInfo, lang: I18N.lang }, (res) => {
       btnPlayPublic.disabled = false;
       if (res && res.success) {
         setupRoom(res);
       } else {
-        alert(res?.error || 'রুমে প্রবেশ করা যায়নি।');
+        alert(res?.error || t('dlg.joinFail'));
       }
     });
   });
 
+  // Private room: the creator first picks the room language
+  const roomLangModal = document.getElementById('room-lang-modal');
   btnCreatePrivate.addEventListener('click', () => {
     if (!myPlayerInfo.nickname) {
-      alert('অনুগ্রহ করে একটি নাম লিখুন!');
+      alert(t('dlg.needNick'));
       return;
     }
-    btnCreatePrivate.disabled = true;
-    socket.emit('create_private', myPlayerInfo, (res) => {
-      btnCreatePrivate.disabled = false;
-      if (res && res.success) {
-        setupRoom(res);
-      } else {
-        alert(res?.error || 'রুম তৈরি করা যায়নি।');
-      }
+    roomLangModal.querySelectorAll('.room-lang-btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.roomLang === I18N.lang));
+    roomLangModal.classList.remove('hidden');
+  });
+  document.getElementById('btn-close-room-lang').addEventListener('click', () => roomLangModal.classList.add('hidden'));
+  roomLangModal.addEventListener('click', (e) => { if (e.target === roomLangModal) roomLangModal.classList.add('hidden'); });
+  roomLangModal.querySelectorAll('.room-lang-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      const roomLang = b.dataset.roomLang;
+      roomLangModal.classList.add('hidden');
+      btnCreatePrivate.disabled = true;
+      socket.emit('create_private', { ...myPlayerInfo, lang: roomLang, settings: { language: roomLang } }, (res) => {
+        btnCreatePrivate.disabled = false;
+        if (res && res.success) {
+          setupRoom(res);
+        } else {
+          alert(res?.error || t('dlg.createFail'));
+        }
+      });
     });
   });
 
   btnJoinCode.addEventListener('click', () => {
     const code = joinCodeInput.value.trim().toUpperCase();
     if (!code) {
-      alert('অনুগ্রহ করে রুম কোডটি লিখুন!');
+      alert(t('dlg.needCode'));
       return;
     }
     if (!myPlayerInfo.nickname) {
-      alert('অনুগ্রহ করে একটি নাম লিখুন!');
+      alert(t('dlg.needNick'));
       return;
     }
     btnJoinCode.disabled = true;
-    socket.emit('join_room', { roomId: code, ...myPlayerInfo }, (res) => {
+    socket.emit('join_room', { roomId: code, ...myPlayerInfo, lang: I18N.lang }, (res) => {
       btnJoinCode.disabled = false;
       if (res && res.success) {
         setupRoom(res);
       } else {
-        alert(res?.error || 'রুমে প্রবেশ করা যায়নি।');
+        alert(res?.error || t('dlg.joinFail'));
       }
     });
   });
 
   function setupRoom(roomData) {
     currentRoom = roomData;
+    // The room decides the language. A player who joined an English room from a Bengali page switches automatically.
+    if (roomData.language && roomData.language !== I18N.lang) I18N.setLang(roomData.language, false);
     showView('game');
 
     updatePlayerList(roomData.players);
@@ -247,18 +277,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Set URL parameter for easy sharing
-    const newUrl = `${window.location.origin}${window.location.pathname}?room=${roomData.roomId}`;
-    window.history.replaceState({}, document.title, newUrl);
+    window.history.replaceState({}, document.title, roomLink(roomData.roomId));
   }
 
   // --- Copy Room Link ---
   btnCopyLink.addEventListener('click', () => {
     if (!currentRoom) return;
-    const shareUrl = `${window.location.origin}${window.location.pathname}?room=${currentRoom.roomId}`;
+    const shareUrl = roomLink(currentRoom.roomId);
     navigator.clipboard.writeText(shareUrl).then(() => {
-      showToast('রুমের ইনভাইট লিংক কপি করা হয়েছে!');
+      showToast(t('dlg.linkCopied'));
     }).catch(() => {
-      prompt('লিংকটি কপি করে বন্ধুদের পাঠান:', shareUrl);
+      prompt(t('dlg.copyPrompt'), shareUrl);
     });
   });
 
@@ -285,13 +314,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderMuteButton(isMuted) {
     muteIcon.innerHTML = isMuted ? ICON_SOUND_OFF : ICON_SOUND_ON;
-    muteLabel.textContent = isMuted ? 'শব্দ চালু করুন' : 'শব্দ বন্ধ করুন';
+    muteLabel.setAttribute('data-i18n', isMuted ? 'game.soundOn' : 'game.soundOff');
+    muteLabel.textContent = isMuted ? t('game.soundOn') : t('game.soundOff');
   }
 
   btnMute.addEventListener('click', () => {
     const isMuted = sound.toggleMute();
     renderMuteButton(isMuted);
-    showToast(isMuted ? 'শব্দ বন্ধ করা হয়েছে' : 'শব্দ চালু করা হয়েছে');
+    showToast(isMuted ? t('game.soundOffToast') : t('game.soundOnToast'));
   });
   if (sound.isMuted) renderMuteButton(true);
 
@@ -305,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Leave Room ---
   btnLeave.addEventListener('click', () => {
-    if (confirm('আপনি কি রুম থেকে বের হয়ে যেতে চান?')) {
+    if (confirm(t('dlg.confirmLeave'))) {
       window.location.reload();
     }
   });
@@ -316,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
     socket.emit('start_game', (res) => {
       btnStartGame.disabled = false;
       if (!res.success) {
-        alert(res.error || 'খেলা শুরু করা সম্ভব হয়নি।');
+        alert(res.error || t('dlg.startFail'));
       }
     });
   });
@@ -346,10 +376,10 @@ document.addEventListener('DOMContentLoaded', () => {
     socket.emit('update_settings', { rounds, drawTime, customWords }, (res) => {
       if (res && res.success) {
         currentRoom.settings = res.settings;
-        showToast('সেটিংস সফলভাবে আপডেট হয়েছে!');
+        showToast(t('settings.saved'));
         settingsModal.classList.add('hidden');
       } else {
-        alert(res?.error || 'সেটিংস আপডেট করা যায়নি।');
+        alert(res?.error || t('settings.failed'));
       }
     });
   });
@@ -436,14 +466,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // --- Quick chat: tap a ready-made message and it is sent ---
-  const QUICK_CHATS = [
-    'ধুর বেডা, কি আঁকছেন? আগামাথা বুঝিনা 😕',
-    'ধুর বেডি, কি আঁকছেন? আগামাথা বুঝিনা 😕',
-    'আরেকটু হিন্ট দেন 🤔',
-    'এইটা মুইচ্ছা আবার আঁকেন 🎨',
-    'আঁকা দেইক্ষা মাথা ঘুরতাসে 😵',
-    'সেরা ভাই সেরা, একদম জিনিয়াস 👏'
-  ];
   let quickChatWait = false;
 
   function closeQuickChat() {
@@ -451,23 +473,28 @@ document.addEventListener('DOMContentLoaded', () => {
     btnQuickChat.setAttribute('aria-expanded', 'false');
   }
 
-  QUICK_CHATS.forEach(text => {
-    const item = document.createElement('button');
-    item.type = 'button';
-    item.className = 'quick-chat-item';
-    item.setAttribute('role', 'menuitem');
-    item.textContent = text;
-    item.addEventListener('click', () => {
-      closeQuickChat();
-      if (quickChatWait) return;
-      chatManager.sendQuick(text);
-      // short pause so nobody can flood the chat by tapping again and again
-      quickChatWait = true;
-      btnQuickChat.disabled = true;
-      setTimeout(() => { quickChatWait = false; btnQuickChat.disabled = false; }, 3000);
-    });
-    quickChatPanel.appendChild(item);
-  });
+  function buildQuickChats() {
+    quickChatPanel.innerHTML = '';
+    for (let i = 0; i < 6; i++) {
+      const text = t('quick.' + i);
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'quick-chat-item';
+      item.setAttribute('role', 'menuitem');
+      item.textContent = text;
+      item.addEventListener('click', () => {
+        closeQuickChat();
+        if (quickChatWait) return;
+        chatManager.sendQuick(text);
+        // short pause so nobody can flood the chat by tapping again and again
+        quickChatWait = true;
+        btnQuickChat.disabled = true;
+        setTimeout(() => { quickChatWait = false; btnQuickChat.disabled = false; }, 3000);
+      });
+      quickChatPanel.appendChild(item);
+    }
+  }
+  buildQuickChats();
 
   btnQuickChat.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -515,7 +542,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   drawingCanvas.onZoomChange = (zoomed) => {
     zoomIcon.innerHTML = zoomed ? ZOOM_OUT_ICON : ZOOM_IN_ICON;
-    zoomLabel.textContent = zoomed ? 'রিসেট' : 'জুম';
+    zoomLabel.textContent = zoomed ? t('game.zoomReset') : t('game.zoom');
     if (zoomed) hideZoomTip();
   };
   btnZoomReset.addEventListener('click', () => {
@@ -579,8 +606,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- "X is choosing a word" pop-up card for everybody except the drawer ---
   let lastPlayers = [];
   function showWaitingCard(drawerId, drawerName, secondsLeft) {
-    waitingTitle.textContent = `${drawerName} শব্দ বাছাই করছেন…`;
-    waitingTimer.textContent = `${secondsLeft} সে.`;
+    waitingTitle.textContent = t('overlay.waitingNamed', { name: drawerName });
+    waitingTimer.textContent = fmtSecs(secondsLeft);
     const drawer = lastPlayers.find(pl => pl.id === drawerId);
     waitingAvatar.innerHTML = drawer ? AvatarHelper.renderSVG(drawer.avatar, 72) : '';
     overlayWaiting.classList.remove('hidden');
@@ -611,7 +638,7 @@ document.addEventListener('DOMContentLoaded', () => {
       nameRow.className = 'player-name-row';
       const nameText = document.createElement('span');
       nameText.className = 'player-name-text';
-      nameText.textContent = `#${idx + 1} ${p.nickname}`;
+      nameText.textContent = t('game.playerRank', { n: idx + 1, name: p.nickname });
       nameRow.appendChild(nameText);
 
       const addBadge = (cls, svg) => {
@@ -627,7 +654,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const scoreRow = document.createElement('div');
       scoreRow.className = 'player-score-row';
-      scoreRow.textContent = `${p.score} পয়েন্ট`;
+      scoreRow.textContent = t('game.points', { n: p.score });
 
       infoBox.appendChild(nameRow);
       infoBox.appendChild(scoreRow);
@@ -659,10 +686,8 @@ document.addEventListener('DOMContentLoaded', () => {
     sheetTarget = p;
     const isPrivate = currentRoom && currentRoom.isPrivate;
     playerSheetName.textContent = p.nickname;
-    playerSheetAction.textContent = isPrivate ? '❌ রুম থেকে কিক করুন' : '🗳️ ভোট কিক করুন';
-    playerSheetHint.textContent = isPrivate
-      ? 'হোস্ট হিসেবে আপনি সরাসরি এই খেলোয়াড়কে বের করে দিতে পারেন।'
-      : 'বেশিরভাগ খেলোয়াড় ভোট দিলে এই খেলোয়াড়কে রুম থেকে বের করে দেওয়া হবে।';
+    playerSheetAction.textContent = isPrivate ? t('sheet.kick') : t('sheet.voteKick');
+    playerSheetHint.textContent = isPrivate ? t('sheet.hintHost') : t('sheet.hintVote');
     playerSheet.classList.remove('hidden');
   }
 
@@ -684,19 +709,20 @@ document.addEventListener('DOMContentLoaded', () => {
       playerSheetAction.disabled = false;
       closePlayerSheet();
       if (res && !res.success) {
-        alert(res.error || 'কিক করা সম্ভব হয়নি।');
+        alert(res.error || t('dlg.kickFail'));
       }
     });
   });
 
   // You were kicked out of the room
   socket.on('kicked', (data) => {
-    alert((data && data.text) || 'আপনাকে এই রুম থেকে বের করে দেওয়া হয়েছে।');
+    alert((data && data.text) || t('dlg.kicked'));
     window.location.href = window.location.pathname;
   });
 
   // --- Socket.IO Event Handlers ---
 
+  let lastOnline = 0;
   socket.on('connect', () => {
     myPlayerId = socket.id;
   });
@@ -704,7 +730,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Live number of players currently playing (shown on the home page)
   socket.on('online_count', (count) => {
     const el = document.getElementById('online-count');
-    if (el) el.textContent = Number(count).toLocaleString('bn-BD');
+    if (el) { lastOnline = count; el.textContent = I18N.num(count); }
   });
 
   socket.on('room_players', (players) => {
@@ -735,17 +761,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   socket.on('guess_success', (data) => {
     sound.playCorrectGuess();
-    showToast(`সঠিক উত্তর দিয়েছেন! +${data.points} পয়েন্ট!`, 4000);
+    showToast(t('game.guessToast', { n: data.points }), 4000);
   });
 
   // Game Start & Rounds
   socket.on('game_started', (data) => {
     hostControlBar.classList.add('hidden');
-    showToast('খেলা শুরু হয়েছে! শুভকামনা!', 3000);
+    showToast(t('game.started'), 3000);
   });
 
   socket.on('round_starting', (data) => {
-    headerRound.textContent = `রাউন্ড ${data.round} / ${data.totalRounds}`;
+    headerRound.textContent = t('game.round', { a: data.round, b: data.totalRounds });
     headerWordCategory.textContent = '';
     headerWordHint.textContent = '_ _ _ _';
 
@@ -764,6 +790,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Drawer word selection overlay
+  let choiceInterval = null;
+  const btnNewWords = document.getElementById('btn-new-words');
+  const voteHelp = document.getElementById('vote-help');
+
+  btnNewWords.addEventListener('click', () => {
+    btnNewWords.disabled = true;
+    socket.emit('request_new_words', (res) => {
+      if (!res || !res.success) {
+        btnNewWords.disabled = false;
+        showToast((res && res.error) || t('dlg.newWordsFail'));
+      }
+    });
+  });
+
   socket.on('choose_word', (data) => {
     isMyDrawingTurn = true;
     overlayWaiting.classList.add('hidden');
@@ -771,26 +811,62 @@ document.addEventListener('DOMContentLoaded', () => {
     overlayWordChoice.classList.remove('hidden');
     wordChoicesList.innerHTML = '';
 
-    let secLeft = data.timeLimit || 15;
-    wordChoiceTimer.textContent = `${secLeft} সে.`;
+    // "New Words" is allowed once per turn: the server tells us whether it is still available
+    btnNewWords.classList.toggle('hidden', !data.newWordsAvailable);
+    btnNewWords.disabled = false;
 
-    const choiceInterval = setInterval(() => {
+    let secLeft = data.timeLimit || 15;
+    wordChoiceTimer.textContent = fmtSecs(secLeft);
+
+    clearInterval(choiceInterval);
+    choiceInterval = setInterval(() => {
       secLeft--;
-      if (secLeft >= 0) wordChoiceTimer.textContent = `${secLeft} সে.`;
+      if (secLeft >= 0) wordChoiceTimer.textContent = fmtSecs(secLeft);
       if (secLeft <= 0) clearInterval(choiceInterval);
     }, 1000);
 
+    let canVote = false;
     data.words.forEach(item => {
+      const wrap = document.createElement('div');
+      wrap.className = 'wc-item';
+
       const btn = document.createElement('button');
       btn.className = 'word-choice-btn';
-      btn.innerHTML = `<span class="wc-word">${item.word}</span><span class="wc-cat">${item.category}</span>`;
+      // textContent (not innerHTML): words can come from a room host's custom list
+      const w = document.createElement('span'); w.className = 'wc-word'; w.textContent = item.word;
+      const c = document.createElement('span'); c.className = 'wc-cat'; c.textContent = item.category;
+      btn.appendChild(w); btn.appendChild(c);
       btn.addEventListener('click', () => {
         clearInterval(choiceInterval);
         overlayWordChoice.classList.add('hidden');
         socket.emit('choose_word', item.word);
       });
-      wordChoicesList.appendChild(btn);
+      wrap.appendChild(btn);
+
+      // Only database words can be voted on (a host's custom words have no id)
+      if (typeof item.id === 'number') {
+        canVote = true;
+        const vote = document.createElement('button');
+        vote.type = 'button';
+        vote.className = 'wc-vote';
+        vote.textContent = t('overlay.hardVote');
+        vote.addEventListener('click', () => {
+          vote.disabled = true;
+          socket.emit('vote_hard_word', item.word, myPlayerInfo.clientId, (res) => {
+            if (res && (res.success || res.already)) {
+              vote.textContent = t('overlay.voted');
+              vote.classList.add('voted');
+            } else {
+              vote.disabled = false;
+              showToast((res && res.error) || t('dlg.voteFail'));
+            }
+          });
+        });
+        wrap.appendChild(vote);
+      }
+      wordChoicesList.appendChild(wrap);
     });
+    voteHelp.classList.toggle('hidden', !canVote);
   });
 
   // Drawer start drawing
@@ -808,6 +884,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     headerWordHint.textContent = data.word;
     headerWordCategory.textContent = `(${data.category})`;
+    clearInterval(choiceInterval);
     drawingCanvas.clear();
     sound.playTurnStart();
   });
@@ -842,7 +919,7 @@ document.addEventListener('DOMContentLoaded', () => {
   socket.on('timer_tick', (data) => {
     headerTimer.textContent = `${data.timeLeft}s`;
     if (data.state === 'SELECTING_WORD' && !overlayWaiting.classList.contains('hidden')) {
-      waitingTimer.textContent = `${Math.max(0, data.timeLeft)} সে.`;
+      waitingTimer.textContent = fmtSecs(Math.max(0, data.timeLeft));
     }
     if (data.timeLeft <= 5 && data.timeLeft > 0) {
       headerTimer.classList.add('timer-urgent');
@@ -863,13 +940,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const likes = data.likes || 0;
     const dislikes = data.dislikes || 0;
     turnResultLikes.classList.toggle('hidden', likes + dislikes === 0);
-    turnResultLikes.textContent = `ছবিটা পছন্দ: ${likes} জন, পছন্দ হয়নি: ${dislikes} জন`;
+    turnResultLikes.textContent = t('overlay.likes', { a: I18N.num(likes), b: I18N.num(dislikes) });
     drawingCanvas.isDrawingEnabled = false;
     drawerToolbar.classList.add('hidden');
 
     overlayTurnResult.classList.remove('hidden');
     turnResultWord.textContent = data.word;
-    turnResultCategory.textContent = `ক্যাটাগরি: ${data.category}`;
+    turnResultCategory.textContent = t('overlay.category', { c: data.category });
 
     turnResultScores.innerHTML = '';
     data.scores.forEach(s => {
@@ -879,7 +956,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name.textContent = s.nickname;
       const gain = document.createElement('span');
       gain.className = s.turnScore > 0 ? 'score-gain-pos' : 'score-gain-zero';
-      gain.textContent = s.turnScore > 0 ? `+${s.turnScore}` : '০';
+      gain.textContent = s.turnScore > 0 ? `+${s.turnScore}` : t('game.zero');
       row.appendChild(name);
       row.appendChild(gain);
       turnResultScores.appendChild(row);
@@ -895,19 +972,17 @@ document.addEventListener('DOMContentLoaded', () => {
     sound.playVictory();
 
     podiumContainer.innerHTML = '';
-    const medals = ['১ম স্থান', '২য় স্থান', '৩য় স্থান'];
+    const medals = [t('game.rank1'), t('game.rank2'), t('game.rank3')];
     const colors = ['podium-gold', 'podium-silver', 'podium-bronze'];
 
     data.leaderboard.slice(0, 3).forEach((p, idx) => {
       const step = document.createElement('div');
       step.className = `podium-step ${colors[idx]}`;
 
-      step.innerHTML = `
-        <div class="podium-avatar">${AvatarHelper.renderSVG(p.avatar, 54)}</div>
-        <div class="podium-medal">${medals[idx]}</div>
-        <div class="podium-name">${p.nickname}</div>
-        <div class="podium-score">${p.score} পয়েন্ট</div>
-      `;
+      step.innerHTML = `<div class="podium-avatar">${AvatarHelper.renderSVG(p.avatar, 54)}</div>`;
+      [['podium-medal', medals[idx]], ['podium-name', p.nickname], ['podium-score', t('game.points', { n: p.score })]].forEach(([cls, text]) => {
+        const d = document.createElement('div'); d.className = cls; d.textContent = text; step.appendChild(d);
+      });
       podiumContainer.appendChild(step);
     });
   });
@@ -916,7 +991,7 @@ document.addEventListener('DOMContentLoaded', () => {
     turnPhase = 'idle';
     refreshTurnUI();
     overlayGameOver.classList.add('hidden');
-    headerWordHint.textContent = 'খেলার জন্য অপেক্ষা করা হচ্ছে...';
+    headerWordHint.textContent = t('game.waitingForGame');
     headerWordCategory.textContent = '';
     drawingCanvas.clear();
   });
@@ -928,7 +1003,7 @@ document.addEventListener('DOMContentLoaded', () => {
     drawerToolbar.classList.add('hidden');
     overlayWaiting.classList.add('hidden');
     refreshTurnUI();
-    alert(data.reason || 'খেলা বন্ধ হয়েছে।');
+    alert(data.reason || t('game.gameStopped'));
     overlayGameOver.classList.add('hidden');
     overlayTurnResult.classList.add('hidden');
     overlayWordChoice.classList.add('hidden');
@@ -936,7 +1011,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Joined (or came back) while a game is running: show where the game is now
   socket.on('game_sync', (d) => {
-    headerRound.textContent = `রাউন্ড ${d.currentRound} / ${d.totalRounds}`;
+    headerRound.textContent = t('game.round', { a: d.currentRound, b: d.totalRounds });
     headerTimer.textContent = `${d.timeLeft}s`;
     isMyDrawingTurn = d.drawerId === socket.id;
     myReaction = null;
@@ -972,4 +1047,41 @@ document.addEventListener('DOMContentLoaded', () => {
   socket.on('canvas_sync', (data) => {
     drawingCanvas.replayHistory(data.drawHistory);
   });
+
+  // ================= Language switching =================
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      if (currentRoom) return; // inside a room the language is fixed by the room
+      I18N.setLang(b.dataset.lang, true);
+    });
+  });
+
+  // Everything that is built from JavaScript is refreshed when the language changes
+  I18N.onChange((lang) => {
+    I18N.syncUrl();
+    socket.auth = { lang };
+    buildQuickChats();
+    renderMuteButton(sound.isMuted);
+    const el = document.getElementById('online-count');
+    if (el) el.textContent = I18N.num(lastOnline);
+    if (nickIsAuto) {   // an automatic nickname follows the language
+      myPlayerInfo.nickname = getRandomName();
+      nickInput.value = myPlayerInfo.nickname;
+    }
+    if (currentRoom) updatePlayerList(lastPlayers);
+    if (window.AnnouncementBar) window.AnnouncementBar.render();
+  });
+  I18N.syncUrl();
+  const initialOnline = document.getElementById('online-count');
+  if (initialOnline) initialOnline.textContent = I18N.num(0);
+  if (nickIsAuto) { myPlayerInfo.nickname = getRandomName(); nickInput.value = myPlayerInfo.nickname; }
+
+  // The "Joe" in the footer is the secret door to the admin login page.
+  // It is NOT security: the dashboard itself still needs the password.
+  const joe = document.getElementById('joe-link');
+  if (joe) {
+    const openAdmin = () => { window.location.href = '/admin'; };
+    joe.addEventListener('click', openAdmin);
+    joe.addEventListener('keydown', (e) => { if (e.key === 'Enter') openAdmin(); });
+  }
 });

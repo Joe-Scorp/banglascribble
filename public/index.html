@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
   <title>BanglaScribble | বাংলা স্ক্রিবল - আঁকো, বোঝাও, জিতে যাও!</title>
-  <meta name="description" content="বাংলায় প্রথম রিয়েল-টাইম মাল্টিপ্লেয়ার ড্রয়িং এবং শব্দ অনুমানের খেলা। Skribbl.io এর চমৎকার বাংলা সংস্করণ!">
+  <meta name="description" content="বাংলায় প্রথম রিয়েল-টাইম মাল্টিপ্লেয়ার ড্রয়িং এবং শব্দ অনুমানের খেলা। Skribbl.io এর চমৎকার বাংলা সংস্করণ!">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23C8412B%27/%3E%3Cpath d=%27M16 47l4-13 21-21 9 9-21 21z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
   <meta name="theme-color" content="#F6EFDC">
   
@@ -24,7 +24,7 @@
       <div id="player-sheet-name" class="player-sheet-name"></div>
       <p id="player-sheet-hint" class="player-sheet-hint"></p>
       <button id="player-sheet-action" class="btn btn-kick"></button>
-      <button id="player-sheet-cancel" class="btn btn-secondary">বাতিল</button>
+      <button id="player-sheet-cancel" class="btn btn-secondary" data-i18n="dlg.cancel">বাতিল</button>
     </div>
   </div>
 
@@ -33,81 +33,96 @@
 
   <!-- ================= LOBBY VIEW ================= -->
   <main id="lobby-view" class="lobby-container">
-    <div class="online-badge" title="এই মুহূর্তে যত জন খেলছে">
+    <!-- Language selector (top left) -->
+    <div class="lang-switch" role="group" data-i18n-aria="lang.aria" aria-label="ভাষা">
+      <button type="button" class="lang-btn active" data-lang="bn" lang="bn">বাংলা</button>
+      <button type="button" class="lang-btn" data-lang="en" lang="en">English</button>
+    </div>
+    <div class="online-badge" data-i18n-title="online.title" title="এই মুহূর্তে যত জন খেলছে">
       <span class="online-dot"></span>
-      <span><span id="online-count">০</span> জন খেলছে</span>
+      <span><span id="online-count">০</span> <span data-i18n="online.playing">জন খেলছে</span></span>
+    </div>
+
+    <!-- Announcement strip (filled from the admin dashboard) -->
+    <div id="announcement" class="announce hidden" role="status">
+      <svg class="ic announce-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 8.5a5 5 0 0 1 0 7"/></svg>
+      <div class="announce-viewport"><span id="announce-text" class="announce-text"></span></div>
+      <button id="announce-close" class="announce-close" type="button" data-i18n-aria="announce.close" aria-label="ঘোষণা বন্ধ করুন">&times;</button>
     </div>
     <div class="lobby-card">
       <!-- Logo & Tagline -->
       <header class="lobby-header">
         <div class="logo-badge"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></div>
         <h1 class="logo-title">Bangla<span class="text-accent">Scribble</span></h1>
-        <p class="logo-tagline">আঁকো, বোঝাও, জিতে যাও!</p>
+        <p class="logo-tagline" data-i18n="tagline">আঁকো, বোঝাও, জিতে যাও!</p>
       </header>
 
       <!-- Player Profile Card -->
       <section class="profile-section">
         <div class="avatar-picker-wrap">
           <div id="avatar-preview" class="avatar-preview-box"></div>
-          <button id="btn-random-avatar" class="btn-avatar-shuffle" title="অন্য অবতার বেছে নিন">
-            নতুন অবতার
-          </button>
+          <button id="btn-random-avatar" class="btn-avatar-shuffle" data-i18n-title="profile.newAvatarTitle" data-i18n="profile.newAvatar" title="অন্য অবতার বেছে নিন">নতুন অবতার</button>
         </div>
 
         <div class="nickname-wrap">
-          <label for="nickname-input" class="input-label">আপনার নাম বা নিকনেম</label>
-          <input type="text" id="nickname-input" class="text-input" maxlength="18" placeholder="আপনার নাম লিখুন..." autocomplete="off">
+          <label for="nickname-input" class="input-label" data-i18n="profile.nickLabel">আপনার নাম বা নিকনেম</label>
+          <input type="text" id="nickname-input" class="text-input" maxlength="18" placeholder="আপনার নাম লিখুন..." data-i18n-placeholder="profile.nickPlaceholder" autocomplete="off">
         </div>
       </section>
 
       <!-- Main Action Buttons -->
       <section class="actions-section">
         <button id="btn-play-public" class="btn btn-primary btn-lg">
-          <span>পাবলিক ম্যাচ খেলুন</span>
+          <span data-i18n="play.public">পাবলিক ম্যাচ খেলুন</span>
         </button>
 
         <div class="actions-divider">
-          <span>অথবা বন্ধুদের সাথে</span>
+          <span data-i18n="play.orFriends">অথবা বন্ধুদের সাথে</span>
         </div>
 
         <div class="private-actions-grid">
           <button id="btn-create-private" class="btn btn-secondary">
-            <span>প্রাইভেট রুম খুলুন</span>
+            <span data-i18n="play.createPrivate">প্রাইভেট রুম খুলুন</span>
           </button>
 
           <div class="join-code-group">
-            <input type="text" id="join-code-input" class="text-input text-code" placeholder="রুম কোড লিখুন" maxlength="10">
+            <input type="text" id="join-code-input" class="text-input text-code" placeholder="রুম কোড লিখুন" data-i18n-placeholder="play.codePlaceholder" maxlength="10">
             <button id="btn-join-code" class="btn btn-accent">
-              <span>যোগ দিন</span>
+              <span data-i18n="play.join">যোগ দিন</span>
             </button>
           </div>
         </div>
       </section>
 
+      <button id="btn-feedback" class="btn-feedback" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span data-i18n="feedback.btn">মতামত ও পরামর্শ</span>
+      </button>
+
       <!-- Instructions & Features -->
       <footer class="lobby-info">
-        <div class="info-pill">সম্পূর্ণ বাংলা শব্দভাণ্ডার (২০০০+ সহজ শব্দ)</div>
-        <div class="info-pill">কোনো রেজিস্ট্রেশন ছাড়া সরাসরি খেলা</div>
-        <div class="info-pill">মোবাইল ও কম্পিউটার উপযোগী</div>
-        <div class="info-pill">Developed by Joe</div>
+        <div class="info-pill" data-i18n="info.words">বাংলা ও ইংরেজি — দুই ভাষায় সহজ শব্দ</div>
+        <div class="info-pill" data-i18n="info.noReg">কোনো রেজিস্ট্রেশন ছাড়া সরাসরি খেলা</div>
+        <div class="info-pill" data-i18n="info.mobile">মোবাইল ও কম্পিউটার উপযোগী</div>
+        <div class="info-pill">Developed by <span id="joe-link" class="joe-link" role="link" tabindex="0">Joe</span></div>
       </footer>
     </div>
 
     <!-- How to Play Section -->
     <section class="how-to-play-card">
-      <h3 class="htp-title">খেলার সহজ নিয়ম</h3>
+      <h3 class="htp-title" data-i18n="htp.title">খেলার সহজ নিয়ম</h3>
       <div class="htp-steps">
         <div class="htp-step">
-          <div class="step-num">১</div>
-          <p>ড্রয়ার ৩টি বাংলা শব্দের মধ্য থেকে একটি বেছে নিয়ে ক্যানভাসে আঁকবেন।</p>
+          <div class="step-num" data-i18n="htp.n1">১</div>
+          <p data-i18n="htp.s1">ড্রয়ার ৩টি শব্দের মধ্য থেকে একটি বেছে নিয়ে ক্যানভাসে আঁকবেন।</p>
         </div>
         <div class="htp-step">
-          <div class="step-num">২</div>
-          <p>অন্য খেলোয়াড়রা চ্যাটে শব্দটি অনুমান করে লিখে পাঠাবেন।</p>
+          <div class="step-num" data-i18n="htp.n2">২</div>
+          <p data-i18n="htp.s2">অন্য খেলোয়াড়রা চ্যাটে শব্দটি অনুমান করে লিখে পাঠাবেন।</p>
         </div>
         <div class="htp-step">
-          <div class="step-num">৩</div>
-          <p>যত দ্রুত সঠিক উত্তর দেবেন, তত বেশি পয়েন্ট পাবেন!</p>
+          <div class="step-num" data-i18n="htp.n3">৩</div>
+          <p data-i18n="htp.s3">যত দ্রুত সঠিক উত্তর দেবেন, তত বেশি পয়েন্ট পাবেন!</p>
         </div>
       </div>
     </section>
@@ -122,7 +137,7 @@
         <div class="game-brand"><span class="brand-mark"></span><span class="brand-text">BanglaScribble</span></div>
         <div id="header-round" class="header-round">রাউন্ড ১ / ৩</div>
         <div id="header-timer" class="timer-badge">৮০s</div>
-        <button id="btn-header-menu" class="btn-util header-menu-btn" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="header-actions">
+        <button id="btn-header-menu" class="btn-util header-menu-btn" data-i18n-aria="game.menuAria" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="header-actions">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>
         </button>
       </div>
@@ -135,15 +150,15 @@
       <div id="header-actions" class="header-actions">
         <button id="btn-copy-link" class="menu-item" type="button">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-          <span>লিংক কপি করুন</span>
+          <span data-i18n="game.copyLink">লিংক কপি করুন</span>
         </button>
         <button id="btn-mute" class="menu-item" type="button">
           <span id="mute-icon" class="mute-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
-          <span id="mute-label">শব্দ বন্ধ করুন</span>
+          <span id="mute-label" data-i18n="game.soundOff">শব্দ বন্ধ করুন</span>
         </button>
         <button id="btn-leave" class="menu-item menu-item-danger" type="button">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-          <span>খেলা ছাড়ুন</span>
+          <span data-i18n="game.leave">খেলা ছাড়ুন</span>
         </button>
         <div class="menu-credit">Developed by Joe</div>
       </div>
@@ -153,13 +168,13 @@
     <div class="game-grid">
       <!-- Players -->
       <aside class="game-sidebar-left">
-        <div class="sidebar-header"><h3>খেলোয়াড়বৃন্দ</h3></div>
+        <div class="sidebar-header"><h3 data-i18n="game.players">খেলোয়াড়বৃন্দ</h3></div>
         <div id="player-list" class="player-list-scroll"></div>
 
         <!-- Host Controls (Visible only to Host in Lobby state) -->
         <div id="host-control-bar" class="host-control-bar hidden">
-          <button id="btn-start-game" class="btn btn-primary btn-block">খেলা শুরু করুন</button>
-          <button id="btn-open-settings" class="btn btn-secondary btn-sm btn-block hidden">রুম সেটিংস</button>
+          <button id="btn-start-game" class="btn btn-primary btn-block" data-i18n="game.start">খেলা শুরু করুন</button>
+          <button id="btn-open-settings" class="btn btn-secondary btn-sm btn-block hidden" data-i18n="game.settings">রুম সেটিংস</button>
         </div>
       </aside>
 
@@ -172,16 +187,16 @@
 
             <!-- Like / dislike (guessers only, see-through) -->
             <div id="react-bar" class="react-bar hidden">
-              <button id="btn-like" class="react-btn" type="button" aria-label="পছন্দ হয়েছে"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-8a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg></button>
-              <button id="btn-dislike" class="react-btn" type="button" aria-label="পছন্দ হয়নি"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 13V4h3v9z"/><path d="M17 13l-4 8a2 2 0 0 1-2-2v-4H5a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 6.2 4H17"/></svg></button>
+              <button id="btn-like" class="react-btn" type="button" data-i18n-aria="game.like" aria-label="পছন্দ হয়েছে"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-8a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg></button>
+              <button id="btn-dislike" class="react-btn" type="button" data-i18n-aria="game.dislike" aria-label="পছন্দ হয়নি"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 13V4h3v9z"/><path d="M17 13l-4 8a2 2 0 0 1-2-2v-4H5a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 6.2 4H17"/></svg></button>
             </div>
 
             <!-- Zoom button (phones): zoom in 2x, or reset when already zoomed -->
-            <button id="btn-zoom-reset" class="zoom-reset" type="button" aria-label="জুম">
+            <button id="btn-zoom-reset" class="zoom-reset" type="button" data-i18n-aria="game.zoom" aria-label="জুম">
               <span id="zoom-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6"/><path d="M11 8v6"/></svg></span>
-              <span id="zoom-label">জুম</span>
+              <span id="zoom-label" data-i18n="game.zoom">জুম</span>
             </button>
-            <div id="zoom-tip" class="zoom-tip" aria-live="polite">দুই আঙুল দিয়ে জুম করুন ও ছবি সরান</div>
+            <div id="zoom-tip" class="zoom-tip" aria-live="polite" data-i18n="game.zoomTip">দুই আঙুল দিয়ে জুম করুন ও ছবি সরান</div>
             </div>
           </div>
         </div>
@@ -189,10 +204,10 @@
         <!-- Drawer Toolbar (Only visible to current drawer) -->
         <div id="drawer-toolbar" class="drawer-toolbar hidden">
           <div class="tool-group">
-            <button class="tool-btn active" data-tool="brush" title="তুলি" aria-label="তুলি">
+            <button class="tool-btn active" data-tool="brush" title="তুলি" aria-label="তুলি" data-i18n-title="tool.brush" data-i18n-aria="tool.brush">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/></svg>
             </button>
-            <button class="tool-btn" data-tool="eraser" title="ইরেজার" aria-label="ইরেজার">
+            <button class="tool-btn" data-tool="eraser" title="ইরেজার" aria-label="ইরেজার" data-i18n-title="tool.eraser" data-i18n-aria="tool.eraser">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <g transform="rotate(-45 12 12)">
                   <rect x="2.5" y="7.5" width="19" height="9" rx="2.2" fill="#ffffff" stroke="currentColor" stroke-width="1.6"/>
@@ -200,29 +215,29 @@
                 </g>
               </svg>
             </button>
-            <button class="tool-btn" data-tool="fill" title="রং ভরাট" aria-label="রং ভরাট">
+            <button class="tool-btn" data-tool="fill" title="রং ভরাট" aria-label="রং ভরাট" data-i18n-title="tool.fill" data-i18n-aria="tool.fill">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2a2 2 0 0 0 2.8 0L19 11z"/><path d="M5 2l5 5"/><path d="M21 15s2 2.2 2 3.5a2 2 0 0 1-4 0C19 17.2 21 15 21 15z"/></svg>
             </button>
           </div>
 
           <div class="size-group">
-            <button class="brush-size-btn" data-size="2" aria-label="খুব সরু"><span class="dot dot-xs"></span></button>
-            <button class="brush-size-btn active" data-size="6" aria-label="সরু"><span class="dot dot-sm"></span></button>
-            <button class="brush-size-btn" data-size="12" aria-label="মাঝারি"><span class="dot dot-md"></span></button>
-            <button class="brush-size-btn" data-size="22" aria-label="মোটা"><span class="dot dot-lg"></span></button>
-            <button class="brush-size-btn" data-size="36" aria-label="খুব মোটা"><span class="dot dot-xl"></span></button>
+            <button class="brush-size-btn" data-size="2" aria-label="খুব সরু" data-i18n-aria="tool.size1"><span class="dot dot-xs"></span></button>
+            <button class="brush-size-btn active" data-size="6" aria-label="সরু" data-i18n-aria="tool.size2"><span class="dot dot-sm"></span></button>
+            <button class="brush-size-btn" data-size="12" aria-label="মাঝারি" data-i18n-aria="tool.size3"><span class="dot dot-md"></span></button>
+            <button class="brush-size-btn" data-size="22" aria-label="মোটা" data-i18n-aria="tool.size4"><span class="dot dot-lg"></span></button>
+            <button class="brush-size-btn" data-size="36" aria-label="খুব মোটা" data-i18n-aria="tool.size5"><span class="dot dot-xl"></span></button>
           </div>
 
           <div id="color-palette" class="palette-group"></div>
 
           <div class="action-group">
-            <button id="btn-undo" class="tool-btn" title="আগের অবস্থা (Undo)" aria-label="আগের অবস্থা">
+            <button id="btn-undo" class="tool-btn" title="আগের অবস্থা (Undo)" aria-label="আগের অবস্থা" data-i18n-title="tool.undoTitle" data-i18n-aria="tool.undo">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
             </button>
-            <button id="btn-redo" class="tool-btn" title="আবার করুন (Redo)" aria-label="আবার করুন">
+            <button id="btn-redo" class="tool-btn" title="আবার করুন (Redo)" aria-label="আবার করুন" data-i18n-title="tool.redoTitle" data-i18n-aria="tool.redo">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
             </button>
-            <button id="btn-clear" class="tool-btn btn-danger-action" title="পুরো ছবি মুছে ফেলুন" aria-label="পুরো ছবি মুছুন">
+            <button id="btn-clear" class="tool-btn btn-danger-action" title="পুরো ছবি মুছে ফেলুন" aria-label="পুরো ছবি মুছুন" data-i18n-title="tool.clearTitle" data-i18n-aria="tool.clear">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>
             </button>
           </div>
@@ -232,8 +247,8 @@
         <div id="overlay-waiting" class="canvas-overlay hidden">
           <div class="overlay-card waiting-card">
             <div id="waiting-avatar" class="waiting-avatar"></div>
-            <h2 id="waiting-title" class="oc-title">শব্দ বাছাই চলছে…</h2>
-            <p class="waiting-sub">একটু অপেক্ষা করুন, এখনই আঁকা শুরু হবে!</p>
+            <h2 id="waiting-title" class="oc-title" data-i18n="overlay.waitingTitle">শব্দ বাছাই চলছে…</h2>
+            <p class="waiting-sub" data-i18n="overlay.waitingSub">একটু অপেক্ষা করুন, এখনই আঁকা শুরু হবে!</p>
             <div id="waiting-timer" class="oc-timer">১৫ সে.</div>
           </div>
         </div>
@@ -241,18 +256,20 @@
         <!-- Overlay 1: Word Choice (Drawer only) -->
         <div id="overlay-word-choice" class="canvas-overlay hidden">
           <div class="overlay-card">
-            <h2 class="oc-title">আপনার শব্দ বেছে নিন!</h2>
+            <h2 class="oc-title" data-i18n="overlay.chooseTitle">আপনার শব্দ বেছে নিন!</h2>
             <div id="word-choice-timer" class="oc-timer">১৫ সে.</div>
             <div id="word-choices-list" class="word-choices-grid"></div>
+            <button id="btn-new-words" class="btn btn-secondary btn-new-words" type="button" data-i18n="overlay.newWords">নতুন শব্দ দিন</button>
+            <p id="vote-help" class="vote-help" data-i18n="overlay.voteHelp">কঠিন মনে হলে ভোট দিন। ৩ জন ভোট দিলে শব্দটি আর আসবে না।</p>
           </div>
         </div>
 
         <!-- Overlay 2: Turn Result -->
         <div id="overlay-turn-result" class="canvas-overlay hidden">
           <div class="overlay-card">
-            <h3 class="oc-subtitle">রাউন্ড সমাপ্ত!</h3>
+            <h3 class="oc-subtitle" data-i18n="overlay.turnEnd">রাউন্ড সমাপ্ত!</h3>
             <div class="oc-answer-reveal">
-              <span>সঠিক শব্দ ছিল:</span>
+              <span data-i18n="overlay.answerWas">সঠিক শব্দ ছিল:</span>
               <h1 id="turn-result-word" class="revealed-word">রংধনু</h1>
               <p id="turn-result-category" class="revealed-cat">ক্যাটাগরি: প্রকৃতি</p>
               <p id="turn-result-likes" class="revealed-likes hidden"></p>
@@ -264,7 +281,7 @@
         <!-- Overlay 3: Game Over Podium -->
         <div id="overlay-game-over" class="canvas-overlay hidden">
           <div class="overlay-card game-over-card">
-            <h2 class="oc-title">খেলা সমাপ্ত! চূড়ান্ত ফলাফল</h2>
+            <h2 class="oc-title" data-i18n="overlay.gameOver">খেলা সমাপ্ত! চূড়ান্ত ফলাফল</h2>
             <div id="podium-container" class="podium-wrap"></div>
           </div>
         </div>
@@ -273,7 +290,7 @@
       <!-- Chat & Guessing -->
       <aside class="game-sidebar-right">
         <div class="chat-header">
-          <h3>চ্যাট ও অনুমান</h3>
+          <h3 data-i18n="game.chat">চ্যাট ও অনুমান</h3>
           <div class="chat-credit">Developed by Joe</div>
         </div>
 
@@ -283,11 +300,11 @@
           <!-- Quick chat list (opens above the input) -->
           <div id="quick-chat-panel" class="quick-chat-panel hidden" role="menu"></div>
 
-          <button id="btn-quick-chat" class="btn-quick-chat" type="button" title="কুইক চ্যাট" aria-label="কুইক চ্যাট" aria-expanded="false">
+          <button id="btn-quick-chat" class="btn-quick-chat" type="button" title="কুইক চ্যাট" aria-label="কুইক চ্যাট" data-i18n-title="game.quickChat" data-i18n-aria="game.quickChat" aria-expanded="false">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 7l-3 4h4l-3 4"/></svg>
           </button>
-          <input type="text" id="chat-input" class="chat-text-input" placeholder="আপনার অনুমান এখানে লিখুন..." autocomplete="off" enterkeyhint="send">
-          <button id="btn-send-chat" class="btn-send-chat">পাঠান</button>
+          <input type="text" id="chat-input" class="chat-text-input" placeholder="আপনার অনুমান এখানে লিখুন..." data-i18n-placeholder="game.chatPlaceholder" autocomplete="off" enterkeyhint="send">
+          <button id="btn-send-chat" class="btn-send-chat" data-i18n="game.send">পাঠান</button>
         </div>
       </aside>
     </div>
@@ -297,51 +314,124 @@
   <div id="settings-modal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>রুম সেটিংস</h3>
+        <h3 data-i18n="settings.title">রুম সেটিংস</h3>
         <button id="btn-close-settings" class="btn-close-modal">&times;</button>
       </div>
 
       <div class="modal-body">
         <div class="form-group">
-          <label for="setting-rounds">মোট রাউন্ড সংখ্যা:</label>
+          <label for="setting-rounds" data-i18n="settings.rounds">মোট রাউন্ড সংখ্যা:</label>
           <select id="setting-rounds" class="select-input">
-            <option value="2">২ রাউন্ড</option>
-            <option value="3" selected>৩ রাউন্ড (স্ট্যান্ডার্ড)</option>
-            <option value="4">৪ রাউন্ড</option>
-            <option value="5">৫ রাউন্ড</option>
-            <option value="8">৮ রাউন্ড</option>
+            <option value="2" data-i18n="settings.r2">২ রাউন্ড</option>
+            <option value="3" selected data-i18n="settings.r3">৩ রাউন্ড (স্ট্যান্ডার্ড)</option>
+            <option value="4" data-i18n="settings.r4">৪ রাউন্ড</option>
+            <option value="5" data-i18n="settings.r5">৫ রাউন্ড</option>
+            <option value="8" data-i18n="settings.r8">৮ রাউন্ড</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="setting-draw-time">অঙ্কনের সময়সীমা (সেকেন্ড):</label>
+          <label for="setting-draw-time" data-i18n="settings.drawTime">অঙ্কনের সময়সীমা (সেকেন্ড):</label>
           <select id="setting-draw-time" class="select-input">
-            <option value="50">৫০ সেকেন্ড (দ্রুত)</option>
-            <option value="80" selected>৮০ সেকেন্ড (স্ট্যান্ডার্ড)</option>
-            <option value="100">১০০ সেকেন্ড (বেশি সময়)</option>
-            <option value="120">১২০ সেকেন্ড</option>
+            <option value="50" data-i18n="settings.t50">৫০ সেকেন্ড (দ্রুত)</option>
+            <option value="80" selected data-i18n="settings.t80">৮০ সেকেন্ড (স্ট্যান্ডার্ড)</option>
+            <option value="100" data-i18n="settings.t100">১০০ সেকেন্ড (বেশি সময়)</option>
+            <option value="120" data-i18n="settings.t120">১২০ সেকেন্ড</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="setting-custom-words">কাস্টম বাংলা শব্দ (কমা দিয়ে লিখুন):</label>
-          <textarea id="setting-custom-words" class="textarea-input" rows="3" placeholder="যেমন: বিরিয়ানি, সুন্দরবন, পদ্মা সেতু..."></textarea>
-          <small class="form-help">এই শব্দগুলো খেলার স্বাভাবিক শব্দের সাথে যুক্ত হবে।</small>
+          <label for="setting-custom-words" data-i18n="settings.customWords">কাস্টম শব্দ (কমা দিয়ে লিখুন):</label>
+          <textarea id="setting-custom-words" class="textarea-input" rows="3" placeholder="যেমন: বিরিয়ানি, সুন্দরবন, পদ্মা সেতু..." data-i18n-placeholder="settings.customPh"></textarea>
+          <small class="form-help" data-i18n="settings.customHelp">এই শব্দগুলো খেলার স্বাভাবিক শব্দের সাথে যুক্ত হবে।</small>
         </div>
       </div>
 
       <div class="modal-footer">
-        <button id="btn-save-settings" class="btn btn-primary">সংরক্ষণ করুন</button>
+        <button id="btn-save-settings" class="btn btn-primary" data-i18n="settings.save">সংরক্ষণ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PRIVATE ROOM LANGUAGE ================= -->
+  <div id="room-lang-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 data-i18n="roomLang.title">রুমের ভাষা বেছে নিন</h3>
+        <button id="btn-close-room-lang" class="btn-close-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="room-lang-choices">
+          <button type="button" class="btn btn-secondary room-lang-btn" data-room-lang="bn" lang="bn">বাংলা</button>
+          <button type="button" class="btn btn-secondary room-lang-btn" data-room-lang="en" lang="en">English</button>
+        </div>
+        <small class="form-help" data-i18n="roomLang.hint">রুমের সব শব্দ এই ভাষায় হবে। পরে বদলানো যাবে না।</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FEEDBACK ================= -->
+  <div id="feedback-modal" class="modal-backdrop hidden">
+    <div class="modal-card feedback-card" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+      <div class="modal-header">
+        <h3 id="feedback-title" data-i18n="feedback.title">মতামত ও পরামর্শ</h3>
+        <button id="btn-close-feedback" class="btn-close-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="feedback-form" class="modal-body feedback-body">
+        <p class="form-help" data-i18n="feedback.intro">কোনো সমস্যা পেয়েছেন বা কোনো পরামর্শ আছে? আমাদের জানান।</p>
+        <div class="form-group">
+          <label for="fb-name" data-i18n="feedback.name">আপনার নাম</label>
+          <input id="fb-name" class="text-input" type="text" maxlength="60" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="fb-email" data-i18n="feedback.email">ইমেইল (ঐচ্ছিক)</label>
+          <input id="fb-email" class="text-input" type="email" maxlength="120" autocomplete="email" inputmode="email">
+        </div>
+        <div class="form-group">
+          <label for="fb-phone" data-i18n="feedback.phone">ফোন নম্বর (ঐচ্ছিক)</label>
+          <input id="fb-phone" class="text-input" type="tel" maxlength="25" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="form-group">
+          <label for="fb-message" data-i18n="feedback.message">আপনার বার্তা</label>
+          <textarea id="fb-message" class="textarea-input" rows="4" maxlength="2000" data-i18n-placeholder="feedback.messagePh"></textarea>
+        </div>
+        <div class="form-group">
+          <label data-i18n="feedback.screenshot">স্ক্রিনশট (ঐচ্ছিক)</label>
+          <div class="fb-file-row">
+            <button id="fb-choose" class="btn btn-secondary btn-sm" type="button" data-i18n="feedback.choose">ছবি বেছে নিন</button>
+            <button id="fb-remove" class="btn btn-secondary btn-sm hidden" type="button" data-i18n="feedback.remove">ছবি সরান</button>
+          </div>
+          <input id="fb-file" type="file" accept="image/jpeg,image/png,image/webp" class="hidden">
+          <img id="fb-preview" class="fb-preview hidden" alt="">
+          <small class="form-help" data-i18n="feedback.screenshotHelp">JPG, PNG বা WebP, সর্বোচ্চ ২ MB</small>
+        </div>
+        <!-- honeypot: real people never see or fill this -->
+        <input id="fb-website" class="fb-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="fb-privacy" data-i18n="feedback.privacy">আপনার যোগাযোগের তথ্য শুধু আপনার মতামতের উত্তর দিতে ব্যবহার করা হবে।</p>
+        <p id="fb-error" class="fb-error hidden" role="alert"></p>
+      </div>
+      <div id="fb-done" class="modal-body hidden">
+        <p id="fb-done-text" class="fb-done-text" data-i18n="feedback.thanks">ধন্যবাদ! আপনার মতামত পাঠানো হয়েছে।</p>
+      </div>
+      <div class="modal-footer">
+        <button id="fb-send" class="btn btn-primary" type="button" data-i18n="feedback.send">পাঠান</button>
+        <button id="fb-close2" class="btn btn-secondary hidden" type="button" data-i18n="feedback.close">বন্ধ করুন</button>
       </div>
     </div>
   </div>
 
   <!-- Scripts -->
   <script src="/socket.io/socket.io.js"></script>
+  <script src="js/locales/bn.js?v=1"></script>
+  <script src="js/locales/en.js?v=1"></script>
+  <script src="js/i18n.js?v=1"></script>
+  <script>I18N.apply(document);</script>
   <script src="js/avatars.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/canvas.js"></script>
   <script src="js/chat.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/announcement.js?v=1"></script>
+  <script src="js/feedback.js?v=1"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>

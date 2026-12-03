@@ -1,0 +1,595 @@
+﻿seed_id,word,category,level,flags,suggested_action,note
+4,চশমা,দৈনন্দিন জীবন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""চোখের চশমা"" (#1558)"
+10,টুথব্রাশ,দৈনন্দিন জীবন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""দাঁতের ব্রাশ"" (#1560)"
+63,সমুচা,খাবার ও পানীয়,easy,DUPLICATE,Delete or hide the duplicate,"same as ""সিঙ্গারা"" (#62)"
+68,বিস্কুট,খাবার ও পানীয়,easy,DUPLICATE,Delete or hide the duplicate,"same as ""কুকি"" (#1661)"
+81,হালিম,খাবার ও পানীয়,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+82,বোরহানি,খাবার ও পানীয়,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+92,পাপড়,খাবার ও পানীয়,medium,DUPLICATE,Delete or hide the duplicate,"same as ""পাঁপড়"" (#1631)"
+110,কুলা,বাংলাদেশ ও সংস্কৃতি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+122,ডুগডুগি,বাংলাদেশ ও সংস্কৃতি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+123,বাউল গান,বাংলাদেশ ও সংস্কৃতি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+124,পালাগান,বাংলাদেশ ও সংস্কৃতি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+125,যাত্রাপালা,বাংলাদেশ ও সংস্কৃতি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+126,কবিগান,বাংলাদেশ ও সংস্কৃতি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+128,পালকি,বাংলাদেশ ও সংস্কৃতি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+131,কুটির শিল্প,বাংলাদেশ ও সংস্কৃতি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+133,খড়ম,বাংলাদেশ ও সংস্কৃতি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+134,হুক্কা,বাংলাদেশ ও সংস্কৃতি,medium,SENSITIVE + OBSCURE,Your decision: sensitive or could mock players; Review: unfamiliar or looks the same as similar words,
+135,পিঠা উৎসব,বাংলাদেশ ও সংস্কৃতি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+136,নবান্ন উৎসব,বাংলাদেশ ও সংস্কৃতি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+155,লাঙল,গ্রামবাংলা,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+158,ঢেঁকি,গ্রামবাংলা,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+159,মই,গ্রামবাংলা,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+162,মাচা,গ্রামবাংলা,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+166,বর্শা,গ্রামবাংলা,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+167,জালিবোট,গ্রামবাংলা,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+168,পলো,গ্রামবাংলা,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+170,ঘুঘু ডাকা দুপুর,গ্রামবাংলা,medium,ABSTRACT,Hide: too abstract / hard to draw,
+171,কচুঘেঁষা পুকুর,গ্রামবাংলা,medium,ABSTRACT,Hide: too abstract / hard to draw,
+216,গুইসাপ,প্রাণী ও পাখি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+219,বেজি,প্রাণী ও পাখি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+257,আমলকী,ফলমূল ও শাকসবজি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+258,আমড়া,ফলমূল ও শাকসবজি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+259,করমচা,ফলমূল ও শাকসবজি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+261,কদবেল,ফলমূল ও শাকসবজি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+263,আতাফল,ফলমূল ও শাকসবজি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+264,শরিফা,ফলমূল ও শাকসবজি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+265,চালতা,ফলমূল ও শাকসবজি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+275,কচুশাক,ফলমূল ও শাকসবজি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+286,ধোপা,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+287,কৃষক,পেশা ও মানুষ,easy,DUPLICATE,Delete or hide the duplicate,"same as ""চাষী"" (#154)"
+289,কামার,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+290,কুমার,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+291,মুচি,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+317,ফুটবল,খেলাধুলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ফুটবল বল"" (#334)"
+358,গান,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+360,নাটক,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+379,অ্যাকশন,সিনেমা ও বিনোদন,medium,ABSTRACT,Hide: too abstract / hard to draw,
+380,কমেডি,সিনেমা ও বিনোদন,medium,ABSTRACT,Hide: too abstract / hard to draw,
+381,হরর ছবি,সিনেমা ও বিনোদন,medium,ABSTRACT,Hide: too abstract / hard to draw,
+382,অ্যানিমেশন,সিনেমা ও বিনোদন,medium,ABSTRACT,Hide: too abstract / hard to draw,
+403,ইন্টারনেট,প্রযুক্তি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+413,ওয়াইফাই,প্রযুক্তি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+419,রাউটার,প্রযুক্তি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+420,মডেম,প্রযুক্তি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+421,ব্লুটুথ,প্রযুক্তি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+422,ভিআর বক্স,প্রযুক্তি,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+425,চিপ,প্রযুক্তি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+426,সার্ভার,প্রযুক্তি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+427,ইমেইল,প্রযুক্তি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+428,পাসওয়ার্ড,প্রযুক্তি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+429,ওয়েবসাইট,প্রযুক্তি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+430,অ্যাপস,প্রযুক্তি,medium,ABSTRACT,Hide: too abstract / hard to draw,
+444,পর্বত,প্রকৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""পাহাড়"" (#443)"
+450,জঙ্গল,প্রকৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""বন"" (#449)"
+487,ডাইনি,মজার শব্দ,easy,SENSITIVE,Your decision: sensitive or could mock players,
+495,ঘুমকাতুরে,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+496,পেটুক,মজার শব্দ,easy,ABSTRACT + SENSITIVE,Hide: too abstract / hard to draw; Your decision: sensitive or could mock players,
+497,হাবাগোবা,মজার শব্দ,easy,ABSTRACT + SENSITIVE,Hide: too abstract / hard to draw; Your decision: sensitive or could mock players,
+500,ভ্যাঁপু,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+501,ভুভুজেলা,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+507,হিজিবিজি,মজার শব্দ,medium,ABSTRACT,Hide: too abstract / hard to draw,
+508,ঘোড়ার ডিম,মজার শব্দ,medium,ABSTRACT,Hide: too abstract / hard to draw,
+509,সোনার পাথরবাটি,মজার শব্দ,medium,ABSTRACT,Hide: too abstract / hard to draw,
+510,আকাশকুসুম,মজার শব্দ,medium,ABSTRACT,Hide: too abstract / hard to draw,
+511,আষাঢ়ে গল্প,মজার শব্দ,medium,ABSTRACT,Hide: too abstract / hard to draw,
+512,ব্যাঙের সর্দি,মজার শব্দ,medium,ABSTRACT,Hide: too abstract / hard to draw,
+513,গাছে কাঁঠাল গোঁফে তেল,মজার শব্দ,medium,ABSTRACT,Hide: too abstract / hard to draw,
+514,তালকানা,মজার শব্দ,medium,ABSTRACT + SENSITIVE,Hide: too abstract / hard to draw; Your decision: sensitive or could mock players,
+515,বকের চোখ,মজার শব্দ,medium,ABSTRACT,Hide: too abstract / hard to draw,
+516,চোখ কপালে,মজার শব্দ,medium,ABSTRACT,Hide: too abstract / hard to draw,
+517,হাঁটুজল,মজার শব্দ,medium,ABSTRACT,Hide: too abstract / hard to draw,
+518,মাথায় হাত,মজার শব্দ,medium,ABSTRACT,Hide: too abstract / hard to draw,
+519,গায়ে হলুদ,মজার শব্দ,medium,ABSTRACT,Hide: too abstract / hard to draw,
+527,সেতু,যানবাহন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""পুল"" (#1716)"
+531,রেলগাড়ি,যানবাহন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ট্রেন"" (#1990)"
+535,বঙ্গবন্ধু,বিখ্যাত ব্যক্তি ও স্থান,easy,SENSITIVE,Your decision: sensitive or could mock players,
+536,রবীন্দ্রনাথ ঠাকুর,বিখ্যাত ব্যক্তি ও স্থান,easy,SENSITIVE,Your decision: sensitive or could mock players,
+537,কাজী নজরুল ইসলাম,বিখ্যাত ব্যক্তি ও স্থান,easy,SENSITIVE,Your decision: sensitive or could mock players,
+538,বেগম রোকেয়া,বিখ্যাত ব্যক্তি ও স্থান,easy,SENSITIVE,Your decision: sensitive or could mock players,
+539,জয়নুল আবেদিন,বিখ্যাত ব্যক্তি ও স্থান,easy,SENSITIVE,Your decision: sensitive or could mock players,
+540,লালন শাহ,বিখ্যাত ব্যক্তি ও স্থান,easy,SENSITIVE,Your decision: sensitive or could mock players,
+541,জগদীশ চন্দ্র বসু,বিখ্যাত ব্যক্তি ও স্থান,easy,SENSITIVE,Your decision: sensitive or could mock players,
+542,মাশরাফি,বিখ্যাত ব্যক্তি ও স্থান,easy,SENSITIVE,Your decision: sensitive or could mock players,
+543,সাকিব আল হাসান,বিখ্যাত ব্যক্তি ও স্থান,easy,SENSITIVE,Your decision: sensitive or could mock players,
+544,মুস্তাফিজ,বিখ্যাত ব্যক্তি ও স্থান,easy,SENSITIVE,Your decision: sensitive or could mock players,
+546,জাফলং,বিখ্যাত ব্যক্তি ও স্থান,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+549,রাঙামাটি,বিখ্যাত ব্যক্তি ও স্থান,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+550,বান্দরবান,বিখ্যাত ব্যক্তি ও স্থান,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+551,সিলেট চা বাগান,বিখ্যাত ব্যক্তি ও স্থান,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+552,আহসান মঞ্জিল,বিখ্যাত ব্যক্তি ও স্থান,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+553,জাতীয় জাদুঘর,বিখ্যাত ব্যক্তি ও স্থান,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+554,স্মৃতিসৌধ,বিখ্যাত ব্যক্তি ও স্থান,medium,DUPLICATE,Delete or hide the duplicate,"same as ""জাতীয় স্মৃতিসৌধ"" (#102)"
+555,পানাম নগর,বিখ্যাত ব্যক্তি ও স্থান,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+556,সোমপুর মহাবিহার,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE + OBSCURE,Your decision: sensitive or could mock players; Review: unfamiliar or looks the same as similar words,
+557,শালবন বৌদ্ধ বিহার,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE + OBSCURE,Your decision: sensitive or could mock players; Review: unfamiliar or looks the same as similar words,
+558,কান্তজীর মন্দির,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE + OBSCURE,Your decision: sensitive or could mock players; Review: unfamiliar or looks the same as similar words,
+559,তারা মসজিদ,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE + OBSCURE,Your decision: sensitive or could mock players; Review: unfamiliar or looks the same as similar words,
+560,ষাট গম্বুজ মসজিদ,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE + OBSCURE,Your decision: sensitive or could mock players; Review: unfamiliar or looks the same as similar words,
+561,উত্তরা গণভবন,বিখ্যাত ব্যক্তি ও স্থান,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+562,মহাস্থানগড়,বিখ্যাত ব্যক্তি ও স্থান,medium,OBSCURE,Review: unfamiliar or looks the same as similar words,
+563,সুফিয়া কামাল,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE,Your decision: sensitive or could mock players,
+564,মাইকেল মধুসূদন দত্ত,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE,Your decision: sensitive or could mock players,
+565,জসীম উদ্দীন,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE,Your decision: sensitive or could mock players,
+566,জীবনানন্দ দাশ,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE,Your decision: sensitive or could mock players,
+567,হুমায়ূন আহমেদ,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE,Your decision: sensitive or could mock players,
+568,এস এম সুলতান,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE,Your decision: sensitive or could mock players,
+569,আব্দুল হামিদ খান ভাসানী,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE,Your decision: sensitive or could mock players,
+570,শেরে বাংলা এ কে ফজলুল হক,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE,Your decision: sensitive or could mock players,
+571,হোসেন শহীদ সোহরাওয়ার্দী,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE,Your decision: sensitive or could mock players,
+572,তাজউদ্দীন আহমদ,বিখ্যাত ব্যক্তি ও স্থান,medium,SENSITIVE,Your decision: sensitive or could mock players,
+595,হাতা,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+596,খুন্তি,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+597,বেলনা,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+598,ছাঁকনি,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+609,ঢাকনা,দৈনন্দিন জীবন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ঢাকনি"" (#1608)"
+613,বদনা,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+614,গামলা,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+654,কাপড়ের আলনা,দৈনন্দিন জীবন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""আলনা"" (#1578)"
+655,পাউরুটি,খাবার ও পানীয়,easy,DUPLICATE,Delete or hide the duplicate,"same as ""টোস্ট"" (#1633)"
+658,পনির,খাবার ও পানীয়,easy,DUPLICATE,Delete or hide the duplicate,"same as ""চিজ"" (#1662)"
+676,নারকেলের নাড়ু,খাবার ও পানীয়,easy,DUPLICATE,Delete or hide the duplicate,"same as ""নাড়ু"" (#1648)"
+681,চানাচুর,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+682,বুট ভাজা,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+683,ঝুরিভাজা,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+687,ডালপুরি,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+688,হালুয়া,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+689,লাচ্ছি,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+690,ঘোল,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+695,ফলের জুস,খাবার ও পানীয়,easy,DUPLICATE,Delete or hide the duplicate,"same as ""জুস"" (#1641)"
+714,আচার,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+715,চাটনি,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+718,মোরব্বা,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+721,কোরমা,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+722,রেজালা,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+731,ঈদের চাঁদ,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+732,ঈদগাহ,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+733,মসজিদ,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+734,মন্দির,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+735,গির্জা,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+736,প্যাগোডা,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+745,কুরবানির গরু,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+750,রথযাত্রা,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+751,দুর্গাপূজা,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+753,শঙ্খ,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+754,ধূপ,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+755,তসবিহ,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+756,জায়নামাজ,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+768,পাগড়ি,বাংলাদেশ ও সংস্কৃতি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+769,চরকা,বাংলাদেশ ও সংস্কৃতি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+770,তাঁত,বাংলাদেশ ও সংস্কৃতি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+787,চাঁদ-তারা,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+792,বায়তুল মোকাররম,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+793,ঢাকেশ্বরী মন্দির,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+794,পুরোনো মসজিদ,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+804,ঘড়া,গ্রামবাংলা,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+805,ঘটি,গ্রামবাংলা,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+808,ধান মাড়াই,গ্রামবাংলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+815,গোয়াল,গ্রামবাংলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""গোয়ালঘর"" (#160)"
+816,হালচাষ,গ্রামবাংলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+824,ছনের ঘর,গ্রামবাংলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""খড়ের ঘর"" (#1714)"
+841,বউচি,গ্রামবাংলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+850,বৈঠা,গ্রামবাংলা,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+851,লগি,গ্রামবাংলা,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+854,পদ্মফুল,গ্রামবাংলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""পদ্ম"" (#1317)"
+884,বিছা,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+915,বাবুই পাখি,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+917,হুদহুদ,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+929,রেশম পোকা,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+932,তেলাপিয়া,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+936,উট পাখি,প্রাণী ও পাখি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""উটপাখি"" (#206)"
+967,এলাচ,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+968,দারুচিনি,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+969,লবঙ্গ,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+970,তেজপাতা,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+972,মেথি,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+975,লাউ শাক,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+976,ডাটা শাক,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+978,পাট শাক,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+980,কচুর লতি,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+981,ওল,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+994,আম গাছ,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""আমগাছ"" (#826)"
+1017,ডাকাত,পেশা ও মানুষ,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1018,চোর,পেশা ও মানুষ,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1022,জমিদার,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1023,ইমাম,পেশা ও মানুষ,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1024,পুরোহিত,পেশা ও মানুষ,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1025,কবিরাজ,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1041,ঢুলি,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1047,কাঠমিস্ত্রি,পেশা ও মানুষ,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ছুতোর"" (#311)"
+1057,ড্রাইভার,পেশা ও মানুষ,easy,DUPLICATE,Delete or hide the duplicate,"same as ""চালক"" (#282)"
+1060,ঘটক,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1061,পুতুলনাচিয়ে,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1062,বাউল,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1063,বর্ষাত্রী,পেশা ও মানুষ,easy,DUPLICATE,Delete or hide the duplicate,"same as ""বরযাত্রী"" (#520)"
+1064,পরিচ্ছন্নতাকর্মী,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1071,চা বাগানের শ্রমিক,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1072,ইট ভাঙা শ্রমিক,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1074,মোটরসাইকেল আরোহী,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1077,তাঁতি,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1083,ক্যারাম বোর্ড,খেলাধুলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ক্যারাম"" (#322)"
+1102,পেনাল্টি,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1103,ছক্কা,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1104,বোল্ড আউট,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1105,ক্যাচ,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1109,স্বর্ণপদক,খেলাধুলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""মেডেল"" (#1108)"
+1115,নৌকা বাইচ,খেলাধুলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""নৌকাবাইচ"" (#761)"
+1119,ব্যায়াম,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1138,ফুটবল জার্সি,খেলাধুলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""জার্সি"" (#355)"
+1140,ক্রিকেট হেলমেট,খেলাধুলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""হেলমেট"" (#353)"
+1149,মঞ্চ,সিনেমা ও বিনোদন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""স্টেজ"" (#1159)"
+1151,বিজ্ঞাপন,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1152,ধারাবাহিক নাটক,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1155,চ্যানেল,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1156,গানের আসর,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1160,মাইক,সিনেমা ও বিনোদন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""মাইক্রোফোন"" (#363)"
+1163,ধাঁধা,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1171,চরকি,সিনেমা ও বিনোদন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1182,কার্ড,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1183,লোকনৃত্য,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1185,ম্যাজিক শো,সিনেমা ও বিনোদন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""জাদু"" (#1164)"
+1186,ঢাকঢোল,সিনেমা ও বিনোদন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ঢোল"" (#111)"
+1187,সানাই,সিনেমা ও বিনোদন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1188,খঞ্জনি,সিনেমা ও বিনোদন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1189,করতাল,সিনেমা ও বিনোদন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1190,মন্দিরা,সিনেমা ও বিনোদন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1191,সারিন্দা,সিনেমা ও বিনোদন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1192,সেতার,সিনেমা ও বিনোদন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1193,এসরাজ,সিনেমা ও বিনোদন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1195,ড্রামস,সিনেমা ও বিনোদন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ড্রাম"" (#365)"
+1197,কবিতা আবৃত্তি,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1198,গল্প বলা,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1201,খেলনা বন্দুক,সিনেমা ও বিনোদন,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1216,স্মার্টফোন,প্রযুক্তি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""মোবাইল ফোন"" (#396)"
+1218,টেলিফোন,প্রযুক্তি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ফোন"" (#1217)"
+1221,সিসিটিভি,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1227,জেনারেটর,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1228,বায়ুকল,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1229,টাইপরাইটার,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1230,ক্যাসেট,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1238,টর্চ,প্রযুক্তি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""টর্চলাইট"" (#627)"
+1240,ইমোজি,প্রযুক্তি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1246,ভিডিও কল,প্রযুক্তি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1250,এয়ার কন্ডিশনার,প্রযুক্তি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""এসি"" (#587)"
+1254,টাচ স্ক্রিন,প্রযুক্তি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1255,স্ক্রিনশট,প্রযুক্তি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1261,বিমানের ককপিট,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1262,রোবট হাত,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1264,এক্সরে মেশিন,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1265,ব্লাড প্রেসার মেশিন,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1267,ডিজিটাল স্কেল,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1269,বিদ্যুৎ মিটার,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1271,ইলেকট্রিক ইস্ত্রি,প্রযুক্তি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ইস্ত্রি"" (#30)"
+1278,পানির পাম্প,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1280,ফিটনেস ব্যান্ড,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1282,চার্জিং স্টেশন,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1285,লাউডস্পিকার,প্রযুক্তি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""স্পিকার"" (#368)"
+1297,বজ্রপাত,প্রকৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""বজ্র"" (#1937)"
+1302,শীত,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1303,গ্রীষ্ম,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1304,বর্ষা,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1305,শরৎ,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1306,বসন্ত,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1329,ঝিল,প্রকৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""হ্রদ"" (#1328)"
+1335,মরীচিকা,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1336,দিগন্ত,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1337,সন্ধ্যা,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1338,ভোর,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1339,রাত,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1340,দুপুর,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1341,কালবৈশাখী,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1342,রোদ,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1343,ছায়া,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1354,সাগরের ঢেউ,প্রকৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ঢেউ"" (#1288)"
+1357,মেঘের গর্জন,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1359,হাসি,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1360,কান্না,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1361,ঘুম,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1365,টাক মাথা,মজার শব্দ,easy,DUPLICATE + SENSITIVE,Delete or hide the duplicate; Your decision: sensitive or could mock players,"same as ""টাক"" (#1567)"
+1368,ভুঁড়ি,মজার শব্দ,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1369,মোটা,মজার শব্দ,easy,ABSTRACT + SENSITIVE,Hide: too abstract / hard to draw; Your decision: sensitive or could mock players,
+1370,চিকন,মজার শব্দ,easy,ABSTRACT + SENSITIVE,Hide: too abstract / hard to draw; Your decision: sensitive or could mock players,
+1371,লম্বু,মজার শব্দ,easy,ABSTRACT + SENSITIVE,Hide: too abstract / hard to draw; Your decision: sensitive or could mock players,
+1372,বেঁটে,মজার শব্দ,easy,ABSTRACT + SENSITIVE,Hide: too abstract / hard to draw; Your decision: sensitive or could mock players,
+1373,ধাক্কা,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1376,খরগোশ ও কচ্ছপ,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1377,শেয়াল ও আঙুর,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1378,টুনটুনি ও বিড়াল,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1379,ঠাকুরমার ঝুলি,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1380,আলাদিনের চেরাগ,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1381,আলিবাবা,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1382,গোপাল ভাঁড়,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1383,জুতো চোর,মজার শব্দ,easy,ABSTRACT + SENSITIVE,Hide: too abstract / hard to draw; Your decision: sensitive or could mock players,
+1384,পাজি ছেলে,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1387,বিড়ালের গলায় ঘণ্টা,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1389,শেয়ালের বিয়ে,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1394,মারামারি,মজার শব্দ,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1402,ভূতের ভয়,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1403,অন্ধকার,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1437,টেম্পো,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1447,ট্রলার,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1448,সাম্পান,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1470,রেলস্টেশন,যানবাহন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""স্টেশন"" (#2017)"
+1475,স্পিডব্রেকার,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1492,রেলগেট,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1497,মাস্তুল,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1498,নোঙর,যানবাহন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""জাহাজের নোঙর"" (#1485)"
+1499,হাল,যানবাহন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""নৌকার হাল"" (#1484)"
+1567,টাক,পোশাক ও শরীর,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1575,উনুন,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1576,তাওয়া,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1577,ডেকচি,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1596,পিঁড়ি,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1597,মোড়া,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1602,চৌকি,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1604,ঝারি,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1605,ফোয়ারা,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1606,পিচকারি,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1611,টালি,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1613,ছিটকিনি,দৈনন্দিন জীবন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1614,স্ট্যাপলার,দৈনন্দিন জীবন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""স্টেপলার"" (#43)"
+1615,শার্পনার,দৈনন্দিন জীবন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""পেন্সিল কাটার"" (#644)"
+1621,লুচি,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1622,কচুরি,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1636,শর্মা,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1643,মিছরি,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1644,বাতাসা,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1645,খাজা,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1646,গজা,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1647,মোয়া,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1651,মালপুয়া,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1652,বরফি,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1653,পেঁড়া,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1654,কাস্টার্ড,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1659,আমলেট,খাবার ও পানীয়,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ওমলেট"" (#663)"
+1660,ঘুগনি,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1663,চিড়ে,খাবার ও পানীয়,easy,DUPLICATE,Delete or hide the duplicate,"same as ""চিড়া"" (#678)"
+1664,ছাতু,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1665,সিরাপ,খাবার ও পানীয়,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1666,ঘুঙুর,বাংলাদেশ ও সংস্কৃতি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1667,ঝুমকা,বাংলাদেশ ও সংস্কৃতি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1668,কাঁকন,বাংলাদেশ ও সংস্কৃতি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1669,বালা,বাংলাদেশ ও সংস্কৃতি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1670,নোলক,বাংলাদেশ ও সংস্কৃতি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1671,সিঁদুর,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1672,শাঁখা,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1674,কাবা,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1676,মাদ্রাসা,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1677,পতাকা,বাংলাদেশ ও সংস্কৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""লাল সবুজ পতাকা"" (#100)"
+1678,ঢাক,বাংলাদেশ ও সংস্কৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ঢোল"" (#111)"
+1680,হুঁকা,বাংলাদেশ ও সংস্কৃতি,easy,DUPLICATE + SENSITIVE + OBSCURE,Delete or hide the duplicate; Your decision: sensitive or could mock players; Review: unfamiliar or looks the same as similar words,"same as ""হুক্কা"" (#134)"
+1683,টোপর,বাংলাদেশ ও সংস্কৃতি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1685,নামাজ,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1686,কুরবানি,বাংলাদেশ ও সংস্কৃতি,easy,DUPLICATE + SENSITIVE,Delete or hide the duplicate; Your decision: sensitive or could mock players,"same as ""কুরবানির গরু"" (#745)"
+1687,সাধু,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1688,ফকির,বাংলাদেশ ও সংস্কৃতি,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1689,পান্তা,বাংলাদেশ ও সংস্কৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""পান্তা ভাত"" (#87)"
+1690,বইমেলা,বাংলাদেশ ও সংস্কৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""একুশে বইমেলা"" (#758)"
+1691,নববর্ষ,বাংলাদেশ ও সংস্কৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""পহেলা বৈশাখ"" (#113)"
+1697,কুয়া,গ্রামবাংলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""কুয়ো"" (#151)"
+1700,মাঠ,গ্রামবাংলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1701,ক্ষেত,গ্রামবাংলা,easy,DUPLICATE + ABSTRACT,Delete or hide the duplicate; Hide: too abstract / hard to draw,"same as ""মাঠ"" (#1700)"
+1702,শিলপাটা,গ্রামবাংলা,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1703,চালুনি,গ্রামবাংলা,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1704,বেত,গ্রামবাংলা,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1706,বট,গ্রামবাংলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""বটগাছ"" (#825)"
+1708,চাষি,গ্রামবাংলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""চাষী"" (#154)"
+1710,গ্রাম,গ্রামবাংলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1711,বাড়ি,গ্রামবাংলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1712,ঘর,গ্রামবাংলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1717,বাঁধ,গ্রামবাংলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1719,নালা,গ্রামবাংলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1720,পাট,গ্রামবাংলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1721,ধান,গ্রামবাংলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1722,গম,গ্রামবাংলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1723,ফসল,গ্রামবাংলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1724,ট্রাক্টর,গ্রামবাংলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ট্র্যাক্টর"" (#1458)"
+1725,জোয়াল,গ্রামবাংলা,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1726,গোবর,গ্রামবাংলা,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1727,ঘুঁটে,গ্রামবাংলা,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1731,জোনাকি,গ্রামবাংলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""জোনাকি পোকা"" (#835)"
+1732,ছুঁচো,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1735,শিয়াল,প্রাণী ও পাখি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""শেয়াল"" (#218)"
+1736,বনরুই,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1738,খচ্চর,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1739,দুম্বা,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1741,বক,প্রাণী ও পাখি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""বগ"" (#199)"
+1742,তিতির,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1743,ফিঙে,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1744,নেউল,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1745,ভোঁদড়,প্রাণী ও পাখি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ভোদড়"" (#217)"
+1746,খাটাশ,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1747,কেন্নো,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1749,উইপোকা,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1750,বোলতা,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1751,ভিমরুল,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1752,গোবরে পোকা,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1753,রুই,প্রাণী ও পাখি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""রুই মাছ"" (#891)"
+1754,কাতলা,প্রাণী ও পাখি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""কাতলা মাছ"" (#933)"
+1755,পাঙাশ,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1756,টাকি,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1757,শোল,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1758,বোয়াল,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1759,চিতল,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1760,পুঁটি,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1761,কৈ,প্রাণী ও পাখি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""কই মাছ"" (#890)"
+1762,শিং,প্রাণী ও পাখি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""শিং মাছ"" (#892)"
+1763,মাগুর,প্রাণী ও পাখি,easy,DUPLICATE + OBSCURE,Delete or hide the duplicate; Review: unfamiliar or looks the same as similar words,"same as ""মাগুর মাছ"" (#893)"
+1764,ট্যাংরা,প্রাণী ও পাখি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1767,চিতা,প্রাণী ও পাখি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""চিতাবাঘ"" (#903)"
+1768,পায়রা,প্রাণী ও পাখি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""কবুতর"" (#195)"
+1769,তোতা,প্রাণী ও পাখি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""টিয়া"" (#193)"
+1770,বেদানা,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ডালিম"" (#237)"
+1772,আলুবোখারা,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1773,কুল,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1774,গাব,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1777,ঢেঁড়স,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ঢ্যাঁড়শ"" (#255)"
+1778,সজনে,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1780,ওলকপি,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1782,ধনে,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ধনেপাতা"" (#961)"
+1783,খরমুজ,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1784,বাঙ্গি,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1785,কিসমিস,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""কিশমিশ"" (#949)"
+1786,কাজু,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""কাজুবাদাম"" (#947)"
+1789,আতা,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1790,জামুরা,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""জাম্বুরা"" (#262)"
+1792,মাল্টা,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""মালটা"" (#950)"
+1798,আনার,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ডালিম"" (#237)"
+1799,পটোল,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""পটল"" (#254)"
+1800,কাঁকরোল,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1801,মিষ্টিকুমড়া,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""মিষ্টি কুমড়া"" (#253)"
+1803,কাঁচামরিচ,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""কাঁচা মরিচ"" (#963)"
+1804,পুদিনা,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""পুদিনা পাতা"" (#962)"
+1805,লালশাক,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""লাল শাক"" (#977)"
+1806,কলমিশাক,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1807,ডাঁটা,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ডাটা শাক"" (#976)"
+1808,মিষ্টিআলু,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""মিষ্টি আলু"" (#957)"
+1809,শাঁকালু,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1810,মোচা,ফলমূল ও শাকসবজি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""কলার মোচা"" (#983)"
+1811,থোড়,ফলমূল ও শাকসবজি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1817,রাঁধুনি,পেশা ও মানুষ,easy,DUPLICATE,Delete or hide the duplicate,"same as ""বাবুর্চি"" (#292)"
+1819,পিয়ন,পেশা ও মানুষ,easy,DUPLICATE,Delete or hide the duplicate,"same as ""পোস্টম্যান"" (#294)"
+1823,ঠিকাদার,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1824,কাঠুরে,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1826,ফায়ারম্যান,পেশা ও মানুষ,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ফায়ার ফাইটার"" (#308)"
+1830,মুদি,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1831,কসাই,পেশা ও মানুষ,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1832,স্যাকরা,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1833,ছুতার,পেশা ও মানুষ,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ছুতোর"" (#311)"
+1834,গাড়িচালক,পেশা ও মানুষ,easy,DUPLICATE,Delete or hide the duplicate,"same as ""চালক"" (#282)"
+1835,ডাকপিয়ন,পেশা ও মানুষ,easy,DUPLICATE,Delete or hide the duplicate,"same as ""পোস্টম্যান"" (#294)"
+1838,বুড়ো,পেশা ও মানুষ,easy,DUPLICATE,Delete or hide the duplicate,"same as ""বৃদ্ধ"" (#1012)"
+1845,রাজকন্যা,পেশা ও মানুষ,easy,DUPLICATE,Delete or hide the duplicate,"same as ""রাজকুমারী"" (#1015)"
+1847,সৈন্য,পেশা ও মানুষ,easy,DUPLICATE,Delete or hide the duplicate,"same as ""সৈনিক"" (#1016)"
+1848,সম্রাট,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1849,নবাব,পেশা ও মানুষ,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1850,ওঝা,পেশা ও মানুষ,easy,SENSITIVE + OBSCURE,Your decision: sensitive or could mock players; Review: unfamiliar or looks the same as similar words,
+1851,গোল,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1861,প্যাড,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1862,গোলবার,খেলাধুলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""গোলপোস্ট"" (#1096)"
+1863,জাল,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1864,কর্নার,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1865,ফ্রি কিক,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1866,হেড,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1867,ড্রিবল,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1868,পদক,খেলাধুলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""মেডেল"" (#1108)"
+1869,পুরস্কার,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1871,দল,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1872,সমর্থক,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1873,কোর্ট,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1874,রিং,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1875,ট্র্যাক,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1876,সাইক্লিং,খেলাধুলা,easy,DUPLICATE,Delete or hide the duplicate,"same as ""সাইকেল চালানো"" (#327)"
+1877,সার্ফ,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1878,ডাইভ,খেলাধুলা,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1886,কবিতা,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1887,গল্প,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1888,ছবি,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1889,জাদুকর,সিনেমা ও বিনোদন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ম্যাজিশিয়ান"" (#314)"
+1890,ভূত,সিনেমা ও বিনোদন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ভুত"" (#485)"
+1892,ম্যাজিক,সিনেমা ও বিনোদন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""জাদু"" (#1164)"
+1893,সরোদ,সিনেমা ও বিনোদন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1894,কাঁসি,সিনেমা ও বিনোদন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1895,মাদল,সিনেমা ও বিনোদন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1896,খোল,সিনেমা ও বিনোদন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1897,পুতুলনাচ,সিনেমা ও বিনোদন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""পুতুল নাচ"" (#375)"
+1898,আলো,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1900,নর্তক,সিনেমা ও বিনোদন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""নর্তকী"" (#1038)"
+1902,বাঁদর,সিনেমা ও বিনোদন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""বানর"" (#187)"
+1904,বাগান,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1908,হাওয়াই মিঠাই,সিনেমা ও বিনোদন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1911,চিত্রকর,সিনেমা ও বিনোদন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""চিত্রশিল্পী"" (#296)"
+1912,সুরকার,সিনেমা ও বিনোদন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1913,মোবাইল,প্রযুক্তি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""মোবাইল ফোন"" (#396)"
+1916,সার্কিট,প্রযুক্তি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1917,ডিস্ক,প্রযুক্তি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1918,মোটর,প্রযুক্তি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1919,ফিউজ,প্রযুক্তি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1921,মিক্সার,প্রযুক্তি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ব্লেন্ডার"" (#1272)"
+1922,কুকার,প্রযুক্তি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""রাইস কুকার"" (#1273)"
+1926,অ্যালার্ম,প্রযুক্তি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ফায়ার অ্যালার্ম"" (#1286)"
+1927,স্ক্রিন,প্রযুক্তি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1928,বাটন,প্রযুক্তি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1929,গেম,প্রযুক্তি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1930,ফ্লপি,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1931,পেজার,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1932,দাঁড়িপাল্লা,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1933,বাটখারা,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1934,কিউআর,প্রযুক্তি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""কিউআর কোড"" (#1241)"
+1935,বারকোড,প্রযুক্তি,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1936,বাতাস,প্রকৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""হাওয়া"" (#455)"
+1938,বিদ্যুৎ,প্রকৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""বিদ্যুৎ চমকানো"" (#461)"
+1939,রামধনু,প্রকৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""রংধনু"" (#441)"
+1940,সমুদ্র,প্রকৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""সাগর"" (#446)"
+1941,বালি,প্রকৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""বালু"" (#459)"
+1946,প্রবাল,প্রকৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""প্রবাল প্রাচীর"" (#478)"
+1947,শ্যাওলা,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1948,মাশরুম,প্রকৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ব্যাঙের ছাতা"" (#979)"
+1951,চারা,প্রকৃতি,easy,DUPLICATE,Delete or hide the duplicate,"same as ""চারাগাছ"" (#1325)"
+1952,অঙ্কুর,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1954,বাকল,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1955,হেমন্ত,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1956,সকাল,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1957,বিকেল,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1958,গোধূলি,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1959,জ্যোৎস্না,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1960,গ্রহণ,প্রকৃতি,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1963,বামন,মজার শব্দ,easy,SENSITIVE,Your decision: sensitive or could mock players,
+1964,ঝগড়া,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1965,চিৎকার,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1966,ফিসফিস,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1967,হাসাহাসি,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1968,ঝাঁপ,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1969,ভেংচি,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1970,চোখ রাঙানো,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1971,ঠোঁট ফোলানো,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1974,আড়মোড়া,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1980,ঘাম,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1981,কাঁপুনি,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1982,ভেজা,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1983,লম্বা,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1984,খাটো,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1985,ঘেউঘেউ,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1986,ম্যাঁও,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1987,হাম্বা,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1988,কুহু,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1989,কিচিরমিচির,মজার শব্দ,easy,ABSTRACT,Hide: too abstract / hard to draw,
+1991,বজরা,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1992,ডিঙি,যানবাহন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ডিঙি নৌকা"" (#148)"
+1993,ছিপনৌকা,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1994,দমকল,যানবাহন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""ফায়ার ট্রাক"" (#1459)"
+1995,ড্রেজার,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+1996,ভেলা,যানবাহন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""কলার ভেলা"" (#1449)"
+1998,ডোঙা,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+2000,জেটস্কি,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+2001,গ্লাইডার,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+2002,স্পেসশিপ,যানবাহন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""মহাকাশযান"" (#1914)"
+2003,মেট্রো,যানবাহন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""মেট্রোরেল"" (#1453)"
+2008,নসিমন,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+2009,করিমন,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+2010,ভটভটি,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+2011,ট্রেলার,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+2012,কন্টেইনার,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+2013,ট্যাংকার,যানবাহন,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+2014,কার,যানবাহন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""গাড়ি"" (#1467)"
+2016,বগি,যানবাহন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+2018,জংশন,যানবাহন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+2019,প্ল্যাটফর্ম,যানবাহন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+2020,সিগন্যাল,যানবাহন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+2021,টানেল,যানবাহন,easy,DUPLICATE,Delete or hide the duplicate,"same as ""সুড়ঙ্গ"" (#528)"
+2022,সড়ক,যানবাহন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+2023,মহাসড়ক,যানবাহন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+2024,গলি,যানবাহন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+2025,চৌরাস্তা,যানবাহন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+2026,সিট,যানবাহন,easy,ABSTRACT,Hide: too abstract / hard to draw,
+2029,জুতা,পোশাক ও শরীর,easy,DUPLICATE,Delete or hide the duplicate,"same as ""জুতো"" (#2)"
+2030,চটি,পোশাক ও শরীর,easy,DUPLICATE,Delete or hide the duplicate,"same as ""চপ্পল"" (#1517)"
+2032,নথ,পোশাক ও শরীর,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+2041,চামড়া,পোশাক ও শরীর,easy,ABSTRACT,Hide: too abstract / hard to draw,
+2042,রক্ত,পোশাক ও শরীর,easy,SENSITIVE,Your decision: sensitive or could mock players,
+2043,খুলি,পোশাক ও শরীর,easy,SENSITIVE,Your decision: sensitive or could mock players,
+2046,পার্স,পোশাক ও শরীর,easy,DUPLICATE,Delete or hide the duplicate,"same as ""মানিব্যাগ"" (#36)"
+2047,কাপড়,পোশাক ও শরীর,easy,ABSTRACT,Hide: too abstract / hard to draw,
+2048,কেডস,পোশাক ও শরীর,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,
+2049,নাগরা,পোশাক ও শরীর,easy,OBSCURE,Review: unfamiliar or looks the same as similar words,

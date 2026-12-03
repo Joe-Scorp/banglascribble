@@ -1,0 +1,120 @@
+// server/i18n.js
+// Every text the SERVER sends to players (system messages, errors) lives here, in both languages.
+// Add a key to both "bn" and "en" whenever you add a new server message.
+const messages = {
+  bn: {
+    defaultNick: 'খেলোয়াড়',
+    serverError: 'সার্ভার সমস্যা হয়েছে।',
+    createRoomFail: 'রুম তৈরি করা সম্ভব হয়নি।',
+    joinRoomFail: 'রুমে প্রবেশ করা সম্ভব হয়নি।',
+    roomNotFound: 'রুম পাওয়া যায়নি।',
+    roomNotFoundCode: 'রুমটি পাওয়া যায়নি। রুম কোডটি পুনরায় যাচাই করুন।',
+    roomFull: 'রুমটি পরিপূর্ণ হয়ে গেছে।',
+    banned: 'আপনাকে এই রুম থেকে সাময়িকভাবে বের করে দেওয়া হয়েছে।',
+    invalidRequest: 'অবৈধ অনুরোধ।',
+    slowDown: 'একটু ধীরে বার্তা পাঠান!',
+    autoStart: 'খেলা শুরু হতে যাচ্ছে ৫ সেকেন্ডের মধ্যে...',
+    autoRestart: 'নতুন খেলা ৫ সেকেন্ডের মধ্যে নিজে থেকেই শুরু হবে...',
+    privateHostOnlyKick: 'প্রাইভেট রুমে শুধু হোস্ট কিক করতে পারেন।',
+    publicVoteKick: 'পাবলিক রুমে ভোটের মাধ্যমে কিক করতে হয়।',
+    playerNotFound: 'খেলোয়াড়কে পাওয়া যায়নি।',
+    cannotKickSelf: 'নিজেকে কিক করা যায় না।',
+    kickNeed3: 'ভোট কিক করতে রুমে কমপক্ষে ৩ জন খেলোয়াড় থাকতে হবে।',
+    alreadyKickVoted: 'আপনি ইতিমধ্যে এই খেলোয়াড়কে কিক করার ভোট দিয়েছেন।',
+    kickVoteMsg: '{voter}, "{target}"-কে কিক করার জন্য ভোট দিয়েছেন ({count}/{required})',
+    onlyHostKick: 'শুধুমাত্র হোস্ট কাউকে কিক করতে পারেন।',
+    youWereKicked: 'আপনাকে এই রুম থেকে বের করে দেওয়া হয়েছে।',
+    playerKicked: '{name}-কে রুম থেকে বের করে দেওয়া হয়েছে।',
+    scoreRestored: '{name} ফিরে এসেছেন! আগের {score} পয়েন্ট ফেরত পেয়েছেন।',
+    newHost: '{name} এখন নতুন হোস্ট হিসেবে দায়িত্ব পেয়েছেন।',
+    graceInfo: 'খেলোয়াড় কম! ৩০ সেকেন্ডের মধ্যে কেউ না ফিরলে খেলা শেষ হবে।',
+    lessThan2: 'খেলোয়াড় সংখ্যা ২ জনের কম হওয়ায় খেলা শেষ হয়েছে।',
+    drawerLeft: '{name} সংযোগ বিচ্ছিন্ন হওয়ায় রাউন্ড শেষ হচ্ছে...',
+    onlyHostStart: 'শুধুমাত্র হোস্ট খেলা শুরু করতে পারেন।',
+    need2Players: 'খেলা শুরু করতে অন্তত ২ জন খেলোয়াড় প্রয়োজন।',
+    customWord: 'কাস্টম শব্দ',
+    generalCat: 'সাধারণ',
+    drawerFallback: 'অঙ্কনকারী',
+    drawerCantReveal: 'আপনি আঁকছেন! চ্যাটে সঠিক শব্দটি লেখা যাবে না।',
+    alreadyGuessed: 'আপনি ইতিমধ্যে সঠিক উত্তর দিয়েছেন! শব্দটি আবার চ্যাটে লেখা যাবে না।',
+    closeGuess: "'{text}' খুব কাছাকাছি! আর একটু চেষ্টা করুন!",
+    correctGuess: '{name} সঠিক উত্তর দিয়েছেন! (+{points})',
+    reactionLike: '{name} ছবিটা পছন্দ করেছেন',
+    reactionDislike: '{name} ছবিটা পছন্দ করেননি',
+    onlyHostSettings: 'শুধুমাত্র হোস্ট রুমের সেটিংস পরিবর্তন করতে পারেন।',
+    noSettingsDuringGame: 'খেলা চলাকালীন সেটিংস পরিবর্তন করা যাবে না।',
+    letters: 'অক্ষর',
+    voteThanks: 'ভোট গ্রহণ করা হয়েছে',
+    voteAlready: 'আপনি এই শব্দে আগেই ভোট দিয়েছেন',
+    voteUnavailable: 'এখন ভোট দেওয়া যাচ্ছে না, পরে চেষ্টা করুন',
+    voteInvalid: 'এই শব্দে ভোট দেওয়া যাবে না',
+    voteRate: 'অনেক ভোট দেওয়া হয়েছে, একটু পরে চেষ্টা করুন',
+    newWordsUsed: 'এই রাউন্ডে আপনি ইতিমধ্যে নতুন শব্দ নিয়েছেন',
+    noWords: 'এই ভাষায় কোনো শব্দ পাওয়া যায়নি।',
+    badLanguage: 'ভাষা সঠিক নয়'
+  },
+  en: {
+    defaultNick: 'Player',
+    serverError: 'Something went wrong on the server.',
+    createRoomFail: 'Could not create the room.',
+    joinRoomFail: 'Could not join the room.',
+    roomNotFound: 'Room not found.',
+    roomNotFoundCode: 'Room not found. Please check the room code.',
+    roomFull: 'This room is full.',
+    banned: 'You were removed from this room for a while.',
+    invalidRequest: 'Invalid request.',
+    slowDown: 'Please send messages a little slower!',
+    autoStart: 'The game starts in 5 seconds...',
+    autoRestart: 'A new game will start automatically in 5 seconds...',
+    privateHostOnlyKick: 'Only the host can kick in a private room.',
+    publicVoteKick: 'In public rooms, players are removed by vote.',
+    playerNotFound: 'Player not found.',
+    cannotKickSelf: 'You cannot kick yourself.',
+    kickNeed3: 'A vote kick needs at least 3 players in the room.',
+    alreadyKickVoted: 'You have already voted to kick this player.',
+    kickVoteMsg: '{voter} voted to kick "{target}" ({count}/{required})',
+    onlyHostKick: 'Only the host can kick players.',
+    youWereKicked: 'You were removed from this room.',
+    playerKicked: '{name} was removed from the room.',
+    scoreRestored: '{name} is back! Got their previous {score} points back.',
+    newHost: '{name} is now the host.',
+    graceInfo: 'Not enough players! The game ends in 30 seconds unless someone comes back.',
+    lessThan2: 'The game ended because fewer than 2 players are left.',
+    drawerLeft: '{name} disconnected, so the round is ending...',
+    onlyHostStart: 'Only the host can start the game.',
+    need2Players: 'At least 2 players are needed to start.',
+    customWord: 'Custom word',
+    generalCat: 'General',
+    drawerFallback: 'Drawer',
+    drawerCantReveal: "You're drawing! You can't type the word in chat.",
+    alreadyGuessed: "You already guessed it! Don't type the word again.",
+    closeGuess: "'{text}' is very close! Try again!",
+    correctGuess: '{name} guessed the word! (+{points})',
+    reactionLike: '{name} liked the drawing',
+    reactionDislike: '{name} did not like the drawing',
+    onlyHostSettings: 'Only the host can change room settings.',
+    noSettingsDuringGame: 'Settings cannot be changed during a game.',
+    letters: 'letters',
+    voteThanks: 'Vote received',
+    voteAlready: 'You already voted on this word',
+    voteUnavailable: 'Voting is not available right now, try again later',
+    voteInvalid: 'You cannot vote on this word',
+    voteRate: 'Too many votes, please try again later',
+    newWordsUsed: 'You already used New Words this turn',
+    noWords: 'No words are available for this language.',
+    badLanguage: 'Invalid language'
+  }
+};
+
+function normLang(lang) { return lang === 'en' ? 'en' : 'bn'; }
+
+function t(lang, key, params) {
+  const dict = messages[normLang(lang)];
+  let s = dict[key];
+  if (s === undefined) s = messages.bn[key];
+  if (s === undefined) return key;
+  if (params) s = s.replace(/\{(\w+)\}/g, (m, k) => (params[k] !== undefined ? params[k] : m));
+  return s;
+}
+
+module.exports = { t, normLang, messages };

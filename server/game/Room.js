@@ -1,6 +1,9 @@
 // server/game/Room.js
-const BengaliUtils = require('./BengaliUtils');
-const wordDeck = require('./WordDeck');
+const langUtils = require('./langUtils');
+const { getDeck } = require('./WordDeck');
+const wordStore = require('../services/WordStore');
+const stats = require('../services/stats');
+const { t, normLang } = require('../i18n');
 
 const ROOM_STATES = {
   LOBBY: 'LOBBY',
@@ -11,10 +14,16 @@ const ROOM_STATES = {
 };
 
 class Room {
-  constructor(id, isPrivate = false, io) {
+  constructor(id, isPrivate = false, io, language = 'bn') {
     this.id = id;
     this.isPrivate = isPrivate;
     this.io = io;
+    // Language is fixed for the whole life of the room: words, hints and messages all follow it.
+    this.language = normLang(language);
+    this.U = langUtils(this.language);
+    this.newWordsUsed = false;   // "New Words" can be used once per drawing turn
+    this.currentWordId = null;
+    this.gameRecordId = null;
     this.players = new Map(); // socketId -> Player
     this.state = ROOM_STATES.LOBBY;
 
@@ -56,6 +65,8 @@ class Room {
     this.createdAt = Date.now();
   }
 
+  t(key, params) { return t(this.language, key, params); }
+
   // --- Broadcast Helpers ---
   broadcast(event, data) {
     this.io.to(this.id).emit(event, data);
@@ -90,7 +101,7 @@ class Room {
     if (restoredScore !== null) {
       this.broadcast('system_message', {
         type: 'info',
-        text: `${player.nickname} ফিরে এসেছেন! আগের ${restoredScore} পয়েন্ট ফেরত পেয়েছেন।`
+        text: this.t('scoreRestored', { name: player.nickname, score: restoredScore })
       });
     }
     if (this.graceTimer && this.players.size >= 2) {
@@ -132,7 +143,7 @@ class Room {
       nextHost.isHost = true;
       this.broadcast('system_message', {
         type: 'host_change',
-        text: `${nextHost.nickname} এখন নতুন হোস্ট হিসেবে দায়িত্ব পেয়েছেন।`
+        text: this.t('newHost', { name: nextHost.nickname })
       });
     }
 
@@ -149,7 +160,7 @@ class Room {
       this.clearAllTimers();
       this.broadcast('system_message', {
         type: 'drawer_left',
-        text: `${player.nickname} সংযোগ বিচ্ছিন্ন হওয়ায় রাউন্ড শেষ হচ্ছে...`
+        text: this.t('drawerLeft', { name: player.nickname })
       });
       this.endTurn(true);
     } else if (this.state === ROOM_STATES.DRAWING) {
@@ -164,13 +175,13 @@ class Room {
     if (this.players.size > 0) {
       this.broadcast('system_message', {
         type: 'info',
-        text: 'খেলোয়াড় কম! ৩০ সেকেন্ডের মধ্যে কেউ না ফিরলে খেলা শেষ হবে।'
+        text: this.t('graceInfo')
       });
     }
     this.graceTimer = setTimeout(() => {
       this.graceTimer = null;
       if (this.players.size < 2 && this.state !== ROOM_STATES.LOBBY) {
-        this.endGamePrematurely('খেলোয়াড় সংখ্যা ২ জনের কম হওয়ায় খেলা শেষ হয়েছে।');
+        this.endGamePrematurely(this.t('lessThan2'));
       }
     }, 30000);
   }
@@ -232,7 +243,8 @@ class Room {
       timeLeft: this.timeLeft,
       wordHint: this.getWordHintForPlayer(socketId),
       category: this.currentCategory,
-      drawHistory: this.drawHistory
+      drawHistory: this.drawHistory,
+      language: this.language
     });
   }
 
@@ -241,11 +253,11 @@ class Room {
   startGame(requestingPlayerId) {
     const player = this.players.get(requestingPlayerId);
     if (!player || (!player.isHost && this.isPrivate)) {
-      return { success: false, error: 'শুধুমাত্র হোস্ট খেলা শুরু করতে পারেন।' };
+      return { success: false, error: this.t('onlyHostStart') };
     }
 
     if (this.players.size < 2) {
-      return { success: false, error: 'খেলা শুরু করতে অন্তত ২ জন খেলোয়াড় প্রয়োজন।' };
+      return { success: false, error: this.t('need2Players') };
     }
 
     // Reset scores
@@ -260,6 +272,8 @@ class Room {
     // Shuffle drawer order
     this.drawerOrder.sort(() => Math.random() - 0.5);
     this.drawerIndex = -1;
+
+    stats.gameStarted(this.language, this.isPrivate, this.players.size).then(id => { this.gameRecordId = id; });
 
     this.broadcast('game_started', {
       totalRounds: this.settings.rounds,
@@ -311,14 +325,24 @@ class Room {
     this.revealedIndices.clear();
 
     // Prepare 3 word choices
+    this.newWordsUsed = false;
+    this.currentWordId = null;
     this.wordChoices = this.pickThreeWords();
+    if (!this.wordChoices.length) {
+      // Safety net: never crash the server if a word list is empty
+      console.error('[room] no words available for language', this.language);
+      this.endGamePrematurely(this.t('noWords'));
+      return;
+    }
+    wordStore.recordOffered(this.wordChoices);
     this.state = ROOM_STATES.SELECTING_WORD;
     this.timeLeft = 15;
 
     // Send word selection prompt to drawer
     this.emitTo(this.currentDrawerId, 'choose_word', {
       words: this.wordChoices,
-      timeLimit: 15
+      timeLimit: 15,
+      newWordsAvailable: true
     });
 
     // Notify others
@@ -339,7 +363,8 @@ class Room {
         clearInterval(this.turnTimer);
         // Timeout: pick random word
         const randomWord = this.wordChoices[Math.floor(Math.random() * this.wordChoices.length)];
-        this.startDrawingTurn(randomWord.word, randomWord.category);
+        if (!randomWord) { this.endGamePrematurely(this.t('noWords')); return; }
+        this.startDrawingTurn(randomWord.word, randomWord.category, randomWord.id);
       }
     }, 1000);
   }
@@ -350,26 +375,72 @@ class Room {
     }
 
     const chosen = this.wordChoices.find(w => w.word === wordText);
-    const category = chosen ? chosen.category : 'সাধারণ';
+    // Only words that were really offered can be chosen
+    if (!chosen) return false;
 
     this.clearAllTimers();
-    this.startDrawingTurn(wordText, category);
+    this.startDrawingTurn(chosen.word, chosen.category, chosen.id);
     return true;
   }
 
-  pickThreeWords() {
+  // Drawer asks for a fresh set of three words. Allowed once per turn.
+  requestNewWords(socketId) {
+    if (this.state !== ROOM_STATES.SELECTING_WORD || socketId !== this.currentDrawerId) {
+      return { success: false, error: this.t('invalidRequest') };
+    }
+    if (this.newWordsUsed) return { success: false, error: this.t('newWordsUsed') };
+    this.newWordsUsed = true;
+    const previous = new Set(this.wordChoices.map(w => w.word));
+    this.wordChoices = this.pickThreeWords(previous);
+    wordStore.recordOffered(this.wordChoices);
+    this.timeLeft = 15; // fresh 15 seconds to look at the new words
+    this.broadcast('timer_tick', { timeLeft: this.timeLeft, state: this.state });
+    this.emitTo(this.currentDrawerId, 'choose_word', { words: this.wordChoices, timeLimit: 15, newWordsAvailable: false });
+    return { success: true };
+  }
+
+  // Drawer says one of the offered words is too hard / unknown. The backend checks that the word
+  // is really one of the current choices and that this browser has not voted on it before.
+  async voteHardWord(socketId, wordText, voterId) {
+    if (this.state !== ROOM_STATES.SELECTING_WORD || socketId !== this.currentDrawerId) {
+      return { success: false, error: this.t('voteInvalid') };
+    }
+    const choice = this.wordChoices.find(w => w.word === wordText);
+    if (!choice || typeof choice.id !== 'number') return { success: false, error: this.t('voteInvalid') };
+    const r = await wordStore.vote(choice.id, voterId);
+    if (!r.ok) {
+      const key = r.error === 'rate' ? 'voteRate' : (r.error === 'unavailable' ? 'voteUnavailable' : 'voteInvalid');
+      return { success: false, error: this.t(key) };
+    }
+    if (!r.counted) return { success: false, already: true, error: this.t('voteAlready') };
+    return { success: true, message: this.t('voteThanks') };
+  }
+
+  pickThreeWords(avoid = new Set()) {
     const custom = this.settings.customWords || [];
+    const customCat = this.t('customWord');
+    const wordDeck = getDeck(this.language);
 
     // Private room using only the host's own words
     if (this.settings.customWordsOnly && custom.length >= 3) {
-      const pool = this.shuffleCopy(custom);
-      return pool.slice(0, 3).map(w => ({ word: w, category: 'কাস্টম শব্দ' }));
+      let source = custom.filter(w => !avoid.has(w));
+      if (source.length < 3) source = custom;
+      const pool = this.shuffleCopy(source);
+      return pool.slice(0, 3).map(w => ({ id: null, word: w, category: customCat }));
+    }
+
+    // No words at all for this language (should not happen): use the other language's deck rather than crash
+    if (wordDeck.size() === 0) {
+      const other = getDeck(this.language === 'en' ? 'bn' : 'en');
+      const out = []; const u = new Set();
+      while (out.length < 3 && other.size() > 0) { const w = other.draw(u); u.add(w.word); out.push(w); }
+      return out;
     }
 
     // Normal play: words come from the shared deck, so a word that was shown
     // does not come back (in any room) until the whole word list has been used.
     const selected = [];
-    const used = new Set();
+    const used = new Set(avoid);
     const customChance = custom.length > 0 ? custom.length / (custom.length + wordDeck.size()) : 0;
 
     while (selected.length < 3) {
@@ -378,7 +449,7 @@ class Room {
         if (candidates.length > 0) {
           const w = candidates[Math.floor(Math.random() * candidates.length)];
           used.add(w);
-          selected.push({ word: w, category: 'কাস্টম শব্দ' });
+          selected.push({ id: null, word: w, category: customCat });
           continue;
         }
       }
@@ -398,16 +469,18 @@ class Room {
     return arr;
   }
 
-  startDrawingTurn(word, category) {
+  startDrawingTurn(word, category, wordId = null) {
     this.state = ROOM_STATES.DRAWING;
     this.currentWord = word;
+    this.currentWordId = wordId;
+    if (wordId !== null) wordStore.recordSelected(wordId);
     this.currentCategory = category;
     this.timeLeft = this.settings.drawTime;
     this.turnStartTime = Date.now();
     this.revealedIndices.clear();
 
     const drawer = this.players.get(this.currentDrawerId);
-    const wordStructure = BengaliUtils.getWordStructure(word);
+    const wordStructure = this.U.getWordStructure(word);
 
     // Tell drawer their word
     this.emitTo(this.currentDrawerId, 'start_drawing', {
@@ -418,7 +491,7 @@ class Room {
     });
 
     // Tell other players turn started with masked hint
-    const initialMask = BengaliUtils.createHintMask(word, []);
+    const initialMask = this.U.createHintMask(word, []);
     this.players.forEach((p, id) => {
       if (id !== this.currentDrawerId) {
         this.emitTo(id, 'start_guessing', {
@@ -426,7 +499,7 @@ class Room {
           hintMask: initialMask,
           letterCount: wordStructure.hintDisplay,
           timeLimit: this.settings.drawTime,
-          drawerName: drawer?.nickname || 'অঙ্কনকারী'
+          drawerName: drawer?.nickname || this.t('drawerFallback')
         });
       }
     });
@@ -447,7 +520,7 @@ class Room {
   }
 
   scheduleHints() {
-    const graphemes = BengaliUtils.getGraphemes(this.currentWord);
+    const graphemes = this.U.getGraphemes(this.currentWord);
     // Find valid indices (not spaces)
     const validIndices = [];
     graphemes.forEach((g, idx) => {
@@ -484,7 +557,7 @@ class Room {
   }
 
   broadcastHintUpdate() {
-    const mask = BengaliUtils.createHintMask(this.currentWord, Array.from(this.revealedIndices));
+    const mask = this.U.createHintMask(this.currentWord, Array.from(this.revealedIndices));
     this.players.forEach((p, id) => {
       if (id !== this.currentDrawerId) {
         this.emitTo(id, 'hint_update', { hintMask: mask });
@@ -496,7 +569,7 @@ class Room {
     if (socketId === this.currentDrawerId) {
       return this.currentWord;
     }
-    return BengaliUtils.createHintMask(this.currentWord, Array.from(this.revealedIndices));
+    return this.U.createHintMask(this.currentWord, Array.from(this.revealedIndices));
   }
 
   // --- Guessing & Chat ---
@@ -511,10 +584,10 @@ class Room {
     // If player is drawer, they cannot guess or reveal the word in chat
     if (socketId === this.currentDrawerId) {
       // Check if message contains secret word
-      if (this.currentWord && BengaliUtils.isMatch(trimmed, this.currentWord)) {
+      if (this.currentWord && this.U.isMatch(trimmed, this.currentWord)) {
         this.emitTo(socketId, 'system_message', {
           type: 'warning',
-          text: 'আপনি আঁকছেন! চ্যাটে সঠিক শব্দটি লেখা যাবে না।'
+          text: this.t('drawerCantReveal')
         });
         return;
       }
@@ -530,10 +603,10 @@ class Room {
     // Someone who already guessed right must not be able to type the answer again:
     // it would show the word to everybody who is still guessing.
     if (this.state === ROOM_STATES.DRAWING && player.hasGuessed &&
-        BengaliUtils.isMatch(trimmed, this.currentWord)) {
+        this.U.isMatch(trimmed, this.currentWord)) {
       this.emitTo(socketId, 'system_message', {
         type: 'warning',
-        text: 'আপনি ইতিমধ্যে সঠিক উত্তর দিয়েছেন! শব্দটি আবার চ্যাটে লেখা যাবে না।'
+        text: this.t('alreadyGuessed')
       });
       return;
     }
@@ -541,16 +614,16 @@ class Room {
     // If in drawing state and player hasn't guessed yet
     if (this.state === ROOM_STATES.DRAWING && !player.hasGuessed) {
       // Check correct guess
-      if (BengaliUtils.isMatch(trimmed, this.currentWord)) {
+      if (this.U.isMatch(trimmed, this.currentWord)) {
         this.handleCorrectGuess(player);
         return;
       }
 
       // Check close guess
-      if (BengaliUtils.isCloseGuess(trimmed, this.currentWord)) {
+      if (this.U.isCloseGuess(trimmed, this.currentWord)) {
         this.emitTo(socketId, 'system_message', {
           type: 'close_guess',
-          text: `'${trimmed}' খুব কাছাকাছি! আর একটু চেষ্টা করুন!`
+          text: this.t('closeGuess', { text: trimmed })
         });
       }
     }
@@ -595,7 +668,7 @@ class Room {
     // Notify room without revealing word
     this.broadcast('system_message', {
       type: 'correct_guess',
-      text: `${player.nickname} সঠিক উত্তর দিয়েছেন! (+${pointsGained})`
+      text: this.t('correctGuess', { name: player.nickname, points: pointsGained })
     });
 
     this.broadcastPlayerList();
@@ -625,6 +698,7 @@ class Room {
   endTurn(wasAborted = false) {
     this.clearAllTimers();
     this.state = ROOM_STATES.TURN_END;
+    if (this.currentWordId !== null && this.correctGuesserCount > 0) wordStore.recordGuessed(this.currentWordId);
 
     const roundScores = Array.from(this.players.values()).map(p => ({
       id: p.id,
@@ -655,6 +729,8 @@ class Room {
     this.clearGrace();
     this.savedScores.clear();
     this.state = ROOM_STATES.GAME_OVER;
+    stats.gameCompleted(this.gameRecordId);
+    this.gameRecordId = null;
 
     // Calculate podium
     const rankedPlayers = Array.from(this.players.values())
@@ -784,18 +860,18 @@ class Room {
     this.broadcast('system_message', {
       type: type === 'like' ? 'reaction_like' : 'reaction_dislike',
       text: type === 'like'
-        ? `${player.nickname} ছবিটা পছন্দ করেছেন`
-        : `${player.nickname} ছবিটা পছন্দ করেননি`
+        ? this.t('reactionLike', { name: player.nickname })
+        : this.t('reactionDislike', { name: player.nickname })
     });
   }
 
   updateSettings(socketId, newSettings) {
     const player = this.players.get(socketId);
     if (!player || !player.isHost) {
-      return { success: false, error: 'শুধুমাত্র হোস্ট রুমের সেটিংস পরিবর্তন করতে পারেন।' };
+      return { success: false, error: this.t('onlyHostSettings') };
     }
     if (this.state !== ROOM_STATES.LOBBY) {
-      return { success: false, error: 'খেলা চলাকালীন সেটিংস পরিবর্তন করা যাবে না।' };
+      return { success: false, error: this.t('noSettingsDuringGame') };
     }
 
     if (newSettings.rounds) {
@@ -826,7 +902,7 @@ class Room {
 
     this.broadcast('system_message', {
       type: 'info',
-      text: 'নতুন খেলা ৫ সেকেন্ডের মধ্যে নিজে থেকেই শুরু হবে...'
+      text: this.t('autoRestart')
     });
 
     this.autoRestartTimer = setTimeout(() => {

@@ -1,11 +1,11 @@
 // server/game/Player.js
 
 class Player {
-  constructor(socketId, nickname, avatar = {}, clientId = '') {
+  constructor(socketId, nickname, avatar = {}, clientId = '', lang = 'bn') {
     this.id = socketId;
     // Anonymous per-browser id, used only to stop a kicked player from instantly rejoining
     this.clientId = typeof clientId === 'string' ? clientId.slice(0, 64) : '';
-    this.nickname = this.sanitizeNickname(nickname);
+    this.nickname = this.sanitizeNickname(nickname, lang);
     this.avatar = {
       color: avatar.color || '#3b82f6',
       eyes: avatar.eyes ?? 0,
@@ -22,10 +22,11 @@ class Player {
     this.joinedAt = Date.now();
   }
 
-  sanitizeNickname(name) {
-    if (!name || typeof name !== 'string') return 'খেলোয়াড়';
+  sanitizeNickname(name, lang) {
+    const fallback = lang === 'en' ? 'Player' : 'খেলোয়াড়';
+    if (!name || typeof name !== 'string') return fallback;
     const cleaned = name.trim().replace(/[<>"/\\&]/g, '');
-    return cleaned.slice(0, 18) || 'খেলোয়াড়';
+    return cleaned.slice(0, 18) || fallback;
   }
 
   resetForTurn() {
